@@ -2,60 +2,166 @@
 <html lang="en">
 <head>
   <title>Jessica Lam, UX designer and researcher</title>
-  <meta name="description" content="Jessica Lam is a UX designer and researcher in Hong Kong. Case studies from Decathlon, Italian Tomato and Kollabo, with prototypes you can try.">
+  <meta name="description" content="Jessica Lam is a UX designer and researcher in Hong Kong. Pick a case study from the vending machine, from Decathlon, Italian Tomato and Kollabo.">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="/images/logos/01.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/home.css">
 </head>
-<body data-page="home">
-  <header id="site-header" class="site-header"></header>
-  <main id="main">
-    <section class="hero wrap">
-      <div class="hero-text">
-        <h1 id="hero-title"></h1>
-        <p id="hero-intro" class="hero-intro"></p>
-        <p class="hero-actions"><a class="button" href="#work">See case studies</a><a class="button ghost" href="/work/gift-card-wallet/">Read the wallet story</a></p>
+<body>
+  <a class="skip" href="#work">Skip to case studies</a>
+
+  <nav class="topbar" aria-label="Main">
+    <a class="topbar-name" href="#top">Jessica Lam</a>
+    <ul>
+      <li><a href="#work">Case studies</a></li>
+      <li><a href="#process">How I work</a></li>
+      <li><a href="#branding">Branding</a></li>
+      <li><a href="#about">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main id="top">
+    <!-- 1. SHOPFRONT -->
+    <section class="shopfront" aria-labelledby="hero-h">
+      <div class="signboard" aria-hidden="true">
+        <span class="sign-zh">林</span>
+        <span class="sign-en">Jessica's Design Shop</span>
+        <span class="sign-hours">Open since 2017</span>
       </div>
-      <figure class="hero-proto">
-        <div id="hero-proto"></div>
-        <figcaption id="hero-try"></figcaption>
-      </figure>
-    </section>
 
-    <section id="work" class="work wrap" aria-labelledby="work-h">
-      <div class="section-head">
-        <h2 id="work-h">Case studies</h2>
-        <div class="filters" id="work-filters" role="group" aria-label="Filter case studies"></div>
-        <p id="work-count" class="work-count" aria-live="polite"></p>
+      <div class="shop-window" id="shop-window">
+        <div class="shop-inside">
+          <div class="hero-copy">
+            <h1 id="hero-h">I design the screens people actually finish.</h1>
+            <p id="hero-intro"></p>
+            <p class="hero-actions">
+              <a class="btn btn-red" href="#work">Pick a case study</a>
+              <a class="btn" href="#about">Say hello</a>
+            </p>
+          </div>
+
+          <div class="lanyard" id="lanyard">
+            <div class="strap" aria-hidden="true"></div>
+            <div class="badge" tabindex="0" aria-label="Staff card: Jessica Lam, UX designer and researcher, Hong Kong">
+              <div class="badge-hole" aria-hidden="true"></div>
+              <p class="badge-shop">Staff</p>
+              <div class="badge-photo"><img src="/images/logos/01.png" alt=""></div>
+              <p class="badge-name">Jessica Lam</p>
+              <p class="badge-role">UX designer and researcher</p>
+              <div class="badge-barcode" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Stickers: drag them around. -->
+          <div class="sticker s-yellow" style="--x:56%; --y:66%; --r:-8deg" data-drag>7 years in e‑commerce and hospitality</div>
+          <div class="sticker s-blue round" style="--x:83%; --y:6%; --r:10deg" data-drag>Based in Hong Kong</div>
+          <div class="sticker s-white" style="--x:78%; --y:84%; --r:5deg" data-drag>A/B tested, not guessed</div>
+        </div>
+
+        <!-- Roller shutter covers the window until opened -->
+        <div class="shutter" id="shutter" aria-hidden="true">
+          <div class="shutter-slats"></div>
+          <button class="shutter-handle" id="shutter-btn" tabindex="-1">Pull up to open</button>
+        </div>
       </div>
-      <ol id="work-list" class="work-list"></ol>
+      <p class="drag-hint" aria-hidden="true">Psst: the stickers come off. Drag them.</p>
     </section>
 
-    <section id="process" class="process wrap" aria-labelledby="process-h">
-      <h2 id="process-h">How I work</h2>
-      <ol id="process-steps" class="process-steps" role="tablist" aria-label="Steps in my process"></ol>
-      <div id="process-panel" class="process-panel" role="tabpanel" tabindex="0"></div>
+    <!-- 2. VENDING MACHINE: case studies -->
+    <section class="machine-zone" id="work" aria-labelledby="machine-h">
+      <div class="zone-head">
+        <h2 id="machine-h">Case studies</h2>
+        <p>Pick one from the machine. Click a slot, or type its code on the keypad.</p>
+      </div>
+
+      <div class="machine">
+        <div class="machine-glass">
+          <div class="machine-filters" id="filters" role="group" aria-label="Filter case studies"></div>
+          <ul class="slots" id="slots"></ul>
+        </div>
+
+        <div class="machine-side">
+          <div class="display" aria-live="polite"><span id="display-code">--</span><span id="display-msg">Make a selection</span></div>
+          <div class="keypad" id="keypad" role="group" aria-label="Keypad">
+            <button data-k="A">A</button><button data-k="B">B</button><button data-k="C">C</button>
+            <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+            <button data-k="clear" class="k-wide">Clear</button>
+          </div>
+          <div class="coin" aria-hidden="true"><span></span></div>
+        </div>
+
+        <div class="tray" id="tray" aria-live="polite">
+          <p class="tray-empty">Your pick drops here.</p>
+        </div>
+      </div>
     </section>
 
-    <section id="branding" class="branding" aria-labelledby="brand-h">
-      <div class="wrap"><h2 id="brand-h">Branding and print</h2>
-      <p class="section-lede">Before UX, I led graphic design for restaurant and retail brands in Hong Kong and Macau.</p></div>
-      <ul id="brand-strip" class="brand-strip" tabindex="0" aria-label="Branding work, scroll sideways"></ul>
+    <!-- 3. QUEUE TICKET: process -->
+    <section class="queue-zone" id="process" aria-labelledby="queue-h">
+      <div class="zone-head">
+        <h2 id="queue-h">How I work</h2>
+        <p>Every project goes through the same five counters. Take a ticket to see what happens at each one.</p>
+      </div>
+      <div class="queue">
+        <div class="ticket-machine">
+          <div class="now-serving" aria-live="polite">
+            <span class="ns-label">Now serving</span>
+            <span class="ns-num" id="ns-num">01</span>
+            <span class="ns-name" id="ns-name">Discover</span>
+          </div>
+          <button class="btn btn-red take" id="take-ticket">Take the next ticket</button>
+          <ol class="counters" id="counters" aria-label="Steps in my process"></ol>
+        </div>
+        <article class="ticket" id="ticket" tabindex="-1"></article>
+      </div>
     </section>
 
-    <section id="about" class="about wrap" aria-labelledby="about-h">
-      <h2 id="about-h">About me</h2>
-      <div id="about-body" class="prose"></div>
-      <div><h3>Tools I use every week</h3><ul id="about-tools" class="tool-list"></ul></div>
+    <!-- 4. WALL: branding -->
+    <section class="wall-zone" id="branding" aria-labelledby="wall-h">
+      <div class="zone-head">
+        <h2 id="wall-h">Branding and print</h2>
+        <p>Before UX, I led graphic design for restaurant and retail brands in Hong Kong and Macau. Move the prints around; click one to see it bigger.</p>
+      </div>
+      <div class="wall" id="wall-board"></div>
+    </section>
+
+    <!-- 5. COUNTER: about + contact -->
+    <section class="counter-zone" id="about" aria-labelledby="counter-h">
+      <div class="receipt" id="receipt">
+        <p class="r-shop">Jessica's Design Shop<br>Hong Kong</p>
+        <h2 id="counter-h">About me</h2>
+        <div id="about-body" class="r-about"></div>
+        <p class="r-rule" aria-hidden="true"></p>
+        <h3>Tools used every week</h3>
+        <ul class="r-items" id="tools"></ul>
+        <p class="r-rule" aria-hidden="true"></p>
+        <p class="r-total"><span>Total</span><span>One good conversation</span></p>
+        <p class="r-thanks">Thank you, come again</p>
+      </div>
+
+      <div class="contact">
+        <h2>Come say hello</h2>
+        <p>Have a project or a role in mind? I'd love to hear about it.</p>
+        <ul class="contact-buttons" id="contact"></ul>
+        <button class="bell" id="bell" aria-label="Ring the bell">
+          <svg viewBox="0 0 64 48" aria-hidden="true"><path d="M8 40h48M32 8v4M14 40c0-12 8-24 18-24s18 12 18 24" fill="#FFD23F" stroke="#17151F" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="7" r="4" fill="#17151F"/></svg>
+          <span>Ring for service</span>
+        </button>
+      </div>
     </section>
   </main>
-  <footer id="site-footer" class="site-footer"></footer>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Jessica Lam. Built by hand, no templates.</p>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox"><form method="dialog"><button class="lb-close" aria-label="Close">×</button></form><img id="lb-img" alt=""><p id="lb-cap"></p></dialog>
+
   <script src="/js/data.js"></script>
-  <script src="/js/prototype.js"></script>
-  <script src="/js/site.js"></script>
+  <script src="/js/home.js"></script>
 </body>
 </html>

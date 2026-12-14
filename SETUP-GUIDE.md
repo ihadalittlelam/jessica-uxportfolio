@@ -9,7 +9,7 @@ This takes about an hour the first time. After that, publishing a change takes a
 | **This folder** | Your website's files (HTML, CSS, JS, images) | The Figma file |
 | **GitHub** | Stores every saved version of those files online | Version history, in the cloud |
 | **Vercel** | Turns the files on GitHub into a live website, and republishes whenever GitHub changes | Figma's "Publish" button |
-| **Your domain** (jessicalam-art.com) | The address people type | Your name on the door |
+| **Your domain** | The address people type | Your name on the door |
 
 The loop you'll use forever: **edit files → preview locally → commit and push to GitHub → Vercel updates the live site automatically.**
 
@@ -83,37 +83,49 @@ From now on, **every push to GitHub redeploys the site automatically.**
 
 ---
 
-## Part 3: Point jessicalam-art.com at Vercel
+## Part 3: Connect your domain (Cloudflare)
 
-Your domain is probably registered through Squarespace (Squarespace Domains also took over Google Domains). The domain and the Squarespace *website plan* are separate: you'll keep the domain and point it somewhere new.
+Your domain is registered with Cloudflare, so its DNS records live there too. DNS is the internet's address book: you're adding two entries that say "this domain lives at Vercel". Below, replace `jessica.design` with your real domain.
 
 ### 3.1 Add the domain in Vercel
 1. In Vercel, open your project → **Settings → Domains**.
-2. Type `jessicalam-art.com` and click **Add**. Choose the recommended option: add both `jessicalam-art.com` and `www.jessicalam-art.com`, with one redirecting to the other.
-3. Vercel will show **"Invalid Configuration"** and list DNS records to add. Keep this tab open. Typically:
-   - an **A** record for `@` with a value like `76.76.21.21`
-   - a **CNAME** record for `www` with a value like `cname.vercel-dns.com`
+2. Type `jessica.design` and click **Add**. Choose the recommended option: add both `jessica.design` and `www.jessica.design`, with one redirecting to the other.
+3. Vercel will show **"Invalid Configuration"** and list the records it needs. Keep this tab open. Typically:
+   - **A** record, name `@`, value like `76.76.21.21`
+   - **CNAME** record, name `www`, value like `cname.vercel-dns.com`
 
    **Use the exact values Vercel shows you**, since they can differ per project.
 
-### 3.2 Change the DNS records in Squarespace
-1. Log in to **squarespace.com** → **Domains** (or account dashboard → Domains) → click **jessicalam-art.com**.
-2. Open **DNS** (sometimes called **DNS Settings**).
-3. Find the **Squarespace Defaults** preset (the records pointing to your Squarespace site) and **delete** it. Leave any email records (MX, or TXT records for Google Workspace and similar) alone.
-4. Under **Custom Records**, add what Vercel gave you:
-   - Host `@`, Type `A`, Data `76.76.21.21` (or Vercel's value)
-   - Host `www`, Type `CNAME`, Data `cname.vercel-dns.com` (or Vercel's value)
-5. Save.
+### 3.2 Add the records in Cloudflare
+1. Log in at **dash.cloudflare.com** and click your domain.
+2. In the left menu, open **DNS → Records**.
+3. **Clear the way:** if there's already an **A**, **AAAA** or **CNAME** record named `@` (or shown as just your domain) or `www`, delete it (⋯ or **Edit → Delete**). Two records with the same name would fight. Leave **MX** and **TXT** records alone: those are for email.
+4. Click **Add record** and fill in:
+
+   | Type | Name | Content | Proxy status | TTL |
+   |---|---|---|---|---|
+   | `A` | `@` | `76.76.21.21` (Vercel's value) | **DNS only** (grey cloud) | Auto |
+
+   Click **Save**.
+5. Click **Add record** again:
+
+   | Type | Name | Target | Proxy status | TTL |
+   |---|---|---|---|---|
+   | `CNAME` | `www` | `cname.vercel-dns.com` (Vercel's value) | **DNS only** (grey cloud) | Auto |
+
+   Click **Save**.
+
+> **The one Cloudflare gotcha: turn the orange cloud grey.** Cloudflare's "Proxied" setting (orange cloud) puts Cloudflare in front of Vercel. That often stops Vercel from creating your HTTPS certificate, or causes "too many redirects" errors. Click the cloud so it turns grey and says **DNS only**. Vercel already provides speed and security, so you lose nothing.
 
 ### 3.3 Wait, then check
-DNS changes can take from a few minutes to a few hours. Vercel's Domains page turns green ("Valid Configuration") and sets up HTTPS for you. Then visit **https://jessicalam-art.com**.
+Cloudflare is fast, usually a few minutes. Back in Vercel's **Domains** page, the domain turns green ("Valid Configuration") and Vercel sets up HTTPS automatically. Then visit **https://jessica.design**.
 
-### 3.4 Wrap up Squarespace
-Once the new site has worked for a few days:
-- In Squarespace, **cancel the website plan only**, not the domain. Make sure the **domain stays on auto-renew**.
-- Your old page addresses (for example `/decathlon-marketplace`) already redirect to the new pages. That's set up in `vercel.json`.
+### 3.4 Your old domain (jessicalam-art.com)
+That one is still on Squarespace. You can:
+- **Point it at the new site too:** add `jessicalam-art.com` in Vercel's Domains, set it to **redirect** to your new domain, and add the records Vercel shows in Squarespace's DNS settings (Squarespace → Domains → jessicalam-art.com → DNS: delete the "Squarespace Defaults" preset, then add the records under Custom Records). Old links on LinkedIn and résumés keep working, and the redirects in `vercel.json` send visitors to the right case study.
+- **Or let it go:** cancel the Squarespace website plan, then turn off auto-renew on the domain.
 
-**If your domain is registered somewhere else** (GoDaddy, Namecheap, Cloudflare and so on), the steps are the same: find that provider's DNS settings and add the records Vercel shows.
+Either way, cancel the Squarespace *website plan* only once the new site has been live for a few days.
 
 ---
 
@@ -135,5 +147,6 @@ Once the new site has worked for a few days:
 | Changes aren't showing locally | Hard refresh: ⌘ Shift R |
 | Changes aren't showing live | Check the push worked in GitHub Desktop, then check the **Deployments** tab in Vercel for an error |
 | A page is blank | Usually a typo in `js/data.js`, such as a missing comma or quote. In the browser, right-click → Inspect → **Console** shows the line number |
-| Domain still shows Squarespace | DNS hasn't updated yet. Wait, or recheck the records in 3.2 |
+| Domain doesn't load, or shows an old page | DNS hasn't updated yet. Wait, or recheck the records in 3.2 |
+| "Too many redirects", or an HTTPS/certificate error | In Cloudflare, set both records to **DNS only** (grey cloud) |
 | "Address already in use" when starting the preview | A preview is already running. Use it, or change `5173` to another number like `5174` |

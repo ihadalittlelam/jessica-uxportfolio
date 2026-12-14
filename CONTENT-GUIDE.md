@@ -6,10 +6,12 @@
 index.html            Home page layout (you rarely touch this)
 work/<project>/       One folder per case study. Each holds the same small index.html
 404.html              "Page not found"
-css/styles.css        Colours, fonts, spacing. The design tokens are at the top
+css/home.css          The home page's look (the "Design Shop")
+css/styles.css        Case study pages: colours, fonts, spacing. Tokens at the top
 js/data.js            ★ ALL YOUR WORDS: bio, case studies, metrics, images, user flows
 js/prototype.js       ★ Clickable prototypes: screens and hotspots
-js/site.js            How the site behaves (no need to edit)
+js/home.js            How the home page behaves (no need to edit)
+js/site.js            How the case study pages behave (no need to edit)
 images/projects/...   Case study images, one folder per project
 images/branding/      Branding and print work
 vercel.json           Hosting settings and redirects from your old Squarespace URLs

@@ -77,9 +77,9 @@
     dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest(".lightbox-close")) dlg.close(); });
   }
 
-  function figure(im) {
+  function figure(im, eager) {
     return `<button type="button" class="shot" data-zoom data-caption="${esc(im.caption || im.alt)}" aria-label="Enlarge: ${esc(im.alt)}">
-      <img src="${im.src}" alt="${esc(im.alt)}" loading="lazy" decoding="async"></button>`;
+      <img src="${im.src}" alt="${esc(im.alt)}" loading="${eager ? "eager" : "lazy"}" decoding="async"></button>`;
   }
 
   /* ---------- User flow diagram ---------- */
@@ -135,6 +135,35 @@
     $("#hero-try").textContent = S.heroTryLabel;
     window.Prototype($("#hero-proto"), "giftcard", { showStates: false });
 
+    // Wrap the phone in an inspector-style selection (like a selected frame in Figma)
+    const device = $("#hero-proto .proto-device");
+    const sel = document.createElement("div");
+    sel.className = "inspect";
+    sel.innerHTML = `<span class="inspect-label" aria-hidden="true"></span>
+      <span class="inspect-handle tl"></span><span class="inspect-handle tr"></span><span class="inspect-handle bl"></span><span class="inspect-handle br"></span>
+      <span class="inspect-size" aria-hidden="true">375 × 812</span>`;
+    device.before(sel); sel.prepend(device);
+    const label = $(".inspect-label", sel);
+    label.textContent = "Frame: " + $("#hero-proto .proto-where").textContent;
+    $("#hero-proto").addEventListener("proto:change", () => { label.textContent = "Frame: " + $("#hero-proto .proto-where").textContent; });
+
+    // Cursor coordinate readout over the hero canvas
+    const band = $("#hero-band"), coords = $("#coords");
+    if (band && coords && matchMedia("(hover: hover)").matches) {
+      band.addEventListener("pointermove", e => {
+        const r = band.getBoundingClientRect(), x = Math.round(e.clientX - r.left), y = Math.round(e.clientY - r.top);
+        coords.style.left = x + "px"; coords.style.top = y + "px";
+        coords.textContent = `X ${x}  Y ${y}`;
+      });
+    }
+
+    // Infinite ticker: every metric from every case study, looped
+    const items = [];
+    P.forEach(p => (p.metrics || []).slice(0, 2).forEach(m => items.push(
+      `<li><span class="ticker-value">${fmt(m.value, m)}</span><span class="ticker-label">${esc(m.label)} · <a href="/work/${p.slug}/">${esc(p.title.replace("Decathlon ", ""))}</a></span></li>`)));
+    const tickerList = `<ul class="ticker-list">${items.join("")}</ul>`;
+    $("#ticker-track").innerHTML = tickerList + tickerList.replace('<ul class="ticker-list">', '<ul class="ticker-list" aria-hidden="true">').replace(/<a /g, '<a tabindex="-1" ');
+
     // Work list with filters
     const filters = ["All", "Research", "A/B tested", "Prototype", "App", "Food & beverage"];
     const fl = $("#work-filters");
@@ -186,7 +215,9 @@
     showStep(0);
 
     // Branding gallery
-    $("#brand-strip").innerHTML = S.branding.map(b => `<li>${figure(b)}<span>${esc(b.caption)}</span></li>`).join("");
+    // Infinite gallery: the list is drawn twice so the loop is seamless; the copy is hidden from screen readers
+    const strip = S.branding.map(b => `<li>${figure(b, true)}<span>${esc(b.caption)}</span></li>`).join("");
+    $("#gallery-track").innerHTML = `<ul class="brand-strip">${strip}</ul><ul class="brand-strip" aria-hidden="true">${strip.replace(/<button /g, '<button tabindex="-1" ')}</ul>`;
 
     // About
     $("#about-body").innerHTML = S.about;
