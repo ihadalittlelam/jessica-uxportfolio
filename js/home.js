@@ -229,4 +229,95 @@
     } catch (e) { /* no sound support: the bell still wiggles */ }
     bell.querySelector("span").textContent = "Ding! I'll be right with you. Email is fastest.";
   });
+
+  /* ---------- Pinchable face on the staff ID card ----------
+     Grab any spot on the photo and drag: that spot stretches toward the cursor
+     like jelly, then wobbles back when you let go. Drawn with WebGL; if the
+     browser can't, the plain <img> simply stays. */
+  (function pinchableFace() {
+    const box = $("#face"), img = box && box.querySelector("img");
+    if (!img) return;
+    const cv = document.createElement("canvas");
+    const gl = cv.getContext("webgl", { premultipliedAlpha: false });
+    if (!gl) return;
+
+    const shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, shader(gl.VERTEX_SHADER, `
+      attribute vec2 a; varying vec2 v;
+      void main() { v = vec2(a.x * .5 + .5, .5 - a.y * .5); gl_Position = vec4(a, 0., 1.); }`));
+    // Each pixel looks back along the pull: pixels near the grabbed spot move the most.
+    gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, `
+      precision mediump float; varying vec2 v;
+      uniform sampler2D t; uniform vec2 grab; uniform vec2 pull; uniform float radius;
+      void main() {
+        vec2 d = v - (grab + pull);
+        float w = exp(-dot(d, d) / (radius * radius));
+        gl_FragColor = texture2D(t, clamp(v - pull * w, 0., 1.));
+      }`));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    gl.useProgram(prog);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const aLoc = gl.getAttribLocation(prog, "a");
+    gl.enableVertexAttribArray(aLoc); gl.vertexAttribPointer(aLoc, 2, gl.FLOAT, false, 0, 0);
+    const uGrab = gl.getUniformLocation(prog, "grab"), uPull = gl.getUniformLocation(prog, "pull");
+    gl.uniform1f(gl.getUniformLocation(prog, "radius"), 0.2);
+
+    const draw = (g, p) => { gl.uniform2f(uGrab, g[0], g[1]); gl.uniform2f(uPull, p[0], p[1]); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+
+    function start() {
+      const size = Math.round(box.clientWidth * Math.min(devicePixelRatio || 1, 2));
+      cv.width = cv.height = size; gl.viewport(0, 0, size, size);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      cv.setAttribute("role", "img");
+      cv.setAttribute("aria-label", img.alt + ". Drag to stretch it.");
+      img.replaceWith(cv);
+      draw([0.5, 0.5], [0, 0]);
+    }
+    if (img.complete && img.naturalWidth) start(); else img.addEventListener("load", start, { once: true });
+
+    // Where the pointer is, from 0 to 1 across the photo.
+    const at = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+    let grab = [0.5, 0.5], pull = [0, 0], vel = [0, 0], from = null, raf = 0;
+    const MAX = 0.32; // how far a spot can be pulled, as a share of the photo
+
+    cv.addEventListener("pointerdown", (e) => {
+      e.preventDefault(); cancelAnimationFrame(raf);
+      try { cv.setPointerCapture(e.pointerId); } catch (err) { /* keep going without capture */ }
+      from = at(e); grab = [from[0] - pull[0], from[1] - pull[1]]; // keep hold of a spot that's still wobbling
+      box.classList.add("pinching", "pinched");
+    });
+    cv.addEventListener("pointermove", (e) => {
+      if (!from) return;
+      const p = at(e);
+      let dx = p[0] - grab[0], dy = p[1] - grab[1];
+      const len = Math.hypot(dx, dy);
+      if (len > MAX) { dx = dx / len * MAX; dy = dy / len * MAX; } // stretches only so far
+      pull = [dx, dy]; draw(grab, pull);
+    });
+    const release = () => {
+      if (!from) return;
+      from = null; box.classList.remove("pinching");
+      if (reduced) { pull = [0, 0]; return draw(grab, pull); }
+      // Spring back with a jelly wobble.
+      vel = [0, 0];
+      const step = () => {
+        vel = [vel[0] * 0.8 - pull[0] * 0.18, vel[1] * 0.8 - pull[1] * 0.18];
+        pull = [pull[0] + vel[0], pull[1] + vel[1]];
+        draw(grab, pull);
+        if (Math.hypot(...pull) + Math.hypot(...vel) > 0.0008) raf = requestAnimationFrame(step);
+        else { pull = [0, 0]; draw(grab, pull); }
+      };
+      raf = requestAnimationFrame(step);
+    };
+    cv.addEventListener("pointerup", release);
+    cv.addEventListener("pointercancel", release);
+  })();
 })();

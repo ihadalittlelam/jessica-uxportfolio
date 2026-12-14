@@ -5,10 +5,14 @@
   <meta name="description" content="Jessica Lam is a UX designer and researcher in Hong Kong. Pick a case study from the vending machine, from Decathlon, Italian Tomato and Kollabo.">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="/images/logos/01.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/images/icons/icon-512.png">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+  <!-- Rounded bubble font for the 林 on the shop sign; text= loads only that one character -->
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@900&text=%E6%9E%97&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/home.css">
 </head>
 <body>
@@ -49,7 +53,10 @@
             <div class="badge" tabindex="0" aria-label="Staff card: Jessica Lam, UX designer and researcher, Hong Kong">
               <div class="badge-hole" aria-hidden="true"></div>
               <p class="badge-shop">Staff</p>
-              <div class="badge-photo"><img src="/images/logos/01.png" alt=""></div>
+              <div class="badge-photo" id="face">
+                <img src="/images/profile/jessica.jpg" alt="Photo of Jessica Lam">
+                <span class="pinch-hint" aria-hidden="true">Pinch my face!</span>
+              </div>
               <p class="badge-name">Jessica Lam</p>
               <p class="badge-role">UX designer and researcher</p>
               <div class="badge-barcode" aria-hidden="true"></div>
