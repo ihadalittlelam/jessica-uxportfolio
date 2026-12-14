@@ -1,0 +1,85 @@
+# Editing your portfolio
+
+## Where things live
+
+```
+index.html            Home page layout (you rarely touch this)
+work/<project>/       One folder per case study. Each holds the same small index.html
+404.html              "Page not found"
+css/styles.css        Colours, fonts, spacing. The design tokens are at the top
+js/data.js            ★ ALL YOUR WORDS: bio, case studies, metrics, images, user flows
+js/prototype.js       ★ Clickable prototypes: screens and hotspots
+js/site.js            How the site behaves (no need to edit)
+images/projects/...   Case study images, one folder per project
+images/branding/      Branding and print work
+vercel.json           Hosting settings and redirects from your old Squarespace URLs
+.image-sources.txt    Which Squarespace image each file came from
+```
+
+## Change some words
+Open `js/data.js`, find the text, edit it, save, refresh. Text in `backticks` can include `<strong>bold</strong>` and links.
+
+## Add a new case study
+1. Put images in a new folder, for example `images/projects/new-thing/01.png`, `02.png` and so on.
+2. In `js/data.js`, copy a whole project block (from `{` to `},`) and paste it where you want it in the list. The order in the file is the order on the home page.
+3. Change `slug` to something like `new-thing`. That becomes the page address `/work/new-thing/`.
+4. Duplicate any folder inside `work/` (for example `work/kollabo`) and rename the copy to the same slug. Don't edit the file inside: it reads everything from `data.js`.
+5. Update the text, `img("new-thing", 1, "png", "Alt text")` image calls, metrics and flow.
+
+### Metrics
+```js
+{ value: 2.93, from: 1.49, suffix: "%", decimals: 2, label: "storefront conversion, up from 1.49%" }
+```
+`from` is optional: the number counts up from there when it scrolls into view. Put the context in `label` so the number makes sense on its own.
+
+### User flow
+`columns` lists the steps left to right. Several steps in one column means a branch. `edges` connects steps by `id`. Add `isNew: true` to highlight steps your redesign introduced.
+
+---
+
+## Turn your Figma screens into a clickable prototype
+
+You don't need separate files for each screen. A prototype cuts each screen out of **one exported board**.
+
+1. **In Figma**, put your screens side by side in one frame and export it as PNG at 1x or 2x. Save it as, for example, `images/projects/marketplace/proto.png`.
+2. **Find its size:** in Finder, select the file and press ⌘ I (look under More Info → Dimensions).
+3. **Find each screen's crop:** in Figma, select a screen. Its X, Y, W and H relative to the exported frame are the crop. If you exported at 2x, multiply them by 2.
+4. **In `js/prototype.js`**, copy the `giftcard` block, rename it (for example `marketplace`), and fill in `image`, `imageSize`, `start` and the `screens` with their `crop`. Start with empty `hotspots: []`.
+5. **In `js/data.js`**, add `prototype: "marketplace",` to the project, and add a section with `prototype: true` where the phone should appear:
+   ```js
+   { id: "prototype", title: "Try the prototype", prototype: true, body: `<p>…</p>` },
+   ```
+6. **Draw hotspots visually:** open the case study with `?edit` at the end of the address, for example
+   `http://localhost:5173/work/decathlon-marketplace/?edit`
+   Drag a box over anything tappable. The code for that hotspot is copied to your clipboard. Paste it into that screen's `hotspots`, then change `SCREEN_ID` to where it should go and write a label ("Open the cart"). The label is what screen-reader users hear.
+7. Remove `?edit` and click through it.
+
+**Tips**
+- `to: "back"` returns to the previous screen.
+- `scroll: "bottom"` opens a tall screen scrolled to the end, which is useful for toasts and sticky footers.
+- `states` adds buttons under the phone for jumping to edge cases. Recruiters love seeing empty and error states.
+- `flowMap` links user-flow steps to screens, so clicking a step in the diagram opens that screen.
+- Screens can come from **different images**: give a screen its own `image` and `imageSize`.
+- **Before/after (A/B) toggle:** give two screens `pair` (pointing at each other) and `version: "before"` / `"after"`. A "Show the original / Show my redesign" button appears under the phone. The Marketplace prototype is the example to copy.
+
+**Prototypes still in Adobe XD:** Italian Tomato and Kollabo link to their XD prototypes with buttons. Adobe has stopped developing XD, so those links may stop working one day. Recreating them in Figma, or with the method above, protects them.
+
+---
+
+## UX writing guide for your case studies
+
+The copy in `data.js` follows these rules. Keep using them as you add work.
+
+1. **Lead with the outcome.** Hiring managers skim. The summary line states the problem and the result in two sentences: "Shoppers couldn't tell X. I made Y visible, and conversion nearly doubled."
+2. **One idea per paragraph, at most 3 sentences.** If a paragraph needs a fourth sentence, it's two paragraphs.
+3. **"I" for your decisions, "we" for team results.** "I ran the affinity map." "We ran a 50/50 A/B test." Be clear about what was yours.
+4. **Numbers with context.** Not "+180%", but "+180% gift cards used". Say what changed, compared with what, and over what period.
+5. **Show the honest results too.** The shipping test didn't move its main metric, and the page says so, then explains why it still launched. That shows judgment, and it reads as more credible than a page where every test won.
+6. **Name things like users do.** "Gift Cards Wallet", not "stored value instrument module".
+7. **Use the user's words in research.** The yellow sticky notes are for real quotes. The ones in there now paraphrase what each case study describes, so **replace them with verbatim quotes from your interviews or reviews** where you have them.
+8. **Sentence case for everything.** Buttons say what they do: "Email me", "Open the app prototype".
+9. **Alt text describes the image's job.** "Mid-fi product page with seller terms", not "image 14".
+10. **End with a reflection:** what you'd do next time. It shows you keep learning.
+
+### Case study structure
+**Problem → Research → User flow → (Prototype) → Design → Results.** The outcome numbers sit at the top as well, for skimmers.
