@@ -15,9 +15,9 @@
       <a class="skip" href="#main">Skip to content</a>
       <a class="brand" href="/">${esc(S.name)}</a>
       <nav aria-label="Main">
-        <a href="/#work">Work</a>
-        <a href="/#process">Process</a>
-        <a href="/#about">About</a>
+        <a href="/#work">Case studies</a>
+        <a href="/#process">How I work</a>
+        <a href="/#about">Contact</a>
         <a href="${S.resume}">Résumé</a>
       </nav>`;
     const footer = $("#site-footer");

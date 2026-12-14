@@ -1,6 +1,6 @@
 # Updating the design, step by step
 
-The case study pages are styled by **`css/styles.css`**; the home page has its own file, **`css/home.css`** (see Step 3). The top of that file is a list of **design tokens**, like Figma variables. Change a token once and every place that uses it updates.
+The whole site uses one look, "Jessica's Design Shop": mint tiles, thick black outlines, hard sticker shadows and bright shop colours. It lives in two files: **`css/home.css`** for the home page and **`css/styles.css`** for the case study pages. The top of each file is a list of **design tokens**, like Figma variables. Change a token once and every place that uses it updates. **Use the same colour values in both files** so the pages keep matching.
 
 ## Step 0: Set up your workspace (once)
 
@@ -18,54 +18,41 @@ The case study pages are styled by **`css/styles.css`**; the home page has its o
 
 ## Step 1: Change the colours
 
-Open `css/styles.css`. Near the top:
-
-```css
---bg: #0a0f1f;          /* page background: deep navy */
---surface: #111934;     /* panels, cards, the prototype stage */
---surface-2: #18223f;   /* raised items: chips, flow nodes */
---text: #e8ebf5;        /* main text */
---muted: #98a1bb;       /* secondary text */
---accent: #5b6bff;      /* links, buttons, selected states */
---signal: #ffe27a;      /* data: metrics, ticker, research quotes */
-```
-
-- Replace a hex value, save, and refresh.
-- **Tip:** try palettes in Figma first, then copy the hex codes across.
-- **Keep contrast accessible.** Check `--text` and `--muted` against `--bg` with a contrast checker (for example webaim.org/resources/contrastchecker). Aim for **4.5:1** or higher.
-- `--accent-soft` is the accent at low opacity. If you change `--accent`, update its numbers too: `rgba(R, G, B, 0.18)` using your new colour's RGB.
-
-**Want a light theme instead?** Swap the values: light `--bg` and `--surface`, dark `--text`. Also change `color-scheme: dark` to `light` near the top of the file.
-
-## Step 2: Change the fonts
-
-1. Pick fonts at **fonts.google.com** → select styles → **Get embed code** → copy the `<link href="...">` URL.
-2. Replace the existing Google Fonts link in **every** HTML file: `index.html`, `404.html` and each `work/*/index.html`. Tip: VS Code's **Find in Files** (⌘ Shift F) with **Replace All** does them all at once.
-3. In `styles.css`, update the font names:
-   ```css
-   --sans: "Your Font", "Helvetica Neue", Arial, sans-serif;
-   --mono: "Your Mono Font", ui-monospace, Menlo, monospace;
-   ```
-   `--sans` is used for everything; `--mono` only for the "inspector" labels (numbers, tags, dimensions).
-
-**Type sizes** are the `--t-...` tokens. `--t-hero` is the big headline. `clamp(min, preferred, max)` means it grows with the window but never goes below the minimum or above the maximum.
-
-## Step 3: The home page ("Jessica's Design Shop")
-
-The home page has its own look and its own two files: **`css/home.css`** (style) and **`js/home.js`** (interactions). The case study pages still use `styles.css`, so Steps 1 and 2 change those pages, and this step changes the home page.
-
-**Colours and fonts:** the tokens are at the top of `css/home.css`:
+Open `css/styles.css` (case studies) and `css/home.css` (home page). Near the top of each:
 
 ```css
 --ink: #17151F;      /* every outline and most text */
 --tile: #BFE3D0;     /* mint wall tiles, the page background */
---green: #0E7A55;    /* shop sign and vending machine */
---red: #E63B2E;      /* main buttons */
---yellow: #FFD23F;   /* stickers, ID card, highlights */
---blue: #2E5BFF;     /* focus outlines, the round sticker */
+--tile-line: #A6D3BD;/* the lines between the tiles */
+--green: #0E7A55;    /* shop sign, vending machine, the prototype frame */
+--red: #E63B2E;      /* main buttons, "Next project" */
+--yellow: #FFD23F;   /* stickers, results, research quotes */
+--blue: #2E5BFF;     /* link underlines and keyboard focus */
+--paper: #FFFFFF;    /* the white sheets and cards */
 ```
 
-The fonts are **Dela Gothic One** (headings) and **Bricolage Grotesque** (everything else). Change them the same way as Step 2, in `index.html` and in `--display` / `--body`.
+- Replace a hex value, save, and refresh. Change it in **both** files.
+- **Tip:** try palettes in Figma first, then copy the hex codes across.
+- **Keep contrast accessible.** Check `--ink` against `--tile`, `--yellow` and `--paper` with a contrast checker (for example webaim.org/resources/contrastchecker). Aim for **4.5:1** or higher. `--muted` (case studies only) is the grey for small labels; check it against white too.
+- **Outlines and shadows** are tokens as well: `--line` is the 3px black outline, `--pop` the hard shadow. Make `--line` 2px for a lighter feel, or set `--pop` to `none` to drop the shadows.
+
+## Step 2: Change the fonts
+
+The fonts are **Dela Gothic One** for headings and **Bricolage Grotesque** for everything else.
+
+1. Pick fonts at **fonts.google.com** → select styles → **Get embed code** → copy the `<link href="...">` URL.
+2. Replace the existing Google Fonts link in **every** HTML file: `index.html`, `404.html` and each `work/*/index.html`. Tip: VS Code's **Find in Files** (⌘ Shift F) with **Replace All** does them all at once.
+3. In both CSS files, update the font names:
+   ```css
+   --display: "Your Heading Font", "Arial Black", sans-serif;
+   --body: "Your Body Font", "Helvetica Neue", Arial, sans-serif;
+   ```
+
+**Type sizes** on case study pages are the `--t-...` tokens in `styles.css`. Where you see `clamp(min, preferred, max)`, the size grows with the window but never goes below the minimum or above the maximum.
+
+## Step 3: The home page ("Jessica's Design Shop")
+
+The home page's style is in **`css/home.css`** and its interactions in **`js/home.js`**.
 
 **What each part is, and where to change it:**
 
@@ -86,13 +73,13 @@ The fonts are **Dela Gothic One** (headings) and **Bricolage Grotesque** (everyt
 
 - `--wrap: 1180px` is the maximum content width.
 - `--gap` is the space between columns.
-- `--radius-s` (small) and `--radius-l` (large) are the corner radiuses.
-- Section padding is the `padding-block` on `.work, .process, .branding, .about`.
+- `--radius` (case studies) sets the corner rounding of cards and panels.
+- Space between home page sections is the `padding-block` on `main > section` in `home.css`.
 
 ## Step 5: Check it, then publish
 
 1. **Check mobile:** in Chrome, right-click → **Inspect** → click the phone/tablet icon (top-left of the panel), then choose iPhone.
-2. **Check keyboard use:** press Tab through the page. Every link and button should show a yellow focus outline.
+2. **Check keyboard use:** press Tab through the page. Every link and button should show a blue focus outline.
 3. **Publish:** GitHub Desktop → write a summary ("Try lighter accent colour") → **Commit to main** → **Push origin**. Vercel updates the live site in about 30 seconds.
 
 **Trying a big change?** Make a branch first (**Current Branch → New Branch**, for example `light-theme`) and push it. Vercel gives that branch its own preview link, which you can share for feedback before merging.
