@@ -12,16 +12,36 @@
 
 window.SITE = {
   name: "Jessica Lam",
-  role: "UX designer and researcher",
+  role: "UX designer and vibe coder",
   email: "jesslam.design@gmail.com",
   linkedin: "https://www.linkedin.com/in/jessicalamdesign/",
   resume: "/resume.pdf", // drop your résumé PDF in the project folder with this name
   location: "Hong Kong",
+  // Order slip on the home page: paste your Web3Forms access key here (free, from web3forms.com).
+  // While it's empty, the slip falls back to opening the visitor's email app instead.
+  formKey: "94c8f9ed-3deb-48d9-9fd7-9098fbb3da59",
 
   heroTitle: "I design the screens people actually finish.",
-  heroIntro: `I'm Jessica, a UX designer and researcher with 7 years in e-commerce and hospitality.
-    At Decathlon I used session replays, reviews and A/B tests to find where shoppers gave up,
-    then redesigned those moments until the numbers moved.`,
+  heroIntro: `I'm Jessica, a UX designer with 7 years in e-commerce and hospitality, and a vibe coder.
+    I run the design thinking process on every design, then build it into working code with AI tools,
+    so teams can click the real thing instead of imagining it.`,
+
+  /* The "House special" board on the home page: what sets you apart.
+     Each row compares the usual order with yours. Use true/false for the ticks,
+     or write a short word instead. */
+  special: {
+    title: "House special",
+    intro: "Most UX designers hand over a picture of the product. I hand over the product.",
+    columns: ["The usual order", "Jessica's set"],
+    rows: [
+      { item: "Research and usability testing", usual: true, mine: true },
+      { item: "Design thinking on every design, not just the big projects", usual: "Sometimes", mine: true },
+      { item: "Hi-fi designs in Figma", usual: true, mine: true },
+      { item: "A working prototype in real code", usual: false, mine: true },
+      { item: "Ideas tested as working code, early on", usual: false, mine: true }
+    ],
+    proof: "This website is one. I designed it and vibe coded it with AI tools: the vending machine, the queue tickets, even the face you can pinch."
+  },
   heroTryLabel: "This is the Gift Card Wallet I designed for Decathlon's app. Tap \"Gift Cards Wallet\" to try it.",
 
   about: `<p>I started in graphic design and illustration, moved into key account and project

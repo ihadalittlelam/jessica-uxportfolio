@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>Jessica Lam, UX designer and researcher</title>
-  <meta name="description" content="Jessica Lam is a UX designer and researcher in Hong Kong. Pick a case study from the vending machine, from Decathlon, Italian Tomato and Kollabo.">
+  <title>Jessica Lam, UX designer and vibe coder</title>
+  <meta name="description" content="Jessica Lam is a UX designer and vibe coder in Hong Kong who runs design thinking on every design, then builds it in code. Pick a case study from the vending machine, from Decathlon, Italian Tomato and Kollabo.">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
@@ -50,7 +50,7 @@
 
           <div class="lanyard" id="lanyard">
             <div class="strap" aria-hidden="true"></div>
-            <div class="badge" tabindex="0" aria-label="Staff card: Jessica Lam, UX designer and researcher, Hong Kong">
+            <div class="badge" tabindex="0" aria-label="Staff card: Jessica Lam, UX designer and vibe coder, Hong Kong">
               <div class="badge-hole" aria-hidden="true"></div>
               <p class="badge-shop">Staff</p>
               <div class="badge-photo" id="face">
@@ -58,13 +58,13 @@
                 <span class="pinch-hint" aria-hidden="true">Pinch my face!</span>
               </div>
               <p class="badge-name">Jessica Lam</p>
-              <p class="badge-role">UX designer and researcher</p>
+              <p class="badge-role">UX designer + vibe coder</p>
               <div class="badge-barcode" aria-hidden="true"></div>
             </div>
           </div>
 
           <!-- Stickers: drag them around. -->
-          <div class="sticker s-yellow" style="--x:56%; --y:66%; --r:-8deg" data-drag>7 years in e‑commerce and hospitality</div>
+          <div class="sticker s-yellow" style="--x:62%; --y:68%; --r:-8deg" data-drag>7 years in e‑commerce and hospitality</div>
           <div class="sticker s-blue round" style="--x:83%; --y:6%; --r:10deg" data-drag>Based in Hong Kong</div>
           <div class="sticker s-white" style="--x:78%; --y:84%; --r:5deg" data-drag>A/B tested, not guessed</div>
         </div>
@@ -104,6 +104,25 @@
         <div class="tray" id="tray" aria-live="polite">
           <p class="tray-empty">Your pick drops here.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- HOUSE SPECIAL: what sets Jessica apart. Words live in js/data.js under "special". -->
+    <section class="special-zone" id="special" aria-labelledby="special-h">
+      <div class="menu-board">
+        <div class="menu-head">
+          <h2 id="special-h"></h2>
+          <p id="special-intro"></p>
+        </div>
+        <table class="menu-table">
+          <thead><tr><th scope="col"><span class="sr-only">What you get</span></th><th scope="col" id="col-usual"></th><th scope="col" id="col-mine" class="mine"></th></tr></thead>
+          <tbody id="special-rows"></tbody>
+        </table>
+        <div class="menu-foot">
+          <p id="special-proof"></p>
+          <button class="btn btn-red" id="order-set">Order this set</button>
+        </div>
+        <div class="stamp" id="stamp" aria-hidden="true">Order up!</div>
       </div>
     </section>
 
@@ -158,6 +177,32 @@
           <svg viewBox="0 0 64 48" aria-hidden="true"><path d="M8 40h48M32 8v4M14 40c0-12 8-24 18-24s18 12 18 24" fill="#FFD23F" stroke="#17151F" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="7" r="4" fill="#17151F"/></svg>
           <span>Ring for service</span>
         </button>
+
+        <!-- Order slip: sent to Jessica's inbox through Web3Forms (key in js/data.js, "formKey"). -->
+        <form class="slip" id="slip" aria-labelledby="slip-h">
+          <div class="slip-head">
+            <h3 id="slip-h">Order slip</h3>
+            <span class="slip-no" id="slip-no" aria-hidden="true"></span>
+          </div>
+          <fieldset>
+            <legend>What can I make for you?</legend>
+            <div class="slip-items">
+              <label><input type="checkbox" name="item" value="A UX design role on your team"><span>A UX design role</span></label>
+              <label><input type="checkbox" name="item" value="Research and usability testing"><span>Research and testing</span></label>
+              <label><input type="checkbox" name="item" value="A design, built into working code"><span>A design, built in code</span></label>
+              <label><input type="checkbox" name="item" value="Just a chat"><span>Just a chat</span></label>
+            </div>
+          </fieldset>
+          <label class="slip-field">Your name<input name="name" autocomplete="name"></label>
+          <label class="slip-field">Your email, so I can reply<input name="email" type="email" autocomplete="email" required></label>
+          <!-- Spam trap: people never see or fill this; bots often do -->
+          <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="slip-field">Anything else I should know?<textarea name="note" rows="3"></textarea></label>
+          <div class="slip-foot">
+            <button class="btn btn-red" type="submit">Send order</button>
+            <p class="slip-hint" id="slip-hint" role="status">Goes straight to my inbox.</p>
+          </div>
+        </form>
       </div>
     </section>
   </main>

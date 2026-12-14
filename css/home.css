@@ -43,6 +43,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--paper); padding: .5em 1em; border: var(--line); }
 .skip:focus { left: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .btn {
   display: inline-flex; align-items: center; gap: .5em; padding: .7em 1.2em;
@@ -99,7 +100,7 @@ main > section { width: min(100% - 2 * var(--gap), var(--wrap)); margin: 0 auto;
   background: radial-gradient(circle at 75% 40%, #FFF2B8 0 30%, transparent 60%), var(--paper);
 }
 .hero-copy h1 { font-size: clamp(2.4rem, 6vw, 4.8rem); margin-bottom: .35em; }
-.hero-copy > p { max-width: 36rem; font-size: 1.15rem; }
+.hero-copy > p { max-width: 32rem; font-size: 1.15rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.5rem; }
 
 /* Lanyard + badge: swings when you hover or focus it */
@@ -170,7 +171,7 @@ main > section { width: min(100% - 2 * var(--gap), var(--wrap)); margin: 0 auto;
 .machine-filters button { padding: .3em .9em; background: var(--paper); border: 2px solid var(--ink); border-radius: 999px; font-weight: 700; font-size: .9rem; }
 .machine-filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 
-.slots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem 1rem; }
+.slots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1rem; }
 .slot { position: relative; padding-bottom: 14px; }
 .slot::after { /* the shelf + spiral */ content: ""; position: absolute; left: -6px; right: -6px; bottom: 0; height: 12px; background: repeating-linear-gradient(90deg, #8B93A1 0 4px, #C5CAD3 4px 10px); border: 2px solid var(--ink); border-radius: 4px; }
 .slot button {
@@ -207,6 +208,34 @@ main > section { width: min(100% - 2 * var(--gap), var(--wrap)); margin: 0 auto;
 .pick-stats { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1rem; padding: 0; list-style: none; }
 .pick-stats li { padding: .4em .7em; background: var(--yellow); border: 2px solid var(--ink); border-radius: 8px; font-size: .9rem; max-width: 15rem; line-height: 1.25; }
 .pick-stats b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.4rem; }
+
+/* ---------- House special: a cha chaan teng style menu board ---------- */
+.menu-board { position: relative; max-width: 940px; margin: 0 auto; background: var(--paper); border: var(--line); border-radius: 18px; box-shadow: 8px 8px 0 var(--ink); overflow: hidden; }
+.menu-head { padding: clamp(1.2rem, 3vw, 2rem) clamp(1.2rem, 4vw, 2.5rem); background: var(--red); color: var(--paper); border-bottom: var(--line); }
+.menu-head h2 { margin: 0 0 .2em; color: var(--yellow); text-shadow: 3px 3px 0 var(--ink); }
+.menu-head p { margin: 0; font-size: clamp(1.1rem, 2.2vw, 1.35rem); font-weight: 700; max-width: 36rem; }
+.menu-table { width: 100%; border-collapse: collapse; }
+.menu-table th, .menu-table td { padding: .85rem clamp(.8rem, 3vw, 2.5rem); text-align: center; border-bottom: 2px dashed var(--ink); }
+.menu-table tbody th { text-align: left; font-weight: 700; font-size: 1.05rem; }
+.menu-table thead th { font-weight: 800; font-size: .95rem; border-bottom: var(--line); }
+.menu-table .mine { background: #FFF4C2; }
+.menu-table thead .mine { background: var(--yellow); font-family: var(--display); font-weight: 400; font-size: 1.05rem; }
+.menu-table tbody tr:hover { background: #F2FAF6; }
+.menu-table tbody tr:hover .mine { background: #FFEB99; }
+.tick, .nope { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; font-weight: 900; }
+.tick { background: var(--paper); border: 2px solid var(--ink); }
+.tick-mine { background: var(--green); color: var(--paper); border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+.nope { color: #8A8794; font-size: 1.4rem; }
+.maybe { font-size: .9rem; font-weight: 700; color: var(--muted, #4A4757); }
+.menu-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: clamp(1.2rem, 3vw, 1.8rem) clamp(1.2rem, 4vw, 2.5rem); }
+.menu-foot p { margin: 0; max-width: 38rem; font-weight: 600; }
+.stamp {
+  position: absolute; right: clamp(.6rem, 4%, 2.5rem); top: clamp(.8rem, 3vw, 2rem); padding: .2em .6em; pointer-events: none;
+  font-family: var(--display); font-size: clamp(1.2rem, 3.5vw, 2.4rem); color: var(--yellow);
+  border: 5px solid var(--yellow); border-radius: 12px; rotate: -10deg; opacity: 0;
+}
+.stamp.down { animation: stamp .45s cubic-bezier(.3, 1.6, .5, 1) forwards; }
+@keyframes stamp { from { opacity: 0; scale: 2.2; } to { opacity: .9; scale: 1; } }
 
 /* ---------- 3. Queue ticket ---------- */
 .queue { display: grid; grid-template-columns: 340px 1fr; gap: 2rem; align-items: start; }
@@ -269,6 +298,53 @@ main > section { width: min(100% - 2 * var(--gap), var(--wrap)); margin: 0 auto;
 .contact h2 { font-size: clamp(2.4rem, 6vw, 4.4rem); }
 .contact > p { font-size: 1.2rem; }
 .contact-buttons { list-style: none; margin: 1.5rem 0 2rem; padding: 0; display: flex; flex-wrap: wrap; gap: .8rem; }
+.contact { position: sticky; top: 5rem; } /* stays in view while the long receipt scrolls past */
+
+/* Order slip: a cha chaan teng order pad */
+.slip {
+  margin-top: 2rem; max-width: 30rem; background: var(--paper); border: var(--line); border-radius: 6px; box-shadow: var(--pop); rotate: 1deg;
+  background-image: repeating-linear-gradient(transparent 0 33px, #D6E9F7 33px 35px); background-position: 0 4.6rem;
+}
+/* Pad top: punched binding holes, ink title, a stamped number and a dashed tear-off line.
+   No red up here, so "Send order" is the only loud thing on the slip. */
+.slip-head {
+  position: relative; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1.7rem 1.2rem .8rem; background: var(--paper); color: var(--ink);
+  border-bottom: 2px dashed var(--ink); border-radius: 6px 6px 0 0;
+}
+.slip-head::before { /* the row of punched holes along the top of the pad */
+  content: ""; position: absolute; left: 1.2rem; right: 1.2rem; top: .55rem; height: 10px;
+  background: radial-gradient(circle, var(--tile) 0 3.5px, var(--ink) 3.5px 5px, transparent 5px) 0 0 / 22px 10px repeat-x;
+}
+.slip-head h3 { margin: 0; font-size: 1.5rem; }
+.slip-no {
+  padding: .15em .55em; font-family: ui-monospace, Menlo, monospace; font-weight: 700; font-size: .9rem;
+  border: 2px solid var(--ink); border-radius: 4px; rotate: -4deg; opacity: .8;
+}
+.slip fieldset { margin: 1.5rem 0 0; padding: 0 1.2rem .4rem; border: 0; }
+.slip legend { padding: 0; font-weight: 800; margin-bottom: .6rem; }
+.slip-items { display: flex; flex-wrap: wrap; gap: .5rem; }
+.slip-items label { cursor: pointer; }
+.slip-items input { position: absolute; opacity: 0; pointer-events: none; }
+.slip-items span { display: inline-block; padding: .35em .85em; background: var(--paper); border: 2px solid var(--ink); border-radius: 999px; font-weight: 700; font-size: .95rem; transition: transform .1s; }
+.slip-items span::before { content: "+ "; }
+.slip-items input:checked + span { background: var(--yellow); box-shadow: 2px 2px 0 var(--ink); }
+.slip-items input:checked + span::before { content: "✓ "; }
+.slip-items input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+.slip-items label:active span { transform: scale(.95); }
+.slip-field { display: grid; gap: .3rem; padding: .6rem 1.2rem 0; font-weight: 800; }
+.slip-field input, .slip-field textarea {
+  width: 100%; padding: .5em .7em; font: 500 1rem/1.4 var(--body); color: var(--ink);
+  background: rgba(255, 255, 255, .85); border: 2px solid var(--ink); border-radius: 8px; resize: vertical;
+}
+.slip-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: 1rem 1.2rem 1.2rem; }
+.slip-hint { margin: 0; font-size: .9rem; font-weight: 600; }
+.slip-hint.warn { color: var(--red); }
+.slip-hint.ok { color: var(--green); font-weight: 800; }
+.slip .trap { position: absolute; left: -9999px; }
+.slip.sent { animation: slip-in .4s ease-out; }
+@keyframes slip-in { from { rotate: -3deg; scale: .97; } }
+
 .bell { display: inline-flex; align-items: center; gap: .8rem; padding: .6em 1.2em .6em .8em; background: none; border: 2px dashed var(--ink); border-radius: 14px; font-weight: 700; }
 .bell svg { width: 64px; height: 48px; transform-origin: 50% 20%; }
 .bell.ring svg { animation: ding .6s; }
@@ -298,10 +374,16 @@ main > section { width: min(100% - 2 * var(--gap), var(--wrap)); margin: 0 auto;
   .machine-side { flex-direction: row; flex-wrap: wrap; }
   .display, .keypad { flex: 1 1 200px; }
   .coin { display: none; }
-  .slots { grid-template-columns: repeat(2, 1fr); }
+  .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .slot-title { overflow-wrap: anywhere; }
   .pick { grid-template-columns: 1fr; }
   .pick img { aspect-ratio: 16 / 9; }
   .queue, .counter-zone { grid-template-columns: 1fr; }
+  .contact { position: static; }
+  .slip { rotate: 0deg; }
+  .menu-table th, .menu-table td { padding-inline: .5rem; }
+  .menu-table tbody th { font-size: .95rem; }
+  .menu-table thead th { font-size: .8rem; }
   .wall { height: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; padding: 1.5rem 1rem; }
   .print { position: relative; left: auto; top: auto; width: auto; }
 }

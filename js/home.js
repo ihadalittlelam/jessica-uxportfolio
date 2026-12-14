@@ -155,6 +155,26 @@
     setDisplay("", f === "All" ? "Make a selection" : `${count} in stock: ${f}`);
   });
 
+  /* ---------- House special: the menu board ---------- */
+  const sp = S.special;
+  if (sp) {
+    $("#special-h").textContent = sp.title;
+    $("#special-intro").textContent = sp.intro;
+    $("#col-usual").textContent = sp.columns[0];
+    $("#col-mine").textContent = sp.columns[1];
+    $("#special-proof").textContent = sp.proof;
+    const cell = (v, mine) => v === true ? `<span class="tick${mine ? " tick-mine" : ""}" role="img" aria-label="Yes">✓</span>`
+      : v === false ? `<span class="nope" role="img" aria-label="No">–</span>` : `<span class="maybe">${esc(v)}</span>`;
+    $("#special-rows").innerHTML = sp.rows.map((r) =>
+      `<tr><th scope="row">${esc(r.item)}</th><td>${cell(r.usual)}</td><td class="mine">${cell(r.mine, true)}</td></tr>`).join("");
+    // "Order this set": a stamp lands on the board, then you're taken to the counter to get in touch.
+    const stamp = $("#stamp");
+    $("#order-set").addEventListener("click", () => {
+      stamp.classList.remove("down"); void stamp.offsetWidth; stamp.classList.add("down");
+      setTimeout(() => document.getElementById("about").scrollIntoView({ behavior: reduced ? "auto" : "smooth" }), reduced ? 0 : 900);
+    });
+  }
+
   /* ---------- 3. Queue tickets (process) ---------- */
   const steps = S.process, counters = $("#counters"), ticket = $("#ticket");
   const pad = (n) => String(n).padStart(2, "0");
@@ -229,6 +249,60 @@
     } catch (e) { /* no sound support: the bell still wiggles */ }
     bell.querySelector("span").textContent = "Ding! I'll be right with you. Email is fastest.";
   });
+
+  /* ---------- Order slip: sends straight to Jessica's inbox ----------
+     With a Web3Forms key in js/data.js (formKey), the slip is delivered by email.
+     Without one, it falls back to opening the visitor's own email app. */
+  const slip = $("#slip");
+  if (slip) {
+    $("#slip-no").textContent = "No. " + String(Math.floor(Math.random() * 9000) + 1000);
+    const hint = $("#slip-hint"), sendBtn = slip.querySelector('button[type="submit"]');
+    const say = (text, kind) => { hint.textContent = text; hint.classList.toggle("warn", kind === "warn"); hint.classList.toggle("ok", kind === "ok"); };
+    if (!S.formKey) say("Opens your email app with this filled in. Press send there.");
+
+    slip.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const items = [...slip.querySelectorAll('input[name="item"]:checked')].map((x) => x.value);
+      const name = slip.elements.name.value.trim(), email = slip.elements.email.value.trim(), note = slip.elements.note.value.trim();
+      if (!items.length && !note) return say("Tick at least one item, or write a note.", "warn");
+      if (S.formKey && !slip.elements.email.checkValidity()) return say("Add your email so I can reply.", "warn");
+
+      const message = [
+        items.length ? "Order:\n" + items.map((i) => "- " + i).join("\n") : "",
+        note ? "Note:\n" + note : ""
+      ].filter(Boolean).join("\n\n");
+      const subject = "Order slip " + $("#slip-no").textContent + " from " + (name || "your website");
+
+      if (!S.formKey) { // fallback: the visitor's email app
+        const body = "Hi Jessica,\n\n" + message + "\n\n" + (name ? "Thanks,\n" + name : "Thanks!");
+        location.href = `mailto:${S.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        return say(`Your email app should open now. Press send there, or write to ${S.email}.`);
+      }
+
+      sendBtn.disabled = true; say("Sending your order…");
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: S.formKey, subject, from_name: "Jessica's Design Shop",
+            name: name || "(no name given)", email, replyto: email, message,
+            botcheck: slip.elements.botcheck.checked
+          })
+        });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || !out.success) throw new Error(out.message || res.status);
+        slip.reset();
+        slip.classList.remove("sent"); void slip.offsetWidth; slip.classList.add("sent");
+        say(`Order received! I'll reply to ${email}.`, "ok");
+        $("#slip-no").textContent = "No. " + String(Math.floor(Math.random() * 9000) + 1000);
+      } catch (err) {
+        say(`That didn't go through. Please email me at ${S.email} instead.`, "warn");
+      } finally {
+        sendBtn.disabled = false;
+      }
+    });
+  }
 
   /* ---------- Pinchable face on the staff ID card ----------
      Grab any spot on the photo and drag: that spot stretches toward the cursor
