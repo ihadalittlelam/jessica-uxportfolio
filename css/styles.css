@@ -191,6 +191,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .proto-screen::-webkit-scrollbar { display: none; }
 .proto-canvas { position: relative; overflow: hidden; }
 .proto-canvas img { position: absolute; max-width: none; user-select: none; }
+/* Desktop prototypes: the same frame, with a browser-shaped screen instead of a phone */
+.proto-wide .proto-device { width: min(900px, 100%); padding: 8px; border-radius: 14px; }
+.proto-wide .proto-screen { max-height: none; border-radius: 7px; }
+.proto-wide .proto-states { max-width: 680px; }
 .proto-hotspots { position: absolute; inset: 0; }
 .proto-hotspot { position: absolute; background: transparent; border: 0; padding: 0; border-radius: 6px; }
 .proto-hotspot:hover { background: rgba(46, 91, 255, .14); }
@@ -269,6 +273,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   #flow-decathlon-membership .flow-node { max-width: 155px; }
   #flow-shipping-abandonment .flow-cols { gap: 1.9rem; }
   #flow-shipping-abandonment .flow-node { max-width: 130px; }
+  #flow-hopewell .flow-cols { gap: 1.6rem; }
+  #flow-hopewell .flow-node { max-width: 126px; }
 }
 
 /* ---------- Next project ---------- */
@@ -321,4 +327,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .compare th, .compare td { padding: .5rem .28rem; }
   .tiers p { padding-bottom: .6rem; }
   .cs-proto.proto { border-width: 8px; padding: 1.4rem .5rem; }
+  /* A desktop screen is too small to tap at phone width, so it scrolls sideways */
+  .proto-wide { grid-template-columns: minmax(0, 1fr); }
+  .proto-wide .proto-screen { overflow-x: auto; }
+  .proto-wide .proto-canvas { width: 720px; }
 }

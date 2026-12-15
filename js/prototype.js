@@ -12,6 +12,7 @@
    image / imageSize: optional per screen, to use a different source image
    pair:    optional. Id of the same screen's other version (before/after);
             adds a toggle under the phone. Mark each with version: "before"/"after"
+   wide:    optional, on the whole prototype. true shows a desktop browser instead of a phone
 
    To draw hotspots without guessing numbers, open any page with a
    prototype and add ?edit to the address, e.g. /work/gift-card-wallet/?edit
@@ -145,6 +146,81 @@ window.PROTOTYPES = {
       { to: "free", label: "Free delivery" }
     ],
     flowMap: { pdp: "standard" }
+  },
+
+  /* Hopewell: the website's CMS, on desktop. Screens come from a demo copy with made-up enquiries */
+  hopewell: {
+    title: "Hopewell CMS",
+    wide: true,
+    image: "/images/projects/hopewell/proto/home.jpg",
+    imageSize: [1440, 900],
+    start: "home",
+    screens: {
+      home: { name: "Edit the home page", version: "after", pair: "homeBefore", crop: [0, 0, 1440, 900], hotspots: [
+        { rect: [5, 42.5, 42, 9], to: "typing", label: "Click the headline to change it" },
+        { rect: [13.5, 1, 8.5, 4.2], to: "enquiries", label: "Open Manage, then Enquiries" },
+        { rect: [47.2, 1, 3.6, 4.2], to: "zh", label: "Edit the Chinese page" },
+        { rect: [56.8, 1, 2.8, 4.2], to: "phone", label: "See the page on a phone" }
+      ]},
+      homeBefore: { name: "Edit the home page", version: "before", pair: "home",
+        image: "/images/projects/hopewell/proto/before-home.jpg", crop: [0, 0, 1440, 900], hotspots: [
+        { rect: [3.1, 35.2, 15.5, 6.7], to: "typingBefore", label: "Open the Hero banner section" },
+        { rect: [36.5, 41, 31, 6], to: "typingBefore", label: "Click the headline in the preview" },
+        { rect: [24.3, 7, 5.5, 3.4], to: "changeBefore", label: "Open the Change menu" }
+      ]},
+      changeBefore: { name: "The old Change menu", image: "/images/projects/hopewell/proto/before-change.jpg", crop: [0, 0, 1440, 900], hotspots: [
+        { rect: [1, 15, 28.5, 4], to: "homeBefore", label: "Choose the Home page" }
+      ]},
+      typing: { name: "Change the headline", version: "after", pair: "typingBefore",
+        image: "/images/projects/hopewell/proto/typing.jpg", crop: [0, 0, 1440, 900], hotspots: [
+        { rect: [23.6, 37.4, 4, 4.4], to: "draft", label: "Done" },
+        { rect: [90.4, 1, 5.3, 4.2], to: "publish", label: "Publish" }
+      ]},
+      typingBefore: { name: "Change the headline", version: "before", pair: "typing",
+        image: "/images/projects/hopewell/proto/before-hero.jpg", crop: [0, 0, 1440, 900], hotspots: [
+        { rect: [1.6, 19.5, 10.5, 4.3], to: "homeBefore", label: "Back to all sections" }
+      ]},
+      draft: { name: "Draft saved by itself", image: "/images/projects/hopewell/proto/draft.jpg", crop: [0, 0, 1440, 900], hotspots: [
+        { rect: [90.4, 1, 5.3, 4.2], to: "publish", label: "Publish" },
+        { rect: [85.6, 1, 4.3, 4.2], to: "home", label: "Undo" },
+        { rect: [5, 42.5, 42, 9], to: "typing", label: "Click the headline to change it" }
+      ]},
+      publish: { name: "Check before it goes public", image: "/images/projects/hopewell/proto/publish.jpg", crop: [0, 0, 1440, 900], hotspots: [
+        { rect: [29.7, 54.6, 8.2, 6], to: "published", label: "Publish to the website" },
+        { rect: [38.4, 54.6, 8.2, 6], to: "draft", label: "Not yet" }
+      ]},
+      published: { name: "Published", image: "/images/projects/hopewell/proto/published.jpg", crop: [0, 0, 1440, 900], hotspots: [
+        { rect: [13.5, 1, 8.5, 4.2], to: "history", label: "Open Manage, then History" }
+      ]},
+      conflict: { name: "Someone else published first", image: "/images/projects/hopewell/proto/conflict.jpg", crop: [0, 0, 1440, 900], hotspots: [
+        { rect: [29.6, 48.8, 14.8, 4.6], to: "home", label: "Use the website's version" },
+        { rect: [44.8, 48.8, 9.2, 4.6], to: "draft", label: "Keep my draft" },
+        { rect: [54.4, 48.8, 12.4, 4.6], to: "published", label: "Publish mine anyway" }
+      ]},
+      enquiries: { name: "Enquiries inbox", image: "/images/projects/hopewell/proto/enquiries.jpg", crop: [0, 0, 1440, 900], hotspots: [
+        { rect: [94.5, 7.3, 5, 4.2], to: "home", label: "Close enquiries" }
+      ]},
+      history: { name: "History", image: "/images/projects/hopewell/proto/history.jpg", crop: [0, 0, 1440, 900], hotspots: [
+        { rect: [94.5, 7.3, 5, 4.2], to: "home", label: "Close history" }
+      ]},
+      zh: { name: "Chinese page", image: "/images/projects/hopewell/proto/zh.jpg", crop: [0, 0, 1440, 900], hotspots: [
+        { rect: [44.6, 1, 2.8, 4.2], to: "home", label: "Back to the English page" }
+      ]},
+      phone: { name: "Phone view", image: "/images/projects/hopewell/proto/phone.jpg", crop: [0, 0, 1440, 900], hotspots: [
+        { rect: [51.2, 1, 2.8, 4.2], to: "home", label: "Back to the computer view" }
+      ]}
+    },
+    states: [
+      { to: "home", label: "Home page" },
+      { to: "typing", label: "Change a headline" },
+      { to: "publish", label: "Publish" },
+      { to: "conflict", label: "Two people editing" },
+      { to: "zh", label: "Chinese" },
+      { to: "phone", label: "Phone view" },
+      { to: "enquiries", label: "Enquiries" },
+      { to: "history", label: "History" }
+    ],
+    flowMap: { open: "home", type: "typing", draft: "draft", check: "publish", conflict: "conflict", live: "published" }
   }
 };
 
@@ -160,6 +236,7 @@ window.Prototype = function mountPrototype(host, key, opts) {
   let current = null;
 
   host.classList.add("proto");
+  host.classList.toggle("proto-wide", !!def.wide);
   host.innerHTML = `
     <div class="proto-device">
       <div class="proto-screen" tabindex="-1" aria-live="polite">
@@ -185,7 +262,7 @@ window.Prototype = function mountPrototype(host, key, opts) {
   function layout() {
     const s = def.screens[current];
     const [cx, cy, cw, ch] = s.crop;
-    const width = screenEl.clientWidth;
+    const width = canvas.clientWidth;
     const scale = width / cw;
     const src = s.image || def.image;
     if (imgEl.getAttribute("src") !== src) imgEl.setAttribute("src", src);
