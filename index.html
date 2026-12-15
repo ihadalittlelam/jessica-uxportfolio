@@ -117,7 +117,7 @@
           <div class="sticker s-yellow" style="--x:51%; --y:84%; --r:-8deg" data-drag>10 years in, still curious</div>
           <div class="sticker s-blue round" style="--x:83%; --y:6%; --r:10deg" data-drag>Based in Hong Kong</div>
           <div class="sticker s-white" style="--x:78%; --y:84%; --r:5deg" data-drag>A/B tested, not guessed</div>
-          <div class="sticker s-green" style="--x:51%; --y:4%; --r:-5deg" data-drag>I am always curious to learn more</div>
+          <div class="sticker s-green" style="--x:51%; --y:4%; --r:-5deg" data-drag>No design is perfect, so I hunt for pain points</div>
         </div>
 
         <!-- Roller shutter covers the window until opened -->
@@ -219,13 +219,8 @@
         <h2>Come say hello</h2>
         <p>Have a project or a role in mind? I'd love to hear about it.</p>
         <ul class="contact-buttons" id="contact"></ul>
-        <button class="bell" id="bell" aria-label="Ring the bell">
-          <svg viewBox="0 0 64 48" aria-hidden="true"><path d="M8 40h48M32 8v4M14 40c0-12 8-24 18-24s18 12 18 24" fill="#FFD23F" stroke="#17151F" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="7" r="4" fill="#17151F"/></svg>
-          <span>Ring for service</span>
-        </button>
-
         <!-- Order slip: sent to Jessica's inbox through Web3Forms (key in js/data.js, "formKey"). -->
-        <form class="slip" id="slip" aria-labelledby="slip-h">
+        <form class="slip" id="slip" aria-labelledby="slip-h" novalidate>
           <div class="slip-head">
             <h3 id="slip-h">Order slip</h3>
             <span class="slip-no" id="slip-no" aria-hidden="true"></span>
@@ -240,14 +235,23 @@
             </div>
           </fieldset>
           <label class="slip-field">Your name<input name="name" autocomplete="name"></label>
-          <label class="slip-field">Your email, so I can reply<input name="email" type="email" autocomplete="email" required></label>
+          <label class="slip-field">Your email, so I can reply<input name="email" type="email" autocomplete="email" required aria-describedby="slip-hint"></label>
           <!-- Spam trap: people never see or fill this; bots often do -->
           <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label class="slip-field">Anything else I should know?<textarea name="note" rows="3"></textarea></label>
           <div class="slip-foot">
-            <button class="btn btn-red" type="submit">Send order</button>
+            <!-- Ringing the bell sends the slip. It turns yellow once the slip is ready to go. -->
+            <button class="btn btn-red bell" id="ring-to-send" type="submit">
+              <svg viewBox="0 0 64 48" aria-hidden="true">
+                <g class="bell-knob"><path d="M32 8v8"/><circle cx="32" cy="7" r="4"/></g>
+                <path class="bell-dome" d="M14 40c0-12 8-24 18-24s18 12 18 24z"/>
+                <path d="M8 40h48"/>
+              </svg>
+              <span id="bell-label">Ring to send</span>
+            </button>
             <p class="slip-hint" id="slip-hint" role="status">Goes straight to my inbox.</p>
           </div>
+          <div class="stamp" id="slip-stamp" aria-hidden="true">Order up!</div>
         </form>
       </div>
     </section>

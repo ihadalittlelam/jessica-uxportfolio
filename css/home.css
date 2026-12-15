@@ -200,7 +200,6 @@ main > section { width: min(100% - 2 * var(--gap), var(--wrap)); margin: 0 auto;
 .shutter-handle.open { transform: translateY(-8rem); opacity: 0; visibility: hidden; pointer-events: none; }
 /* The hint shares the handle's row, on the right */
 .shutter-handle + .drag-hint { display: flex; align-items: center; justify-content: flex-end; height: 4rem; margin-top: -4rem; }
-@media (max-width: 860px) { .shutter-handle + .drag-hint { height: auto; margin-top: 1.2rem; justify-content: center; text-align: center; } }
 .shutter.open { transform: translateY(-101%); pointer-events: none; }
 .shutter.dragging { transition: none; }
 
@@ -357,15 +356,15 @@ main > section { width: min(100% - 2 * var(--gap), var(--wrap)); margin: 0 auto;
 .contact h2 { font-size: clamp(2.4rem, 6vw, 4.4rem); }
 .contact > p { font-size: 1.2rem; }
 .contact-buttons { list-style: none; margin: 1.5rem 0 2rem; padding: 0; display: flex; flex-wrap: wrap; gap: .8rem; }
-.contact { position: sticky; top: 5rem; } /* stays in view while the long receipt scrolls past */
+.contact { position: sticky; top: var(--stick, 5rem); } /* stays in view while the long receipt scrolls past; home.js sets --stick so the bell shows on short screens */
 
 /* Order slip: a cha chaan teng order pad */
 .slip {
-  margin-top: 2rem; max-width: 30rem; background: var(--paper); border: var(--line); border-radius: 6px; box-shadow: var(--pop); rotate: 1deg;
+  position: relative; margin-top: 2rem; max-width: 30rem; background: var(--paper); border: var(--line); border-radius: 6px; box-shadow: var(--pop); rotate: 1deg;
   background-image: repeating-linear-gradient(transparent 0 33px, #D6E9F7 33px 35px); background-position: 0 4.6rem;
 }
 /* Pad top: punched binding holes, ink title, a stamped number and a dashed tear-off line.
-   No red up here, so "Send order" is the only loud thing on the slip. */
+   No red up here, so the bell is the only loud thing on the slip. */
 .slip-head {
   position: relative; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
   padding: 1.7rem 1.2rem .8rem; background: var(--paper); color: var(--ink);
@@ -401,11 +400,23 @@ main > section { width: min(100% - 2 * var(--gap), var(--wrap)); margin: 0 auto;
 .slip-hint.warn { color: var(--red); }
 .slip-hint.ok { color: var(--green); font-weight: 800; }
 .slip .trap { position: absolute; left: -9999px; }
+.slip-hint a { color: inherit; }
+.slip-field input[aria-invalid="true"] { border-color: var(--red); }
 .slip.sent { animation: slip-in .4s ease-out; }
+.slip .stamp { top: 42%; right: 8%; color: var(--green); border-color: var(--green); background: var(--paper); }
+.slip .stamp.down { opacity: .9; } /* still shows when motion is reduced */
 @keyframes slip-in { from { rotate: -3deg; scale: .97; } }
 
-.bell { display: inline-flex; align-items: center; gap: .8rem; padding: .6em 1.2em .6em .8em; background: none; border: 2px dashed var(--ink); border-radius: 14px; font-weight: 700; }
-.bell svg { width: 64px; height: 48px; transform-origin: 50% 20%; }
+/* The bell is the send button: pale until the slip is ready, then yellow */
+.bell { flex: 1 1 100%; justify-content: center; gap: .8rem; padding: .5em 1.2em; font-size: 1.25rem; }
+.bell svg { flex: none; width: 64px; height: 48px; overflow: visible; transform-origin: 50% 85%; fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.bell circle { fill: var(--ink); stroke: none; }
+.bell-dome { fill: #F3D9D2; transition: fill .2s; }
+.bell.ready .bell-dome { fill: var(--yellow); }
+.bell-knob { transition: transform .08s; }
+.bell:active .bell-knob, .bell[aria-disabled="true"] .bell-knob { transform: translateY(5px); }
+.bell[aria-disabled="true"] { cursor: progress; }
+.bell.perk svg { animation: ding .5s; }
 .bell.ring svg { animation: ding .6s; }
 @keyframes ding { 20% { rotate: 14deg; } 40% { rotate: -12deg; } 60% { rotate: 7deg; } 80% { rotate: -3deg; } }
 
@@ -425,9 +436,7 @@ main > section { width: min(100% - 2 * var(--gap), var(--wrap)); margin: 0 auto;
   .strap { --hang: 68px; }
   .badge { width: 210px; }
   .badge-photo { width: 150px; }
-  .sticker { position: relative; left: auto; top: auto; justify-self: start; font-size: .9rem; }
-  .sticker:nth-of-type(odd) { justify-self: end; }
-  .sticker.round { width: 6.5rem; height: 6.5rem; }
+  .sticker, .sticker.round, .shutter-handle + .drag-hint { display: none; } /* stacked next to the hero buttons, stickers look like buttons too */
   .machine { grid-template-columns: 1fr; grid-template-areas: "glass" "side" "tray"; }
   .machine-side { flex-direction: row; flex-wrap: wrap; }
   .display, .keypad { flex: 1 1 200px; }

@@ -285,44 +285,87 @@
     toolsMore.addEventListener("click", () => showTools(toolsMore.getAttribute("aria-expanded") !== "true"));
   }
   $("#contact").innerHTML = `
-    <li><a class="btn btn-red" href="mailto:${S.email}">Email ${esc(S.email)}</a></li>
+    <li><a class="btn" href="mailto:${S.email}">Email ${esc(S.email)}</a></li>
     <li><a class="btn" href="${S.linkedin}">LinkedIn</a></li>
     <li><a class="btn" href="${S.resume}">View résumé</a></li>`;
 
-  // The bell: a small "ding" made in the browser, no sound file needed.
-  const bell = $("#bell");
-  bell.addEventListener("click", () => {
-    bell.classList.remove("ring"); void bell.offsetWidth; bell.classList.add("ring");
+  // On screens shorter than the contact column, let it scroll up until the bell shows, then hold it there.
+  const contactBox = $(".contact");
+  const setStick = () => contactBox.style.setProperty("--stick", Math.min(80, innerHeight - contactBox.offsetHeight - 24) + "px");
+  setStick();
+  new ResizeObserver(setStick).observe(contactBox);
+  addEventListener("resize", setStick);
+
+  // The bell's sounds, made in the browser with no sound files.
+  // "ding" means the order is on its way; "tok" means something is still missing.
+  let audio;
+  function tone(freq, type, volume, delay, length) {
+    const o = audio.createOscillator(), g = audio.createGain(), at = audio.currentTime + delay;
+    o.frequency.value = freq; o.type = type;
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(volume, at + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + length);
+    o.connect(g).connect(audio.destination); o.start(at); o.stop(at + length + 0.05);
+  }
+  function bellSound(kind) {
     try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      [1318, 1760].forEach((f, k) => {
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.frequency.value = f; o.type = "sine";
-        g.gain.setValueAtTime(0.0001, ctx.currentTime + k * 0.12);
-        g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + k * 0.12 + 0.01);
-        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + k * 0.12 + 1.2);
-        o.connect(g).connect(ctx.destination); o.start(ctx.currentTime + k * 0.12); o.stop(ctx.currentTime + 1.5);
-      });
-    } catch (e) { /* no sound support: the bell still wiggles */ }
-    bell.querySelector("span").textContent = "Ding! I'll be right with you. Email is fastest.";
-  });
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === "suspended") audio.resume();
+      if (kind === "ding") { tone(1318, "sine", 0.25, 0, 1.2); tone(1760, "sine", 0.25, 0.12, 1.2); }
+      else tone(170, "triangle", 0.3, 0, 0.09);
+    } catch (e) { /* no sound support: the movement and words say the same thing */ }
+  }
 
   /* ---------- Order slip: sends straight to Jessica's inbox ----------
      With a Web3Forms key in js/data.js (formKey), the slip is delivered by email.
-     Without one, it falls back to opening the visitor's own email app. */
+     Without one, it falls back to opening the visitor's own email app.
+     The send button is the bell: ring it and the order goes through. */
   const slip = $("#slip");
   if (slip) {
     $("#slip-no").textContent = "No. " + String(Math.floor(Math.random() * 9000) + 1000);
-    const hint = $("#slip-hint"), sendBtn = slip.querySelector('button[type="submit"]');
+    const hint = $("#slip-hint"), bell = $("#ring-to-send"), label = $("#bell-label"), stamp = $("#slip-stamp");
+    const emailBox = slip.elements.email;
+    let sending = false;
     const say = (text, kind) => { hint.textContent = text; hint.classList.toggle("warn", kind === "warn"); hint.classList.toggle("ok", kind === "ok"); };
     if (!S.formKey) say("Opens your email app with this filled in. Press send there.");
 
+    const play = (move) => { bell.classList.remove("perk", "ring"); void bell.offsetWidth; bell.classList.add(move); };
+    bell.addEventListener("animationend", () => bell.classList.remove("perk", "ring"));
+
+    // What still needs filling in: "order", "email", or "" when the slip is ready
+    const missing = () => {
+      if (!slip.querySelector('input[name="item"]:checked') && !slip.elements.note.value.trim()) return "order";
+      if (S.formKey && !emailBox.checkValidity()) return "email";
+      return "";
+    };
+    const checkReady = () => {
+      const ready = !missing();
+      if (ready && !bell.classList.contains("ready")) play("perk"); // one small wiggle: "you can ring me now"
+      bell.classList.toggle("ready", ready);
+    };
+    slip.addEventListener("input", () => {
+      if (emailBox.checkValidity()) emailBox.removeAttribute("aria-invalid");
+      stamp.classList.remove("down"); slip.classList.remove("sent"); // starting another order
+      checkReady();
+      const tip = bell.classList.contains("ready") ? "Ready when you are." : hint.classList.contains("warn") ? hint.textContent : "Goes straight to my inbox.";
+      if (S.formKey && hint.textContent !== tip) say(tip);
+    });
+    checkReady(); // the browser may have kept what was typed before a refresh
+
     slip.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (sending) return;
+      const gap = missing();
+      if (gap) {
+        bellSound("tok");
+        if (gap === "email") emailBox.setAttribute("aria-invalid", "true");
+        say(gap === "order" ? "Tick at least one item, or write a note." : emailBox.value.trim() ? "That email doesn't look right. Please check it." : "Add your email so I can reply.", "warn");
+        (gap === "order" ? slip.querySelector('input[name="item"]') : emailBox).focus();
+        return;
+      }
+      play("ring"); bellSound("ding");
       const items = [...slip.querySelectorAll('input[name="item"]:checked')].map((x) => x.value);
       const name = slip.elements.name.value.trim(), email = slip.elements.email.value.trim(), note = slip.elements.note.value.trim();
-      if (!items.length && !note) return say("Tick at least one item, or write a note.", "warn");
-      if (S.formKey && !slip.elements.email.checkValidity()) return say("Add your email so I can reply.", "warn");
 
       const message = [
         items.length ? "Order:\n" + items.map((i) => "- " + i).join("\n") : "",
@@ -336,7 +379,8 @@
         return say(`Your email app should open now. Press send there, or write to ${S.email}.`);
       }
 
-      sendBtn.disabled = true; say("Sending your order…");
+      sending = true; bell.setAttribute("aria-disabled", "true");
+      label.textContent = "Sending your order…"; say("One moment.");
       try {
         const res = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
@@ -351,12 +395,17 @@
         if (!res.ok || !out.success) throw new Error(out.message || res.status);
         slip.reset();
         slip.classList.remove("sent"); void slip.offsetWidth; slip.classList.add("sent");
-        say(`Order received! I'll reply to ${email}.`, "ok");
+        stamp.classList.add("down");
+        say(`Ding! Got it. I'll reply to ${email}.`, "ok");
         $("#slip-no").textContent = "No. " + String(Math.floor(Math.random() * 9000) + 1000);
       } catch (err) {
-        say(`That didn't go through. Please email me at ${S.email} instead.`, "warn");
+        say("That didn't go through. Ring again, or email me at ", "warn");
+        const link = document.createElement("a");
+        link.href = `mailto:${S.email}`; link.textContent = S.email;
+        hint.append(link, ".");
       } finally {
-        sendBtn.disabled = false;
+        sending = false; bell.removeAttribute("aria-disabled");
+        label.textContent = "Ring to send"; checkReady();
       }
     });
   }

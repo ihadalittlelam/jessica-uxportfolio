@@ -39,7 +39,7 @@ window.sampleVisits = function () {
         if (reach > 30 && rnd() < 0.16) clicks.push(["main > section:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3)", "Coin slot", "#work", 0.3 + rnd() * 0.4, 0.3 + rnd() * 0.4, { dead: true, ...(rnd() < 0.3 ? { rage: true } : {}) }]);
         if (reach > 60 && rnd() < 0.35) clicks.push(["#take-ticket", "Take the next ticket", "#process"], ["#take-ticket", "Take the next ticket", "#process"]);
         if (reach > 75 && rnd() < 0.3) clicks.push([`#wall-board > figure:nth-of-type(${1 + Math.floor(rnd() * 8)})`, "Print", "#branding"]);
-        if (reach > 85 && rnd() < 0.3) clicks.push(["#bell", "Ring the bell", "#about"]);
+        if (reach > 85 && rnd() < 0.3) clicks.push(["#ring-to-send", "Ring to send", "#about"]);
         const z = {}, s = (key, from, secs) => { if (reach > from) z[key] = Math.round(2 + rnd() * secs); };
         s(".shopfront", 0, 14); s("#work", 18, 30); s("#special", 36, 16); s("#process", 52, 20); s("#branding", 68, 9); s("#about", 82, 22);
         open("/", true, Object.values(z).reduce((a, b) => a + b, 0), Math.round(reach), z, clicks);

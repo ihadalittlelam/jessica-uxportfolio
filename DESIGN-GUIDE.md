@@ -67,6 +67,7 @@ The home page's style is in **`css/home.css`** and its interactions in **`js/hom
 | Queue tickets | "How I work" | `process` in `js/data.js` |
 | Pinboard | Branding prints, draggable | `branding` in `js/data.js` |
 | Receipt | About me and tools | `about` and `tools` in `js/data.js` |
+| Order slip and bell | The contact form. Ringing the bell sends it: the bell is pale until the slip is ready, then yellow. "Order up!" is stamped only once the message is delivered | Words: `<form class="slip" …>` in `index.html`, and the messages under "Order slip" in `js/home.js`. Sounds: `bellSound` in `js/home.js`. Style: "Order slip" in `css/home.css` |
 
 **Motion:** if someone has turned on "Reduce motion" on their computer, the shutter starts open and nothing animates. Test it on a Mac: System Settings → Accessibility → Display → **Reduce motion**.
 
