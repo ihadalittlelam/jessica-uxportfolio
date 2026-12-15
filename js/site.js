@@ -282,7 +282,8 @@
     if (!p) { main.innerHTML = `<section class="wrap"><h1>That page isn't here.</h1><p><a href="/#work">Go to the home page</a></p></section>`; return; }
     document.title = `${p.title} · ${S.name}`;
     if (p.locked) return showLock(p, main);
-    const next = P[(idx + 1) % P.length];
+    const shown = P.filter(x => !x.hidden); // "Next project" skips hidden ones
+    const next = shown[(shown.indexOf(p) + 1) % shown.length];
 
     main.innerHTML = `
       <header class="cs-head wrap">
@@ -293,6 +294,8 @@
       </header>
       <div class="cs-cover wrap">${figure(p.cover)}</div>
       ${p.metrics && p.metrics.length ? `<section class="cs-outcomes wrap" aria-label="Outcomes"><h2 class="sr-only">Outcomes</h2><div class="metrics">${metricsHTML(p.metrics)}</div></section>` : ""}
+      ${p.owned ? `<section class="cs-owned wrap" aria-labelledby="owned-h"><h2 id="owned-h">What I owned</h2>
+        <dl>${["Took the initiative", "Studied the evidence", "Made the decision"].map((t, i) => `<div><dt>${t}</dt><dd>${esc(p.owned[i])}</dd></div>`).join("")}</dl></section>` : ""}
       <div class="cs-body wrap">
         <nav class="cs-toc" aria-label="On this page"><ol>${p.sections.map(s => `<li><a href="#${s.id}">${esc(s.title)}</a></li>`).join("")}</ol>
           <div class="cs-progress" aria-hidden="true"><span></span></div></nav>

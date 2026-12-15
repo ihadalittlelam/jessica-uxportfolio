@@ -27,21 +27,45 @@ window.SITE = {
     runs smoother. I've worked across service, e-commerce, hospitality, construction and civil engineering,
     and now AI. I love being the new person who gets to ask the obvious questions.`,
 
-  /* The "House special" board on the home page: what sets you apart.
-     Each row compares the usual order with yours. Use true/false for the ticks,
-     or write a short word instead. */
+  /* The "House special" board on the home page: your elevator pitch.
+     Each row is one thing that sets you apart, with proof from a case study:
+       item    what you do differently
+       usual   what people normally get
+       skills  the keywords a recruiter scans for
+       figure  the big number, and label, what it means
+       links   the case studies that back it up (their slugs)
+     Only use numbers that are already in those case studies. */
   special: {
     title: "House special",
-    intro: "Most UX designers hand over a picture of the product. I hand over the product.",
-    columns: ["The usual order", "Jessica's set"],
+    intro: "Most UX designers hand over a picture of the product. I learn how your team works, test what I design, and can build it in real code.",
+    usualLabel: "The usual order:",
     rows: [
-      { item: "Research and usability testing", usual: true, mine: true },
-      { item: "Design thinking on every design, not just the big projects", usual: "Sometimes", mine: true },
-      { item: "Hi-fi designs in Figma", usual: true, mine: true },
-      { item: "A working prototype in real code", usual: false, mine: true },
-      { item: "Ideas tested as working code, early on", usual: false, mine: true }
+      { item: "I build what I design",
+        usual: "a Figma file, handed to developers.",
+        skills: "UX and UI design, HTML, CSS, JavaScript, PHP, Claude Code",
+        figure: "1–2 → 8–10",
+        label: "enquiries a week, three months after I designed and built Hopewell's first website and its CMS.",
+        links: ["hopewell"] },
+      { item: "I learn the job before I design for it",
+        usual: "a brief, then straight to screens.",
+        skills: "User research, workflow mapping, internal tools",
+        figure: "1–2 days → 1 hour",
+        label: "to price a small tender, by the team's estimate. I learned their pen-and-pencil maths, then built the tools to replace it.",
+        links: ["hopewell-calculators", "hopewell-quotation-tool"] },
+      { item: "I design for results you can measure",
+        usual: "done when the screens are approved.",
+        skills: "E-commerce UX, A/B testing, Contentsquare",
+        figure: "1.49% → 2.93%",
+        label: "conversion in Decathlon's seller storefronts. My gift card wallet also grew the number of cards used by 180%.",
+        links: ["decathlon-marketplace", "gift-card-wallet"] },
+      { item: "I tell you when I'm wrong",
+        usual: "only the wins.",
+        skills: "GA4, hypothesis testing, data-informed decisions",
+        figure: "+6% add-to-cart",
+        label: "but overall conversion stayed level, and my hypothesis didn't hold. I said so, studied the heatmaps, and made the case study about what we learned.",
+        links: ["shipping-abandonment"] }
     ],
-    proof: "This website is one. I designed it and vibe coded it with AI tools: the vending machine, the queue tickets, even the face you can pinch."
+    proof: "This website is my work too. I designed it and vibe coded it with AI tools: the vending machine, the queue tickets, even the face you can pinch."
   },
   heroTryLabel: "This is the Gift Card Wallet I designed for Decathlon's app. Tap \"Gift Cards Wallet\" to try it.",
 
@@ -60,16 +84,16 @@ window.SITE = {
   process: [
     { name: "Discover", text: "Find where people struggle before deciding what to build.",
       methods: ["Session replays (Contentsquare)", "Review mining (1,000+ reviews)", "User interviews", "Surveys", "Heuristic evaluation"],
-      projects: ["shipping-abandonment", "decathlon-membership", "italian-tomato"] },
+      projects: ["shipping-abandonment", "decathlon-marketplace", "hopewell-calculators"] },
     { name: "Define", text: "Turn raw observations into a problem the team agrees on.",
       methods: ["Affinity mapping", "Personas", "Journey maps", "Benchmarking against other markets"],
       projects: ["decathlon-marketplace", "gift-card-wallet"] },
     { name: "Design", text: "Sketch wide, then narrow down in Figma with the design system.",
       methods: ["Card sorting and sitemaps", "User flows", "Paper wireframes", "Mid- and hi-fi prototypes"],
-      projects: ["decathlon-marketplace", "kollabo"] },
+      projects: ["decathlon-marketplace", "gift-card-wallet"] },
     { name: "Test", text: "Put it in front of people before it's expensive to change.",
       methods: ["Moderated usability tests", "UAT with stakeholders", "Iterating on findings"],
-      projects: ["italian-tomato", "kollabo"] },
+      projects: ["gift-card-wallet", "hopewell-calculators"] },
     { name: "Measure", text: "Ship it as an experiment and let the data decide.",
       methods: ["A/B tests (50/50 split)", "KPI tracking: cart-to-detail, buy-to-detail", "Post-launch usage"],
       projects: ["decathlon-marketplace", "shipping-abandonment", "gift-card-wallet"] }
@@ -101,96 +125,6 @@ function img(folder, n, ext, alt, caption) {
 window.PROJECTS = [
   /* ---------------------------------------------------------------- */
   {
-    slug: "hopewell",
-    title: "Hopewell website and CMS",
-    client: "Hopewell Plastic LLC",
-    year: "2026",
-    tags: ["Research", "Web + CMS", "Construction", "Built in code", "Prototype"],
-    cover: img("hopewell", 1, "jpg", "The Hopewell CMS: a headline being edited directly on the home page"),
-    prototype: "hopewell",
-    summary: "Hopewell had no website, only a swatch book about eight years out of date. I designed and built its first website, in English and Chinese, and the CMS that lets the office keep it up to date. In three months, enquiries grew from 1 or 2 a week to between 8 and 10.",
-    meta: { Role: "UX designer and vibe coder: designed and built the website and CMS", Platform: "Bilingual website and custom CMS", Tools: "Claude Code, HTML, CSS, JavaScript, PHP", Duration: "Since August 2026, ongoing" },
-    metrics: [
-      { value: 10, from: 8, prefix: "8–", label: "enquiries a week after three months, up from 1 or 2" },
-      { value: 469, label: "up-to-date laminate colours to search online, from the new swatch book" },
-      { value: 50, label: "pages designed and built in English and Chinese" },
-      { value: 8, from: 2, label: "of 8 product categories can be added to a quote, up from 2 in my first version" }
-    ],
-    sections: [
-      { id: "problem", title: "The problem",
-        body: `<p>Hopewell makes decorative laminate, toilet cubicles and lockers. <strong>It had no website.</strong> To show its colours,
-          the sales team had to visit architecture firms in person and hand over a swatch book.</p>
-          <p>That book was about eight years out of date, and most of its swatches had been discontinued.</p>` },
-      { id: "pain-points", title: "Pain points",
-        body: `<ul>
-            <li><strong>Designers couldn't picture the result.</strong> A small swatch doesn't show how a colour looks on a finished
-              toilet cubicle. They had to keep colour matching, with nothing to inspire them.</li>
-            <li><strong>Designers couldn't rely on the book.</strong> They could choose a colour that was no longer made.</li>
-            <li><strong>Sales had a hard sell.</strong> Every firm needed a visit, and people weren't excited to receive the book.</li>
-          </ul>` },
-      { id: "research", title: "Research",
-        body: `<p>The swatch book showed me what the website had to do: <strong>inspire designers, and stay up to date.</strong> Once I'd
-          built a first version, I tested it against both.</p>
-          <ul>
-            <li><strong>I walked the site as a designer</strong>, from choosing a colour to asking for a quote. The quote list held only
-              colours, and the enquiry form opened blank.</li>
-            <li><strong>I audited the CMS twice</strong> against Nielsen's usability heuristics and UX laws, using Claude to help
-              check every screen. Could the office work without me? Not yet.</li>
-          </ul>` },
-      { id: "design", title: "Design thinking loop: the website",
-        body: `<p>I designed and built the whole website from scratch, then kept refining it. <strong>Each part does something the old swatch
-          book couldn't.</strong></p>
-          <p>The colours come from Hopewell's newly updated swatch book. I used Claude to extract every swatch from its PDF, and turned them
-          into a catalogue of 469 colours people can search.</p>`,
-        extra: `<table class="compare">
-          <caption>From pain point to website</caption>
-          <thead><tr><th scope="col">Pain point</th><th scope="col">What I built</th></tr></thead>
-          <tbody>
-            <tr><td>A swatch doesn't show the finished product</td><td>See a colour in 3D on a cubicle, locker or wall panel</td></tr>
-            <tr><td>The book gave designers no inspiration</td><td>A home page of moving swatches, and past projects to browse</td></tr>
-            <tr><td>Most swatches were discontinued</td><td>The updated range, to search by name or code and filter by colour or finish</td></tr>
-            <tr><td>Seeing the range took a sales visit</td><td>A website open to anyone, in English and Chinese</td></tr>
-            <tr><td>Choices got lost on the way to a quote</td><td>One list for colours and products, which fills in the form</td></tr>
-          </tbody></table>`,
-        images: [img("hopewell", 4, "jpg", "Trying a colour on a toilet cubicle in 3D"), img("hopewell", 3, "jpg", "Colour catalogue, searched for oak"), img("hopewell", 2, "jpg", "The Hopewell home page, with a moving river of colour swatches"), img("hopewell", 5, "jpg", "Past projects, with filters and a map"), img("hopewell", 7, "jpg", "The quote list, with a Request a quotation button"), img("hopewell", 9, "jpg", "The Chinese home page on a phone")] },
-      { id: "cms", title: "Design thinking loop: the CMS",
-        body: `<p>A website can go out of date just like a swatch book. So I also built a CMS where <strong>the office can add colours and
-          change pages without a developer.</strong></p>
-          <p>My first version used forms. I fixed it round by round, but it still felt old school, so I replaced the forms with the
-          page itself.</p>`,
-        extra: `<table class="compare">
-          <caption>What I learned, and what I changed</caption>
-          <thead><tr><th scope="col">What I learned</th><th scope="col">What I changed</th></tr></thead>
-          <tbody>
-            <tr><td>Forms kept the editor away from the page</td><td>Click the page and type</td></tr>
-            <tr><td>Three ideas of "save" were confusing</td><td>Drafts save themselves. Publish is the only button</td></tr>
-            <tr><td>Two computers could overwrite each other</td><td>The CMS stops and asks which version to keep</td></tr>
-          </tbody></table>
-          <div class="prose" style="margin-top: 2rem">
-          <p><strong>Try it:</strong> click the headline to change it, then publish. "Show the original" opens the old form-based
-          version. On a phone, swipe the screen sideways.</p>
-          <p class="diagram-note">Real screens from a demo copy, with made-up enquiries and dates.</p>
-          </div>`,
-        prototype: true },
-      { id: "results", title: "Outcome",
-        body: `<p><strong>In its first three months, the website went from 1 or 2 enquiries a week to between 8 and 10.</strong> Each one is a lead who
-          came to Hopewell, which gives the sales team more chances to close a deal.</p>
-          <p>Designers can find a colour, see it on a cubicle and ask for a quote, without waiting for a visit or a swatch book.</p>
-          <ul>
-            <li><strong>What I don't know yet:</strong> how many enquiries turn into orders, or how much of the growth comes from search. I also haven't watched the office use the
-              new editor, finished in December 2026.</li>
-            <li><strong>What I'm working on now:</strong> search engine optimisation (SEO), so more designers find the site by themselves.</li>
-            <li><strong>What's next:</strong> track enquiries through to orders, and watch the office make three everyday changes
-              without my help.</li>
-          </ul>
-          <p><strong>What I learned:</strong> I wasn't competing with other websites. I was competing with a swatch book in someone's hand. So the site
-          had to do what paper can't: show the colour on a finished cubicle.</p>
-          <p><a href="https://www.hopewellplastics.com/" target="_blank" rel="noopener">Visit the Hopewell website</a></p>` }
-    ]
-  },
-
-  /* ---------------------------------------------------------------- */
-  {
     slug: "decathlon-marketplace",
     title: "Decathlon Marketplace",
     client: "Decathlon Hong Kong",
@@ -199,7 +133,12 @@ window.PROJECTS = [
     cover: img("marketplace", 20, "jpg", "Marketplace product pages on desktop and mobile"),
     prototype: "marketplace",
     summary: "Shoppers couldn't tell partner-brand products from Decathlon's own, or why their shipping fees stacked up. I made the difference visible, and seller storefront conversion nearly doubled.",
-    meta: { Role: "UX researcher and designer", Platform: "Website and app", Tools: "Figma, Contentsquare, Google Slides", Duration: "6+ months" },
+    meta: { Role: "Sole UX researcher and designer", Platform: "Website and app", Tools: "Figma, Contentsquare, Google Slides", Duration: "6+ months" },
+    owned: [
+      "I watched session replays to find where shoppers hesitated, then mapped their whole journey instead of fixing one page.",
+      "Qualitative: replays, customer feedback and a card sort. Quantitative: add-to-cart and purchase rates from a 50/50 A/B test.",
+      "I made the seller visible at three points: the listing, the product page and a new storefront for each brand."
+    ],
     metrics: [
       { value: 2.93, from: 1.49, suffix: "%", decimals: 2, label: "storefront conversion, up from 1.49%" },
       { value: 794, from: 560, prefix: "$", label: "average order value in storefronts, up from $560" },
@@ -251,61 +190,6 @@ window.PROJECTS = [
 
   /* ---------------------------------------------------------------- */
   {
-    slug: "gift-card-wallet",
-    title: "Decathlon Gift Card Wallet",
-    client: "Decathlon APAC",
-    year: "2024",
-    tags: ["App", "E-commerce", "Prototype", "Shipped"],
-    cover: img("giftcard", 8, "jpg", "Gift Card Wallet on phone, tablet and desktop"),
-    summary: "After a site revamp, customers couldn't find gift cards they'd paid for. I designed a wallet that shows every card's balance, expiry and barcode. Card usage grew 180%.",
-    prototype: "giftcard",
-    meta: { Role: "UX designer", Platform: "Website, and the app's web view", Tools: "Figma, Medallia, Google Docs", Duration: "2 months" },
-    metrics: [
-      { value: 180, prefix: "+", suffix: "%", label: "gift cards used" },
-      { value: 26.8, prefix: "+", suffix: "%", decimals: 1, label: "weekly gift card spend" },
-      { value: 498, prefix: "+", suffix: "%", label: "refunded cards used in store" },
-      { value: 76, suffix: "%", label: "of gift card use happens in store, so the barcode had to be one tap away" }
-    ],
-    sections: [
-      { id: "problem", title: "The problem",
-        body: `<p>After the APAC website revamp, the wallet only listed cards bought with membership points.
-          Gift cards bought in store, refunds and B2B cards disappeared from customers' accounts, and
-          support inquiries piled up.</p>`,
-        images: [img("giftcard", 2, "png", "The wallet before the redesign")] },
-      { id: "research", title: "Research",
-        body: `<p>I ran an affinity mapping session with the business team and found four card types: commercial
-          gestures, cards bought in store, membership rewards, and B2B. Every card needed the same three
-          things on screen: <strong>number, balance and expiry</strong>.</p>`,
-        notes: ["Where did my refund card go?", "How much is left on this?", "Does it still work?"],
-        images: [img("giftcard", 3, "png", "Four types of gift card"), img("giftcard", 4, "png", "Information architecture"), img("giftcard", 5, "png", "Flow mapping")] },
-      { id: "flow", title: "User flow", flow: true,
-        body: `<p>Click a step to open that screen in the prototype below.</p>` },
-      { id: "prototype", title: "Try the prototype", prototype: true,
-        body: `<p>Tap through the wallet the way a customer would. Use the buttons to see the empty and error
-          states I designed for, because a wallet with nothing in it still has to make sense.</p>` },
-      { id: "design", title: "Design",
-        body: `<p>The work followed Decathlon's design system closely, so I went straight to hi-fi: active cards
-          first, redeemed and expired cards below, and a detail screen built around the barcode for
-          scanning at the till.</p>`,
-        images: [img("giftcard", 6, "png", "Wallet screens and states"), img("giftcard", 7, "png", "Desktop wallet"), img("giftcard", 9, "png", "Annotated flow")] },
-      { id: "results", title: "Results",
-        body: `<p>After UAT, the wallet launched on Android on 22 October and on iOS on 23 October. In the first weeks,
-          weekly gift card spend rose 26.8%, the number of cards used rose 180%, and refunded cards used in
-          store rose 498%. Gift card inquiries to customer service went down.</p>` }
-    ],
-    flow: {
-      columns: [
-        [{ id: "account", label: "Account" }],
-        [{ id: "wallet", label: "Gift Cards Wallet", isNew: true }],
-        [{ id: "detail", label: "Gift card detail" }, { id: "voucher", label: "Membership voucher" }, { id: "error", label: "Card can't load" }],
-        [{ id: "scan", label: "Scan barcode at checkout" }]
-      ],
-      edges: [["account", "wallet"], ["wallet", "detail"], ["wallet", "voucher"], ["wallet", "error"], ["detail", "scan"], ["voucher", "scan"]]
-    }
-  },
-
-  /* ---------------------------------------------------------------- */
-  {
     slug: "shipping-abandonment",
     title: "Decathlon Shipping Abandonment",
     client: "Decathlon Hong Kong",
@@ -314,7 +198,12 @@ window.PROJECTS = [
     cover: img("shipping", 1, "jpg", "Mobile cart, store finder and product page with delivery options, dates and fees"),
     prototype: "shipping",
     summary: "Hong Kong shoppers were leaving at the shipping step, where delivery fees and options first appeared. I moved that information to the product page. Add-to-cart rose 6%, the drop-off didn't move, and the test showed us why to launch anyway.",
-    meta: { Role: "UX researcher and designer", Platform: "Website, desktop and mobile", Tools: "Figma, Contentsquare, GA4, Baymard Insights", Duration: "4+ months" },
+    meta: { Role: "Sole UX researcher and designer", Platform: "Website, desktop and mobile", Tools: "Figma, Contentsquare, GA4, Baymard Insights", Duration: "4+ months" },
+    owned: [
+      "I compared Hong Kong with other countries and traced the gap to one step: 43% of shoppers left at shipping, against about 17% elsewhere.",
+      "Qualitative: six months of customer reviews and session replays. Quantitative: GA4, an A/B test and heatmaps.",
+      "I moved delivery details three steps earlier. The A/B test covered the product page only, so we could see what that one change did."
+    ],
     metrics: [
       { value: 43, suffix: "%", label: "of Hong Kong shoppers dropped out at the shipping step when I started" },
       { value: 6.05, prefix: "+", suffix: "%", decimals: 2, label: "cart-to-detail rate in the A/B test, statistically significant" },
@@ -410,6 +299,168 @@ window.PROJECTS = [
 
   /* ---------------------------------------------------------------- */
   {
+    slug: "hopewell",
+    title: "Hopewell website and CMS",
+    client: "Hopewell Plastic LLC",
+    year: "2026",
+    tags: ["Research", "Web + CMS", "Construction", "Built in code", "Prototype"],
+    cover: img("hopewell", 1, "jpg", "The Hopewell CMS: a headline being edited directly on the home page"),
+    prototype: "hopewell",
+    summary: "Hopewell had no website, only a swatch book about eight years out of date. I designed and built its first website, in English and Chinese, and the CMS that lets the office keep it up to date. In three months, enquiries grew from 1 or 2 a week to between 8 and 10.",
+    meta: { Role: "UX designer and vibe coder: designed and built the website and CMS", Platform: "Bilingual website and custom CMS", Tools: "Claude Code, HTML, CSS, JavaScript, PHP", Duration: "Since August 2026, ongoing" },
+    owned: [
+      "Hopewell had no website. I designed and built its first one, then audited my own CMS twice to see if the office could work without me.",
+      "Qualitative: two usability audits and feedback from architects. Quantitative: enquiries a week, up from 1 or 2 to between 8 and 10.",
+      "I replaced my own form-based CMS. It worked, but it still felt old school, so people now edit the page itself."
+    ],
+    metrics: [
+      { value: 10, from: 8, prefix: "8–", label: "enquiries a week after three months, up from 1 or 2" },
+      { value: 469, label: "up-to-date laminate colours to search online, from the new swatch book" },
+      { value: 50, label: "pages designed and built in English and Chinese" },
+      { value: 8, from: 2, label: "of 8 product categories can be added to a quote, up from 2 in my first version" }
+    ],
+    sections: [
+      { id: "problem", title: "The problem",
+        body: `<p>Hopewell makes decorative laminate, toilet cubicles and lockers. <strong>It had no website.</strong> To show its colours,
+          the sales team had to visit architecture firms in person and hand over a swatch book.</p>
+          <p>That book was about eight years out of date, and most of its swatches had been discontinued.</p>` },
+      { id: "pain-points", title: "Pain points",
+        body: `<ul>
+            <li><strong>Designers couldn't picture the result.</strong> A small swatch doesn't show how a colour looks on a finished
+              toilet cubicle. They had to keep colour matching, with nothing to inspire them.</li>
+            <li><strong>Designers couldn't rely on the book.</strong> They could choose a colour that was no longer made.</li>
+            <li><strong>Sales had a hard sell.</strong> Every firm needed a visit, and people weren't excited to receive the book.</li>
+          </ul>` },
+      { id: "research", title: "Research",
+        body: `<p>The swatch book showed me what the website had to do: <strong>inspire designers, and stay up to date.</strong> Once I'd
+          built a first version, I tested it against both.</p>
+          <ul>
+            <li><strong>I walked the site as a designer</strong>, from choosing a colour to asking for a quote. The quote list held only
+              colours, and the enquiry form opened blank.</li>
+            <li><strong>I audited the CMS twice</strong> against Nielsen's usability heuristics and UX laws, using Claude to help
+              check every screen. Could the office work without me? Not yet.</li>
+          </ul>` },
+      { id: "design", title: "Design thinking loop: the website",
+        body: `<p>I designed and built the whole website from scratch, then kept refining it. <strong>Each part does something the old swatch
+          book couldn't.</strong></p>
+          <p>The colours come from Hopewell's newly updated swatch book. I used Claude to extract every swatch from its PDF, and turned them
+          into a catalogue of 469 colours people can search.</p>`,
+        extra: `<table class="compare">
+          <caption>From pain point to website</caption>
+          <thead><tr><th scope="col">Pain point</th><th scope="col">What I built</th></tr></thead>
+          <tbody>
+            <tr><td>A swatch doesn't show the finished product</td><td>See a colour in 3D on a cubicle, locker or wall panel</td></tr>
+            <tr><td>The book gave designers no inspiration</td><td>A home page of moving swatches, and past projects to browse</td></tr>
+            <tr><td>Most swatches were discontinued</td><td>The updated range, to search by name or code and filter by colour or finish</td></tr>
+            <tr><td>Seeing the range took a sales visit</td><td>A website open to anyone, in English and Chinese</td></tr>
+            <tr><td>Choices got lost on the way to a quote</td><td>One list for colours and products, which fills in the form</td></tr>
+          </tbody></table>`,
+        images: [img("hopewell", 4, "jpg", "Trying a colour on a toilet cubicle in 3D"), img("hopewell", 3, "jpg", "Colour catalogue, searched for oak"), img("hopewell", 2, "jpg", "The Hopewell home page, with a moving river of colour swatches"), img("hopewell", 5, "jpg", "Past projects, with filters and a map"), img("hopewell", 7, "jpg", "The quote list, with a Request a quotation button"), img("hopewell", 9, "jpg", "The Chinese home page on a phone")] },
+      { id: "cms", title: "Design thinking loop: the CMS",
+        body: `<p>A website can go out of date just like a swatch book. So I also built a CMS where <strong>the office can add colours and
+          change pages without a developer.</strong></p>
+          <p>My first version used forms. I fixed it round by round, but it still felt old school, so I replaced the forms with the
+          page itself.</p>`,
+        extra: `<table class="compare">
+          <caption>What I learned, and what I changed</caption>
+          <thead><tr><th scope="col">What I learned</th><th scope="col">What I changed</th></tr></thead>
+          <tbody>
+            <tr><td>Forms kept the editor away from the page</td><td>Click the page and type</td></tr>
+            <tr><td>Three ideas of "save" were confusing</td><td>Drafts save themselves. Publish is the only button</td></tr>
+            <tr><td>Two computers could overwrite each other</td><td>The CMS stops and asks which version to keep</td></tr>
+          </tbody></table>
+          <div class="prose" style="margin-top: 2rem">
+          <p><strong>Try it:</strong> click the headline to change it, then publish. "Show the original" opens the old form-based
+          version. On a phone, swipe the screen sideways.</p>
+          <p class="diagram-note">Real screens from a demo copy, with made-up enquiries and dates.</p>
+          </div>`,
+        prototype: true },
+      { id: "results", title: "Outcome",
+        body: `<p><strong>In its first three months, the website went from 1 or 2 enquiries a week to between 8 and 10.</strong> Each one is a lead who
+          came to Hopewell, which gives the sales team more chances to close a deal.</p>
+          <p>Designers can find a colour, see it on a cubicle and ask for a quote, without waiting for a visit or a swatch book.</p>
+          <p><strong>Architects have told us the website significantly helps them picture their designs in real form</strong>, so they can pitch them to
+          land developers.</p>
+          <blockquote>
+            <p>“I've never seen other websites that has a 3D view like what you have, so it's now easier to picture. I'll share this
+            information to the land developers to get their approval.”</p>
+            <footer>An architect who used the website</footer>
+          </blockquote>
+          <ul>
+            <li><strong>What I don't know yet:</strong> how many enquiries turn into orders, or how much of the growth comes from search. I also haven't watched the office use the
+              new editor, finished in December 2026.</li>
+            <li><strong>What I'm working on now:</strong> search engine optimisation (SEO), so more designers find the site by themselves.</li>
+            <li><strong>What's next:</strong> track enquiries through to orders, and watch the office make three everyday changes
+              without my help.</li>
+          </ul>
+          <p><strong>What I learned:</strong> I wasn't competing with other websites. I was competing with a swatch book in someone's hand. So the site
+          had to do what paper can't: show the colour on a finished cubicle.</p>
+          <p><a href="https://www.hopewellplastics.com/" target="_blank" rel="noopener">Visit the Hopewell website</a></p>` }
+    ]
+  },
+
+  /* ---------------------------------------------------------------- */
+  {
+    slug: "gift-card-wallet",
+    title: "Decathlon Gift Card Wallet",
+    client: "Decathlon APAC",
+    year: "2024",
+    tags: ["App", "E-commerce", "Prototype", "Shipped"],
+    cover: img("giftcard", 8, "jpg", "Gift Card Wallet on phone, tablet and desktop"),
+    summary: "After a site revamp, customers couldn't find gift cards they'd paid for. I designed a wallet that shows every card's balance, expiry and barcode. Card usage grew 180%.",
+    prototype: "giftcard",
+    meta: { Role: "Sole UX designer", Platform: "Website, and the app's web view", Tools: "Figma, Medallia, Google Docs", Duration: "2 months" },
+    owned: [
+      "I ran an affinity mapping session with the business team, so we agreed on what the wallet had to cover before I designed it.",
+      "Qualitative: four card types, which all needed a number, balance and expiry. Quantitative: 76% of gift card use happens in store.",
+      "I built the card screen around the barcode, for scanning at the till, and designed the empty and error states too."
+    ],
+    metrics: [
+      { value: 180, prefix: "+", suffix: "%", label: "gift cards used" },
+      { value: 26.8, prefix: "+", suffix: "%", decimals: 1, label: "weekly gift card spend" },
+      { value: 498, prefix: "+", suffix: "%", label: "refunded cards used in store" },
+      { value: 76, suffix: "%", label: "of gift card use happens in store, so the barcode had to be one tap away" }
+    ],
+    sections: [
+      { id: "problem", title: "The problem",
+        body: `<p>After the APAC website revamp, the wallet only listed cards bought with membership points.
+          Gift cards bought in store, refunds and B2B cards disappeared from customers' accounts, and
+          support inquiries piled up.</p>`,
+        images: [img("giftcard", 2, "png", "The wallet before the redesign")] },
+      { id: "research", title: "Research",
+        body: `<p>I ran an affinity mapping session with the business team and found four card types: commercial
+          gestures, cards bought in store, membership rewards, and B2B. Every card needed the same three
+          things on screen: <strong>number, balance and expiry</strong>.</p>`,
+        notes: ["Where did my refund card go?", "How much is left on this?", "Does it still work?"],
+        images: [img("giftcard", 3, "png", "Four types of gift card"), img("giftcard", 4, "png", "Information architecture"), img("giftcard", 5, "png", "Flow mapping")] },
+      { id: "flow", title: "User flow", flow: true,
+        body: `<p>Click a step to open that screen in the prototype below.</p>` },
+      { id: "prototype", title: "Try the prototype", prototype: true,
+        body: `<p>Tap through the wallet the way a customer would. Use the buttons to see the empty and error
+          states I designed for, because a wallet with nothing in it still has to make sense.</p>` },
+      { id: "design", title: "Design",
+        body: `<p>The work followed Decathlon's design system closely, so I went straight to hi-fi: active cards
+          first, redeemed and expired cards below, and a detail screen built around the barcode for
+          scanning at the till.</p>`,
+        images: [img("giftcard", 6, "png", "Wallet screens and states"), img("giftcard", 7, "png", "Desktop wallet"), img("giftcard", 9, "png", "Annotated flow")] },
+      { id: "results", title: "Results",
+        body: `<p>After UAT, the wallet launched on Android on 22 October and on iOS on 23 October. In the first weeks,
+          weekly gift card spend rose 26.8%, the number of cards used rose 180%, and refunded cards used in
+          store rose 498%. Gift card inquiries to customer service went down.</p>` }
+    ],
+    flow: {
+      columns: [
+        [{ id: "account", label: "Account" }],
+        [{ id: "wallet", label: "Gift Cards Wallet", isNew: true }],
+        [{ id: "detail", label: "Gift card detail" }, { id: "voucher", label: "Membership voucher" }, { id: "error", label: "Card can't load" }],
+        [{ id: "scan", label: "Scan barcode at checkout" }]
+      ],
+      edges: [["account", "wallet"], ["wallet", "detail"], ["wallet", "voucher"], ["wallet", "error"], ["detail", "scan"], ["voucher", "scan"]]
+    }
+  },
+
+  /* ---------------------------------------------------------------- */
+  {
     slug: "hopewell-calculators",
     title: "Hopewell Sheet Calculators",
     client: "Hopewell Plastic LLC",
@@ -418,6 +469,11 @@ window.PROJECTS = [
     cover: img("hopewell-calculators", 1, "png", "A cutting plan for toilet cubicles above a front view of a locker run"),
     summary: "Pricing a small cubicle job took Hopewell's team a day or two of pen-and-pencil maths. I designed and built two calculators that get it done in about an hour.",
     meta: { Role: "UX research, design and build", Platform: "Internal web tools, desktop", Tools: "Claude Code, HTML, JSON", Users: "The people who price cubicle and locker jobs" },
+    owned: [
+      "I learned the team's pricing maths myself, and followed the paperwork from the tender to the costing sheet.",
+      "Qualitative: the team walked me through pricing a job by hand. Quantitative: I checked the tool against a hand count, line by line.",
+      "I drew every sheet to scale instead of showing one total, because estimators need a number they can check."
+    ],
     metrics: [
       { value: 1, suffix: " hour", label: "on average to price 10 to 20 cubicles, down from a day or two" },
       { value: 2, suffix: " days", label: "to price a hospital project, down from a whole week" },
@@ -493,6 +549,11 @@ window.PROJECTS = [
     cover: img("hopewell-quotation-tool", 1, "png", "A search for a saved client beside a finished quotation"),
     summary: "My calculators gave Hopewell's team a total in about an hour. But that total still had to become a quotation, typed up by hand in Excel, Illustrator or Adobe Sign. I designed and built one tool that turns it into a finished PDF.",
     meta: { Role: "UX research, design and build", Platform: "Internal web tool, desktop", Tools: "Claude Code, HTML, JavaScript, PHP", Users: "The people who price and send quotations" },
+    owned: [
+      "My calculators exposed the next slow step, so I designed and built a second tool to fix it.",
+      "I talked to the team and studied past quotations, to separate what changes on every job from what stays the same.",
+      "I let the tool suggest but never lock. Prices, terms and numbers fill themselves in, and people can change them."
+    ],
     metrics: [
       { value: 2, label: "steps from tender to quotation: the calculators, then this tool" },
       { value: 1, suffix: " hour", label: "on average for a tender of 10 to 20 cubicles, using both. This is the team's estimate" },
@@ -572,6 +633,7 @@ window.PROJECTS = [
     // LOCKED: this is only the public teaser. The case study itself is encrypted in
     // work/decathlon-membership/locked.json. See "Password-protected case study" in CONTENT-GUIDE.md.
     slug: "decathlon-membership",
+    hidden: true, // off the home page, but its link still works
     locked: true,
     title: "Decathlon Membership Strategy",
     client: "Decathlon Hong Kong",
@@ -587,6 +649,7 @@ window.PROJECTS = [
   /* ---------------------------------------------------------------- */
   {
     slug: "italian-tomato",
+    hidden: true, // off the home page, but its link still works
     title: "Italian Tomato",
     client: "Italian Tomato",
     year: "2022",
@@ -642,6 +705,7 @@ window.PROJECTS = [
   /* ---------------------------------------------------------------- */
   {
     slug: "kollabo",
+    hidden: true, // off the home page, but its link still works
     title: "Kollabo",
     client: "Epicurean Group",
     year: "2022",
@@ -684,23 +748,5 @@ window.PROJECTS = [
       ],
       edges: [["home", "menu"], ["home", "book"], ["menu", "book"], ["book", "confirm"]]
     }
-  },
-
-  /* ---------------------------------------------------------------- */
-  {
-    slug: "ui-design",
-    title: "UI explorations",
-    client: "Personal",
-    year: "2022",
-    tags: ["Visual design", "UI"],
-    cover: img("ui-design", 2, "png", "UI exploration"),
-    summary: "Visual exercises in layout, colour and motion, outside client constraints.",
-    meta: { Role: "UI designer" },
-    metrics: [],
-    sections: [
-      { id: "work", title: "The work",
-        body: `<p>Self-initiated screens I use to try out visual ideas quickly.</p>`,
-        images: [img("ui-design", 1, "png", "Credit card UI"), img("ui-design", 2, "png", "Web layout"), img("ui-design", 3, "png", "Web layout")] }
-    ]
   }
 ];

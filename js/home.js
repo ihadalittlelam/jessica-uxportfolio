@@ -3,7 +3,8 @@
    so editing content there updates this page too.
    ========================================================================= */
 (function () {
-  const S = window.SITE, P = window.PROJECTS;
+  const S = window.SITE;
+  const P = window.PROJECTS.filter((p) => !p.hidden); // projects marked "hidden" in data.js stay off the home page
   const $ = (s, el = document) => el.querySelector(s);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -109,9 +110,13 @@
 
   // Keypad: one letter per shelf, numbers 1–3.
   const rows = Math.ceil(P.length / 3);
+  // With two shelves, Clear fills the gap beside A and B so the keys stay in full rows.
+  const clearFits = rows % 3 === 2;
+  const clearKey = `<button data-k="clear" class="k-wide${clearFits ? " k-fit" : ""}">Clear</button>`;
   const keys = [...letters.slice(0, rows)].map((l) => `<button data-k="${l}">${l}</button>`).join("")
+    + (clearFits ? clearKey : "")
     + ["1", "2", "3"].map((n) => `<button data-k="${n}">${n}</button>`).join("")
-    + `<button data-k="clear" class="k-wide">Clear</button>`;
+    + (clearFits ? "" : clearKey);
   $("#keypad").innerHTML = keys;
 
   const dCode = $("#display-code"), dMsg = $("#display-msg"), tray = $("#tray");
@@ -168,7 +173,8 @@
   $("#keypad").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) press(b.dataset.k); });
 
   // Filters dim the slots that don't match.
-  const filters = ["All", "Research", "E-commerce", "Food & beverage", "Prototype", "A/B tested"];
+  const filters = ["All", "Research", "E-commerce", "Food & beverage", "Prototype", "A/B tested"]
+    .filter((f) => f === "All" || P.some((p) => p.tags.includes(f))); // no empty filters
   const fWrap = $("#filters");
   fWrap.innerHTML = filters.map((f, i) => `<button aria-pressed="${i === 0}">${esc(f)}</button>`).join("");
   fWrap.addEventListener("click", (e) => {
@@ -189,13 +195,20 @@
   if (sp) {
     $("#special-h").textContent = sp.title;
     $("#special-intro").textContent = sp.intro;
-    $("#col-usual").textContent = sp.columns[0];
-    $("#col-mine").textContent = sp.columns[1];
     $("#special-proof").textContent = sp.proof;
-    const cell = (v, mine) => v === true ? `<span class="tick${mine ? " tick-mine" : ""}" role="img" aria-label="Yes">✓</span>`
-      : v === false ? `<span class="nope" role="img" aria-label="No">–</span>` : `<span class="maybe">${esc(v)}</span>`;
-    $("#special-rows").innerHTML = sp.rows.map((r) =>
-      `<tr><th scope="row">${esc(r.item)}</th><td>${cell(r.usual)}</td><td class="mine">${cell(r.mine, true)}</td></tr>`).join("");
+    const links = (slugs) => slugs.map((slug) => window.PROJECTS.find((p) => p.slug === slug)).filter(Boolean)
+      .map((p) => `<a href="/work/${p.slug}/">${esc(p.title)}</a>`).join("");
+    $("#special-rows").innerHTML = sp.rows.map((r) => `<li>
+      <div class="menu-item">
+        <h3>${esc(r.item)}</h3>
+        <p><strong>${esc(sp.usualLabel)}</strong> ${esc(r.usual)}</p>
+        <p class="menu-skills">${esc(r.skills)}</p>
+      </div>
+      <div class="menu-proof">
+        <p class="menu-figure">${esc(r.figure).replace("→", '<span aria-hidden="true">→</span><span class="sr-only">to</span>')}</p>
+        <p>${esc(r.label)}</p>
+        <p class="menu-links">${links(r.links)}</p>
+      </div></li>`).join("");
     // "Order this set": a stamp lands on the board, then you're taken to the counter to get in touch.
     const stamp = $("#stamp");
     $("#order-set").addEventListener("click", () => {
@@ -208,7 +221,7 @@
   const steps = S.process, counters = $("#counters"), ticket = $("#ticket");
   const pad = (n) => String(n).padStart(2, "0");
   counters.innerHTML = steps.map((s, i) => `<li><button data-i="${i}"><span>${pad(i + 1)}</span>${esc(s.name)}</button></li>`).join("");
-  const titleOf = (slug) => (P.find((p) => p.slug === slug) || {}).title;
+  const titleOf = (slug) => (window.PROJECTS.find((p) => p.slug === slug) || {}).title;
   let current = 0;
   function serve(i, animate) {
     current = i;

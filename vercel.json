@@ -6,7 +6,7 @@
     { "source": "/decathlon-gift-card-wallet", "destination": "/work/gift-card-wallet/", "permanent": true },
     { "source": "/italian-tomato", "destination": "/work/italian-tomato/", "permanent": true },
     { "source": "/kollabo", "destination": "/work/kollabo/", "permanent": true },
-    { "source": "/ui-design", "destination": "/work/ui-design/", "permanent": true },
+    { "source": "/ui-design", "destination": "/#work", "permanent": true },
     { "source": "/ui-ux", "destination": "/#work", "permanent": true },
     { "source": "/branding-visuals", "destination": "/#branding", "permanent": true },
     { "source": "/social-media-posts", "destination": "/#branding", "permanent": true },

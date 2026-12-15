@@ -53,6 +53,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .prose { max-width: 64ch; }
 .prose strong { font-weight: 700; background: linear-gradient(transparent 60%, rgba(255, 210, 63, .7) 60%); }
+.prose blockquote { margin: 1.5rem 0; padding: 1rem 1.25rem; background: var(--yellow); color: var(--ink); border: var(--line); box-shadow: var(--pop-s); }
+.prose blockquote p { margin: 0; font-weight: 600; }
+.prose blockquote footer { margin-top: .5rem; font-size: .9rem; }
 ::selection { background: var(--yellow); color: var(--ink); }
 
 .button {
@@ -134,6 +137,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .metric:nth-child(odd) { rotate: -1deg; } .metric:nth-child(even) { rotate: .8deg; }
 .metric-value { display: block; font: 400 clamp(2rem, 3.6vw, 2.8rem)/1 var(--display); font-variant-numeric: tabular-nums; }
 .metric-label { display: block; font-size: var(--t-sm); font-weight: 600; margin-top: .6rem; max-width: 28ch; }
+
+/* ---------- What I owned: initiative, evidence, decision ---------- */
+.cs-owned { padding-top: 2.5rem; }
+.cs-owned h2 { margin-bottom: 1rem; }
+.cs-owned dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem 2rem; margin: 0; padding: 1.4rem; background: var(--green); color: var(--paper); border: var(--line); border-radius: var(--radius); box-shadow: var(--pop); }
+.cs-owned dt { margin-bottom: .35rem; font-weight: 800; color: var(--yellow); }
+.cs-owned dd { margin: 0; }
 
 /* ---------- Case study: the story, printed on a white sheet ---------- */
 .cs-body { display: grid; grid-template-columns: 210px 1fr; gap: clamp(1.5rem, 4vw, 3rem); padding-top: 3rem; align-items: start; }

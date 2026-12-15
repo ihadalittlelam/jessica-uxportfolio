@@ -235,6 +235,7 @@ main > section { width: min(100% - 2 * var(--gap), var(--wrap)); margin: 0 auto;
 .keypad button { padding: .7em 0; background: var(--paper); border: var(--line); border-radius: 10px; box-shadow: var(--pop-s); font-family: var(--display); font-size: 1.1rem; }
 .keypad button:active, .keypad button.pressed { transform: translate(3px, 3px); box-shadow: none; background: var(--yellow); }
 .keypad .k-wide { grid-column: span 3; font-family: var(--body); font-weight: 800; font-size: 1rem; }
+.keypad .k-fit { grid-column: auto; }
 .coin { margin-top: auto; align-self: center; width: 64px; height: 96px; background: #C5CAD3; border: var(--line); border-radius: 10px; display: grid; place-items: center; }
 .coin span { width: 8px; height: 46px; background: var(--ink); border-radius: 4px; }
 
@@ -252,21 +253,23 @@ main > section { width: min(100% - 2 * var(--gap), var(--wrap)); margin: 0 auto;
 /* ---------- House special: a cha chaan teng style menu board ---------- */
 .menu-board { position: relative; max-width: 940px; margin: 0 auto; background: var(--paper); border: var(--line); border-radius: 18px; box-shadow: 8px 8px 0 var(--ink); overflow: hidden; }
 .menu-head { padding: clamp(1.2rem, 3vw, 2rem) clamp(1.2rem, 4vw, 2.5rem); background: var(--red); color: var(--paper); border-bottom: var(--line); }
-.menu-head h2 { margin: 0 0 .2em; color: var(--yellow); text-shadow: 3px 3px 0 var(--ink); }
-.menu-head p { margin: 0; font-size: clamp(1.1rem, 2.2vw, 1.35rem); font-weight: 700; max-width: 36rem; }
-.menu-table { width: 100%; border-collapse: collapse; }
-.menu-table th, .menu-table td { padding: .85rem clamp(.8rem, 3vw, 2.5rem); text-align: center; border-bottom: 2px dashed var(--ink); }
-.menu-table tbody th { text-align: left; font-weight: 700; font-size: 1.05rem; }
-.menu-table thead th { font-weight: 800; font-size: .95rem; border-bottom: var(--line); }
-.menu-table .mine { background: #FFF4C2; }
-.menu-table thead .mine { background: var(--yellow); font-family: var(--display); font-weight: 400; font-size: 1.05rem; }
-.menu-table tbody tr:hover { background: #F2FAF6; }
-.menu-table tbody tr:hover .mine { background: #FFEB99; }
-.tick, .nope { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; font-weight: 900; }
-.tick { background: var(--paper); border: 2px solid var(--ink); }
-.tick-mine { background: var(--green); color: var(--paper); border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); }
-.nope { color: #8A8794; font-size: 1.4rem; }
-.maybe { font-size: .9rem; font-weight: 700; color: var(--muted, #4A4757); }
+.menu-head h2 { margin: 0 0 .4em; color: var(--yellow); text-shadow: 3px 3px 0 var(--ink); }
+.menu-head p { margin: 0; font-size: clamp(1.1rem, 2.2vw, 1.35rem); font-weight: 700; max-width: 42rem; text-wrap: pretty; }
+.menu-list { list-style: none; margin: 0; padding: 0; }
+.menu-list li { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 2px dashed var(--ink); }
+.menu-item, .menu-proof { padding: clamp(1.2rem, 3vw, 1.7rem) clamp(1.2rem, 4vw, 2.5rem); }
+.menu-proof { background: #FFF4C2; }
+.menu-list h3 { margin: 0 0 .6rem; font-size: clamp(1.2rem, 2.4vw, 1.45rem); line-height: 1.2; text-wrap: balance; }
+.menu-list p { margin: 0 0 .6rem; }
+.menu-list p:last-child { margin-bottom: 0; }
+.menu-skills { font-size: .95rem; color: #4A4757; }
+.menu-list .menu-figure { margin-bottom: .35rem; font-family: var(--display); font-size: clamp(1.4rem, 2.8vw, 1.8rem); line-height: 1.2; }
+.menu-links { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-weight: 700; }
+@media (max-width: 700px) {
+  .menu-list li { grid-template-columns: 1fr; }
+  .menu-item { padding-bottom: 1rem; }
+  .menu-proof { padding-top: 1rem; }
+}
 .menu-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: clamp(1.2rem, 3vw, 1.8rem) clamp(1.2rem, 4vw, 2.5rem); }
 .menu-foot p { margin: 0; max-width: 38rem; font-weight: 600; }
 .stamp {
@@ -420,9 +423,6 @@ main > section { width: min(100% - 2 * var(--gap), var(--wrap)); margin: 0 auto;
   .queue, .counter-zone { grid-template-columns: 1fr; }
   .contact { position: static; }
   .slip { rotate: 0deg; }
-  .menu-table th, .menu-table td { padding-inline: .5rem; }
-  .menu-table tbody th { font-size: .95rem; }
-  .menu-table thead th { font-size: .8rem; }
   .wall { height: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; padding: 1.5rem 1rem; }
   .print { position: relative; left: auto; top: auto; width: auto; }
 }

@@ -28,6 +28,12 @@ Open `js/data.js`, find the text, edit it, save, refresh. Text in `backticks` ca
 4. Duplicate any folder inside `work/` (for example `work/kollabo`) and rename the copy to the same slug. Don't edit the file inside: it reads everything from `data.js`.
 5. Update the text, `img("new-thing", 1, "png", "Alt text")` image calls, metrics and flow.
 
+### What I owned
+`owned` is a list of three short texts, always in this order: how you **took the initiative**, how you **studied the evidence**, and how you **made the decision**. They appear in the green panel near the top of a case study. Only write what you can talk through in an interview.
+
+### Hide a case study from the home page
+Add `hidden: true,` under its `slug` in `js/data.js`. It leaves the vending machine and the "Next project" links, but its own link still works, so you can send it to someone. Delete that line to bring it back.
+
 ### Metrics
 ```js
 { value: 2.93, from: 1.49, suffix: "%", decimals: 2, label: "storefront conversion, up from 1.49%" }
