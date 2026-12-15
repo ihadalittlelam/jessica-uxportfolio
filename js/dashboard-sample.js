@@ -12,6 +12,7 @@ window.sampleVisits = function () {
   for (let d = 180; d >= 0; d--) {
     const weekday = new Date(now - d * day).getDay();
     const count = Math.round((weekday % 6 ? 11 : 5) * (1.25 - d / 360) * (0.7 + rnd() * 0.6));
+    const late = d < 28; // the newest four weeks behave a little differently, so Progress has something to show
     for (let v = 0; v < count; v++) {
       const small = rnd() < 0.42, visit = "s" + ++id, vw = small ? 390 : 1440;
       let at = now - d * day - rnd() * day * 0.6;
@@ -22,12 +23,12 @@ window.sampleVisits = function () {
         row(view, "view", path, { from: first ? from : "", campaign: "" });
         clicks.forEach(([el, label, zone, x = 0.2 + rnd() * 0.6, y = 0.25 + rnd() * 0.5, extra]) => { at += 2500; row(view, "click", path, { el, label, zone, x, y, ...extra }); });
         at += secs * 1000;
-        row(view, "leave", path, { secs, depth, zones, speed: { lcp: Math.round((small ? 1900 : 1100) + rnd() * 1900), inp: Math.round(60 + rnd() * rnd() * 400), cls: Math.round(rnd() * rnd() * 160) / 1000 } });
+        row(view, "leave", path, { secs, depth, zones, speed: { lcp: Math.round((small ? 1900 : 1100) + rnd() * (late ? 1300 : 1900)), inp: Math.round(60 + rnd() * rnd() * 400), cls: Math.round(rnd() * rnd() * 160) / 1000 } });
       };
       const homeFirst = rnd() < 0.8;
       let left = homeFirst ? pick([[0, 50], [1, 30], [2, 14], [3, 6]]) : 1 + (rnd() < 0.25 ? 1 : 0);
       if (homeFirst) {
-        const reach = left ? 35 + rnd() * 65 : 12 + rnd() * rnd() * 88, clicks = [];
+        const reach = Math.min(100, (left ? 35 + rnd() * 65 : 12 + rnd() * rnd() * 88) * (late ? 1.3 : 1)), clicks = [];
         if (rnd() < 0.6) clicks.push(["#shutter-btn", "Pull up to open", ".shopfront"]);
         if (rnd() < 0.22) clicks.push([`main > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(${3 + Math.floor(rnd() * 4)})`, "Sticker", ".shopfront"]);
         if (rnd() < 0.2) clicks.push(["#face > canvas", "Portrait", ".shopfront", 0.3 + rnd() * 0.4, 0.5 + rnd() * 0.3]);
@@ -45,7 +46,7 @@ window.sampleVisits = function () {
         if (reach > 80 && rnd() < 0.16) row(visit + "-g", "goal", "/", { name: pick([["email", 4], ["linkedin", 4], ["resume", 5], ["slip", 2]]) });
       }
       for (let k = 0; k < left; k++) {
-        const p = pick(slugs.map((x, i) => [x, 10 - i])), depth = 20 + Math.pow(rnd(), 0.8) * 80, z = { ".cs-head": Math.round(4 + rnd() * 8), ".cs-cover": Math.round(2 + rnd() * 5) };
+        const p = pick(slugs.map((x, i) => [x, 10 - i])), depth = 20 + Math.pow(rnd(), 0.8) * (late ? 66 : 80), z = { ".cs-head": Math.round(4 + rnd() * 8), ".cs-cover": Math.round(2 + rnd() * 5) };
         if (depth > 24) z[".cs-outcomes"] = Math.round(2 + rnd() * 7);
         if (depth > 27) z[".cs-owned"] = Math.round(3 + rnd() * 10);
         if (!p.sections) continue;

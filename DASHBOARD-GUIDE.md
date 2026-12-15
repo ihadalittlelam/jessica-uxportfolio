@@ -11,6 +11,7 @@ Until it is connected to a database it shows **sample data**. You can always see
 | Report | Use it to answer |
 |---|---|
 | **Overview** | How many people came, from where, and did they open a case study or contact me? |
+| **Progress** | Which areas got better or worse compared with an earlier period? |
 | **Heatmaps: Clicks** | What do people try to press? |
 | **Heatmaps: Scrolling** | Where do they stop? Darker means fewer people got there. |
 | **Heatmaps: Attention** | Which sections hold them longest? |
@@ -18,6 +19,15 @@ Until it is connected to a database it shows **sample data**. You can always see
 | **Problems** | What looks clickable but isn't? What is slow or broken? |
 
 Under about 30 visits, treat patterns as hints. One unusual visitor can change the numbers.
+
+## Checking whether a change helped
+
+1. Publish your change and note the date.
+2. Wait until you have at least 7 full days since then, and ideally 30 or more visits.
+3. Open **Progress** and set **Period** to cover the days since the change.
+4. Leave **Compare with** on **The period before**, or pick **A period I choose** and enter the first day of an earlier stretch. It always compares the same number of days.
+
+An area is marked **Improved** or **Got worse** only when both periods have 30 or more views of it and the change is bigger than normal ups and downs would explain. A few can still be chance, so look for changes that make sense with what you did. Changing one thing at a time makes it easier to tell what worked.
 
 ## Connecting it
 

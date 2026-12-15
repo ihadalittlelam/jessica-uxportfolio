@@ -16,6 +16,7 @@
     <p class="bar-name">Back office</p>
     <nav id="tabs" aria-label="Reports" hidden>
       <a href="#overview">Overview</a>
+      <a href="#progress">Progress</a>
       <a href="#heatmaps">Heatmaps</a>
       <a href="#journeys">Journeys</a>
       <a href="#problems">Problems</a>
@@ -39,6 +40,12 @@
         <h1 id="title">Overview</h1>
         <label>Period
           <select id="days"><option value="7">Last 7 days</option><option value="28" selected>Last 28 days</option><option value="90">Last 90 days</option></select>
+        </label>
+        <label id="vs-box">Compare with
+          <select id="vs"><option value="before">The period before</option><option value="date">A period I choose</option></select>
+        </label>
+        <label id="vs-date-box" hidden>Starting on
+          <input type="date" id="vs-date">
         </label>
         <label>Screen
           <select id="device"><option value="all">All screens</option><option value="desktop">Desktop</option><option value="small">Phone and tablet</option></select>

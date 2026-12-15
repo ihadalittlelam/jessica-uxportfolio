@@ -55,17 +55,18 @@
     return res.json();
   }
   const MAX_ROWS = 60000;
-  async function load(days) {
-    if (sample) return { rows: load.sample = load.sample || window.sampleVisits(), capped: false };
-    const since = new Date(Date.now() - days * 2 * DAY).toISOString(), rows = [];
+  async function load(from) {
+    if (sample) { const all = load.sample = load.sample || window.sampleVisits(); return { rows: all, capped: false, first: Math.min(...all.filter((r) => r.type === "view").map((r) => Date.parse(r.at))) }; }
+    const since = new Date(from).toISOString(), rows = [];
+    const oldest = await api("visit_events?select=at&order=id.asc&limit=1"), first = oldest.length ? Date.parse(oldest[0].at) : null;
     let before = "";
     while (rows.length < MAX_ROWS) { // newest first, 1,000 at a time
       const part = await api(`visit_events?select=*&at=gte.${since}${before}&order=id.desc&limit=1000`);
       rows.push(...part);
-      if (part.length < 1000) return { rows: rows.reverse(), capped: false };
+      if (part.length < 1000) return { rows: rows.reverse(), capped: false, first };
       before = `&id=lt.${part[part.length - 1].id}`;
     }
-    return { rows: rows.reverse(), capped: true };
+    return { rows: rows.reverse(), capped: true, first };
   }
 
   /* ---------- From raw events to page views and visits ---------- */
@@ -142,50 +143,56 @@
     return { list: out.slice(0, 5) };
   }
 
-  function lineChart(d, days) {
-    const start = new Date(d.to); start.setHours(0, 0, 0, 0);
+  const dayName = (x) => new Date(x).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  function daily(d, from, days) { // visits on each day, counted from a start date
     const pts = [];
-    for (let i = days - 1; i >= 0; i--) { const a = new Date(start); a.setDate(a.getDate() - i); pts.push({ day: a, n: 0 }); }
+    for (let i = 0; i < days; i++) { const a = new Date(from); a.setDate(a.getDate() + i); pts.push({ day: a, n: 0 }); }
     const index = new Map(pts.map((p, i) => [p.day.toDateString(), i]));
     d.visits.forEach((v) => { const i = index.get(new Date(v.views[0].at).toDateString()); if (i != null) pts[i].n++; });
-    const day = (x) => x.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+    return pts;
+  }
+  function lineChart(d, prev, per) {
+    const pts = daily(d, per.start, per.days), was = per.whole ? daily(prev, per.was, per.days) : null;
+    const line = (list, x, y) => list.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(p.n).toFixed(1)}`).join("");
     return {
-      html: `<svg class="line" id="line" role="img" aria-label="Visits per day. The numbers are in the table below."></svg>
-        <details><summary>Show as a table</summary><div>${table([["Day"], ["Visits", 1]], [...pts].reverse().map((p) => [day(p.day), num(p.n)]), "")}</div></details>`,
+      html: `${was ? `<p class="legend"><span><i></i>This period</span><span><i class="was"></i>${esc(per.label[0].toUpperCase() + per.label.slice(1))}</span></p>` : ""}
+        <svg class="line" id="line" role="img" aria-label="Visits per day. The numbers are in the table below."></svg>
+        <details><summary>Show as a table</summary><div>${table([["Day"], ["Visits", 1], ...(was ? [["Compared with"], ["Visits", 1]] : [])], pts.map((p, i) => [dayName(p.day), num(p.n), ...(was ? [dayName(was[i].day), num(was[i].n)] : [])]).reverse(), "")}</div></details>`,
       draw() {
         const svg = $("#line"); if (!svg) return;
         const W = svg.clientWidth, H = 240, L = 32, R = 10, T = 10, B = 26;
-        const top = Math.max(4, ...pts.map((p) => p.n)), step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 500, 1000, 5000].find((s) => top / s <= 4) || top, max = Math.ceil(top / step) * step;
+        const top = Math.max(4, ...pts.map((p) => p.n), ...(was || []).map((p) => p.n)), step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 500, 1000, 5000].find((s) => top / s <= 4) || top, max = Math.ceil(top / step) * step;
         const x = (i) => L + (W - L - R) * (pts.length > 1 ? i / (pts.length - 1) : 0.5), y = (n) => T + (H - T - B) * (1 - n / max);
         const marks = Math.min(pts.length, W < 500 ? 3 : 6);
         let g = "";
         for (let n = 0; n <= max; n += step) g += `<line x1="${L}" x2="${W - R}" y1="${y(n)}" y2="${y(n)}" stroke="var(--rule)"/><text x="${L - 8}" y="${y(n) + 4}" text-anchor="end">${num(n)}</text>`;
-        for (let k = 0; k < marks; k++) { const i = Math.round(k * (pts.length - 1) / (marks - 1)); g += `<text x="${x(i)}" y="${H - 6}" text-anchor="${k === 0 ? "start" : k === marks - 1 ? "end" : "middle"}">${day(pts[i].day)}</text>`; }
-        const path = pts.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(p.n).toFixed(1)}`).join("");
-        svg.innerHTML = `${g}<path d="${path}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/>
-          <g id="cross" visibility="hidden"><line y1="${T}" y2="${H - B}" stroke="var(--ink)"/><circle r="5" fill="var(--blue)" stroke="#fff" stroke-width="2"/></g>`;
+        for (let k = 0; k < marks; k++) { const i = Math.round(k * (pts.length - 1) / (marks - 1)); g += `<text x="${x(i)}" y="${H - 6}" text-anchor="${k === 0 ? "start" : k === marks - 1 ? "end" : "middle"}">${dayName(pts[i].day)}</text>`; }
+        svg.innerHTML = `${g}${was ? `<path d="${line(was, x, y)}" fill="none" stroke="var(--was)" stroke-width="2" stroke-linejoin="round"/>` : ""}<path d="${line(pts, x, y)}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/>
+          <g id="cross" visibility="hidden"><line y1="${T}" y2="${H - B}" stroke="var(--ink)"/>${was ? '<circle class="old" r="5" fill="var(--was)" stroke="#fff" stroke-width="2"/>' : ""}<circle class="new" r="5" fill="var(--blue)" stroke="#fff" stroke-width="2"/></g>`;
         const cross = $("#cross");
         svg.onpointermove = (e) => {
           const i = Math.max(0, Math.min(pts.length - 1, Math.round((e.clientX - svg.getBoundingClientRect().left - L) / (W - L - R) * (pts.length - 1))));
-          cross.setAttribute("visibility", "visible"); cross.setAttribute("transform", `translate(${x(i)} 0)`); $("circle", cross).setAttribute("cy", y(pts[i].n));
-          showTip(`<b>${plural(pts[i].n, "visit")}</b>${day(pts[i].day)}`, e.clientX, e.clientY);
+          cross.setAttribute("visibility", "visible"); cross.setAttribute("transform", `translate(${x(i)} 0)`); $(".new", cross).setAttribute("cy", y(pts[i].n));
+          if (was) $(".old", cross).setAttribute("cy", y(was[i].n));
+          showTip(`<b>${plural(pts[i].n, "visit")}</b>${dayName(pts[i].day)}${was ? `<b>${plural(was[i].n, "visit")}</b>${dayName(was[i].day)}` : ""}`, e.clientX, e.clientY);
         };
         svg.onpointerleave = () => { cross.setAttribute("visibility", "hidden"); hideTip(); };
       }
     };
   }
 
-  function overview(d, prev, days) {
+  function overview(d, prev, per) {
     const now = stats(d), old = stats(prev);
     const note = (a, b, kind) => {
+      if (!per.whole) return "No full earlier period to compare yet";
       if (old.visits < 10) return "Not enough earlier visits to compare";
       const diff = kind === "points" ? Math.round((a - b) * 100) : b ? Math.round((a / b - 1) * 100) : 0;
       const unit = kind === "points" ? (Math.abs(diff) === 1 ? " point" : " points") : "%";
-      return diff === 0 ? `Same as the ${days} days before` : `${diff > 0 ? "Up" : "Down"} ${Math.abs(diff)}${unit} on the ${days} days before`;
+      return diff === 0 ? `Same as ${per.label}` : `${diff > 0 ? "Up" : "Down"} ${Math.abs(diff)}${unit} from ${per.label}`;
     };
     const share = (s, k) => s.visits ? s[k] / s.visits : 0;
     const kpi = (label, value, foot) => `<div class="kpi"><p class="kpi-label">${label}</p><p class="kpi-value">${value}</p><p class="kpi-note">${foot}</p></div>`;
-    const f = findings(d), chart = lineChart(d, days);
+    const f = findings(d), chart = lineChart(d, prev, per);
     const pages = tally(d.views.map((v) => v.path)).slice(0, 12);
     const source = (v) => v.campaign ? `Campaign: ${v.campaign}` : v.from ? v.from.replace(/^(www|m|l|lm)\./, "").replace(/^com\.linkedin\.android$/, "linkedin.com").replace(/^lnkd\.in$/, "linkedin.com") : "Typed in, or from an app or email";
     const sources = tally(d.visits.map((v) => source(v.views[0]))).slice(0, 8);
@@ -211,6 +218,122 @@
       <section class="card third"><h2>Contact steps</h2><p>Visits that did each of these.</p>${table([["Step"], ["Visits", 1]], goals.map(([g, n]) => [esc(GOALS[g] || g), num(n)]), "Nobody has taken a contact step in this period.")}</section>
       </div>`;
     chart.draw(); redraw = chart.draw;
+  }
+
+  /* ---------- PROGRESS: two periods side by side ----------
+     A change is only called better or worse when it is bigger than normal ups and downs
+     would explain (z of 1.96, so about 1 in 20 "changes" can still be luck), and when both
+     periods have at least ENOUGH views to judge by. */
+  const zShare = (a, n, b, m) => { const p = (a + b) / (n + m), se = Math.sqrt(p * (1 - p) * (1 / n + 1 / m)); return se ? (a / n - b / m) / se : 0; };
+  const spread = (l) => { const m = mean(l); return sum(l.map((v) => (v - m) ** 2)) / Math.max(1, l.length - 1) / l.length; };
+  const zMean = (a, b) => { const se = Math.sqrt(spread(a) + spread(b)); return se ? (mean(a) - mean(b)) / se : 0; };
+  // good: 1 if higher is better, -1 if lower is better, 0 if it is only worth knowing
+  function judge(c) {
+    if (c.n < ENOUGH || c.m < ENOUGH) c.result = "few";
+    else if (Math.abs(c.z) < 1.96 || c.change === 0) c.result = "same";
+    else if (!c.good) c.result = c.z > 0 ? "more" : "less";
+    else c.result = c.z * c.good > 0 ? "better" : "worse";
+    return c;
+  }
+  const points = (d) => d === 0 ? "No change" : `${d > 0 ? "Up" : "Down"} ${Math.abs(d)} point${Math.abs(d) === 1 ? "" : "s"}`;
+  const ratio = (a, b) => { const d = b ? Math.round((a / b - 1) * 100) : 0; return [d, d === 0 ? "No change" : `${d > 0 ? "Up" : "Down"} ${Math.abs(d)}%`]; };
+  const share = (a, n, b, m, good = 1) => { const now = n ? a / n : 0, was = m ? b / m : 0, d = Math.round(now * 100) - Math.round(was * 100); return judge({ now: pct(a, n), was: pct(b, m), a: now, b: was, n, m, good, change: d, text: points(d), z: n && m ? zShare(a, n, b, m) : 0 }); };
+  const average = (a, b, f, good, unit) => { const x = mean(a), y = mean(b), [d, t] = unit === "points" ? [Math.round(x) - Math.round(y), points(Math.round(x) - Math.round(y))] : ratio(x, y); return judge({ now: a.length ? f(x) : "–", was: b.length ? f(y) : "–", n: a.length, m: b.length, good, change: d, text: t, z: zMean(a, b) }); };
+  const speedOf = (views, k) => views.map((v) => v.speed[k]).filter((x) => typeof x === "number");
+  function fast(a, b, f) { // shown as the 75th percentile, tested on the logs because a few slow loads skew the average
+    const x = p75(a), y = p75(b), lg = (l) => l.map((v) => Math.log(v + 0.01)), z = a.length && b.length ? zMean(lg(a), lg(b)) : 0, [d, t] = x != null && y != null ? ratio(x, y) : [0, "–"];
+    return judge({ now: x == null ? "–" : f(x), was: y == null ? "–" : f(y), n: a.length, m: b.length, good: -1, change: d, text: t, z: z * d > 0 ? z : 0 });
+  }
+  const RESULT = {
+    better: ["Improved", '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l5.5 10H.5z" fill="#0E7A55"/></svg>'],
+    worse: ["Got worse", '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11L.5 1h11z" fill="#C92F23"/></svg>'],
+    more: ["Longer", ""], less: ["Shorter", ""], same: ["No clear change", ""], few: ["Too few to judge", ""]
+  };
+  const result = (c) => `<span class="result${c.result === "same" || c.result === "few" ? " quiet" : ""}">${RESULT[c.result][1]}${RESULT[c.result][0]}</span>`;
+
+  const zoneOrder = (path) => {
+    if (path === "/") return [".shopfront", "#work", "#special", "#process", "#branding", "#about", ".footer"];
+    const p = window.PROJECTS.find((x) => `/work/${x.slug}/` === path);
+    return p ? [".cs-head", ".cs-cover", ".cs-outcomes", ".cs-owned", ...(p.sections || []).map((x) => "#" + x.id), ".cs-next", "#site-footer"] : [];
+  };
+  function sectionsOf(d, prev, path) {
+    const now = d.views.filter((v) => v.path === path && v.depth), was = prev.views.filter((v) => v.path === path && v.depth);
+    const saw = (list, k) => list.filter((v) => v.zones[k]);
+    return zoneOrder(path).filter((k) => saw(now, k).length || saw(was, k).length).map((k) => {
+      const a = saw(now, k), b = saw(was, k);
+      return { key: k, name: zoneName(k, path), saw: share(a.length, now.length, b.length, was.length), time: average(a.map((v) => v.zones[k]), b.map((v) => v.zones[k]), time, 0) };
+    });
+  }
+
+  let progressPage = "/";
+  function progress(d, prev, per) {
+    if (!per.whole) {
+      const long = (x) => x.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+      const ready = (n) => { const x = new Date(per.first); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() + 2 * n); return x; };
+      const full = new Date(per.first); full.setHours(0, 0, 0, 0); full.setDate(full.getDate() + 1); // first whole day of tracking
+      const text = !per.first ? "Comparisons start once the site has had visits in two full periods."
+        : ready(per.days) <= per.now ? `Tracking started on ${dayName(per.first)}. Choose a start date from <strong>${long(full)}</strong> onwards.`
+        : `Tracking started on ${dayName(per.first)}, so there isn't a full earlier period to compare with. A ${per.days}-day comparison will be ready on <strong>${long(ready(per.days))}</strong>${per.days > 7 ? (ready(7) <= per.now ? ". Choose “Last 7 days” to compare now" : `, and a 7-day one on <strong>${long(ready(7))}</strong>`) : ""}.`;
+      $("#report").innerHTML = `<section class="card"><h2>Not enough history yet</h2>
+        <p>${text}</p>
+        <p><a href="/dashboard/?sample#progress">See it with sample data</a></p></section>`;
+      return;
+    }
+    const s = stats(d), o = stats(prev), secs = (x) => x.visits.map((v) => sum(v.views.map((y) => y.secs)));
+    const reads = (x) => x.visits.filter((v) => v.views.some((y) => isCase(y) && y.depth >= 75)).length;
+    const [vd, vt] = ratio(s.visits, o.visits);
+    const key = [
+      ["Visits", judge({ now: num(s.visits), was: num(o.visits), n: s.visits, m: o.visits, good: 1, change: vd, text: vt, z: s.visits + o.visits ? (s.visits - o.visits) / Math.sqrt(s.visits + o.visits) : 0 })],
+      ["Opened a case study", share(s.cases, s.visits, o.cases, o.visits)],
+      ["Read at least three quarters of one", share(reads(d), s.visits, reads(prev), o.visits)],
+      ["Took a contact step", share(s.contact, s.visits, o.contact, o.visits)],
+      ["Active time per visit", average(secs(d), secs(prev), time, 0)],
+      ["Main content shows", fast(speedOf(d.views, "lcp"), speedOf(prev.views, "lcp"), (v) => (v / 1000).toFixed(2) + "s")],
+      ["Responds to a tap", fast(speedOf(d.views, "inp"), speedOf(prev.views, "inp"), (v) => Math.round(v) + "ms")]
+    ];
+    const paths = tally([...d.views, ...prev.views].filter((v) => zoneOrder(v.path).length).map((v) => v.path)).map(([p]) => p);
+    const pages = paths.map((path) => {
+      const a = d.views.filter((v) => v.path === path), b = prev.views.filter((v) => v.path === path), deep = (l) => l.filter((v) => v.depth).map((v) => v.depth);
+      return { path, views: [a.length, b.length], depth: average(deep(a), deep(b), (v) => Math.round(v) + "%", 1, "points"), lcp: fast(speedOf(a, "lcp"), speedOf(b, "lcp"), (v) => (v / 1000).toFixed(2) + "s"), sections: sectionsOf(d, prev, path) };
+    });
+
+    // Everything that clearly moved, strongest first
+    const all = [
+      ...key.map(([name, c]) => ({ name, what: `${c.was} before, ${c.now} now`, c })),
+      ...pages.flatMap((p) => [
+        { name: `How far people scroll on ${pageName(p.path)}`, what: `${p.depth.was} of the page before, ${p.depth.now} now`, c: p.depth },
+        ...p.sections.map((x) => ({ name: `“${x.name}” on ${pageName(p.path)}`, what: `Seen by ${x.saw.was} before, ${x.saw.now} now`, c: x.saw }))
+      ])
+    ];
+    const list = (kind, empty) => {
+      const hits = all.filter((x) => x.c.result === kind).sort((a, b) => Math.abs(b.c.z) - Math.abs(a.c.z));
+      return hits.length ? `<ul>${hits.slice(0, 5).map((x) => `<li><strong>${esc(x.name)}</strong><p>${esc(x.what)}</p></li>`).join("")}</ul>${hits.length > 5 ? `<p class="none">And ${hits.length - 5} more in the tables below.</p>` : ""}` : none(empty);
+    };
+    const count = (kind) => all.filter((x) => x.c.result === kind).length;
+    const cell = (c) => `${c.was} → <strong>${c.now}</strong><br>${result(c)}`;
+    if (!paths.includes(progressPage)) progressPage = paths[0];
+    const page = pages.find((p) => p.path === progressPage);
+
+    $("#report").innerHTML = `<div class="grid">
+      <section class="card"><h2>What changed</h2><p>This period (${dayName(per.start)} to today) against ${esc(per.label)}. Only changes bigger than normal ups and downs are listed, though with this many areas a few can still be chance.</p>
+        <div class="summary">
+          <div><h3>${result({ result: "better" })}</h3>${list("better", "Nothing has clearly improved in this period.")}</div>
+          <div><h3>${result({ result: "worse" })}</h3>${list("worse", "Nothing has clearly got worse in this period.")}</div>
+          <div><h3>No verdict</h3><p class="none">${plural(count("same"), "area")} with no clear change, and ${num(count("few"))} with too few visits to judge (under ${ENOUGH} in either period).</p></div>
+        </div></section>
+      <section class="card"><h2>Key numbers</h2><p>Time is shown without a verdict: longer can mean interested, or lost.</p>
+        ${table([["Measure"], ["Earlier", 1], ["Now", 1], ["Change", 1], ["Result"]], key.map(([name, c]) => [name, c.was, `<strong>${c.now}</strong>`, c.text, result(c)]), "")}</section>
+      ${page ? `<section class="card"><div class="card-top"><div><h2>Sections</h2><p>The share of views that saw each section, and how long they stayed.</p></div>
+          <div class="pickers" style="margin:0"><label>Page<select id="progress-page">${paths.map((p) => `<option value="${esc(p)}"${p === progressPage ? " selected" : ""}>${esc(pageName(p))}</option>`).join("")}</select></label></div></div>
+        <p class="legend"><span><i></i>This period</span><span><i class="was"></i>${esc(per.label[0].toUpperCase() + per.label.slice(1))}</span></p>
+        ${table([["Section"], ["Saw it"], ["Change", 1], ["Result"], ["Time there", 1]], page.sections.map((x) => [esc(x.name),
+          `<span class="pair"><i style="width:${Math.round(x.saw.a * 100)}%"></i><b>${x.saw.now}</b><i class="was" style="width:${Math.round(x.saw.b * 100)}%"></i><span>${x.saw.was}</span></span>`,
+          x.saw.text, result(x.saw), `${x.time.was} → <strong>${x.time.now}</strong>`]), "No views of this page in either period.")}</section>` : ""}
+      <section class="card"><h2>Pages</h2><p>Earlier period first, then this one.</p>
+        ${table([["Page"], ["Views", 1], ["Scrolled to", 1], ["Main content shows", 1]], pages.map((p) => [heatLink(p.path, pageName(p.path)), `${num(p.views[1])} → <strong>${num(p.views[0])}</strong>`, cell(p.depth), cell(p.lcp)]), "No page views in either period.")}</section>
+    </div>`;
+    const pickPage = $("#progress-page");
+    if (pickPage) pickPage.onchange = (e) => { progressPage = e.target.value; render(); $("#progress-page").focus({ preventScroll: true }); };
   }
 
   /* ---------- HEATMAPS ---------- */
@@ -450,18 +573,34 @@
   }
 
   /* ---------- Putting it together ---------- */
-  const TABS = { overview: "Overview", heatmaps: "Heatmaps", journeys: "Journeys", problems: "Problems" };
+  const TABS = { overview: "Overview", progress: "Progress", heatmaps: "Heatmaps", journeys: "Journeys", problems: "Problems" };
   let data = null, redraw = null, loads = 0;
   const tab = () => TABS[location.hash.slice(1)] ? location.hash.slice(1) : "overview";
+  // The chosen period, and the earlier one of the same length it is compared with
+  function periods() {
+    const days = +$("#days").value, now = Date.now(), start = new Date(); start.setHours(0, 0, 0, 0); start.setDate(start.getDate() - days + 1); // whole days, including today
+    const latest = new Date(start); latest.setDate(latest.getDate() - days);
+    const iso = (x) => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`;
+    const input = $("#vs-date"), custom = $("#vs").value === "date";
+    input.max = iso(latest); // later than this, the two periods would overlap
+    if (custom && (!input.value || input.value > input.max)) input.value = input.max;
+    const was = custom ? new Date(input.value + "T00:00") : latest;
+    const last = new Date(was); last.setDate(last.getDate() + days - 1);
+    // Today isn't over yet, so the earlier period stops at the same time on its last day
+    return { days, now, start: +start, was: +was, wasEnd: +was + (now - start), label: custom ? `${dayName(was)} to ${dayName(last)}` : `the ${days} days before` };
+  }
   function render() {
     if (!data) return;
     hideTip(); redraw = null; heatRun++;
-    const t = tab(), days = +$("#days").value, device = $("#device").value, now = Date.now();
+    const t = tab(), per = periods(), device = $("#device").value, { start, now } = per;
+    per.first = data.first; per.whole = !!data.first && per.was >= data.first;
+    $("#vs-box").hidden = t !== "overview" && t !== "progress";
+    $("#vs-date-box").hidden = $("#vs-box").hidden || $("#vs").value !== "date";
     document.querySelectorAll("#tabs a").forEach((a) => { if (a.hash === "#" + t) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     $("#title").textContent = TABS[t];
-    const start = new Date(); start.setHours(0, 0, 0, 0); start.setDate(start.getDate() - days + 1); // whole days, including today
-    const d = shape(data.rows, +start, now + DAY, device); d.to = now;
-    if (t === "overview") overview(d, shape(data.rows, +start - days * DAY, +start, device), days);
+    const d = shape(data.rows, start, now + DAY, device), prev = () => shape(data.rows, per.was, per.wasEnd, device);
+    if (t === "overview") overview(d, prev(), per);
+    if (t === "progress") progress(d, prev(), per);
     if (t === "heatmaps") heatmaps(d);
     if (t === "journeys") journeys(d);
     if (t === "problems") problems(d);
@@ -470,7 +609,7 @@
     const mine = ++loads, status = $("#status");
     if (data) $("#report").classList.add("busy"); else status.textContent = "Loading visits…";
     try {
-      const got = await load(+$("#days").value);
+      const got = await load(periods().was);
       if (mine !== loads) return;
       data = got;
       status.textContent = got.capped ? `Showing the newest ${num(MAX_ROWS)} events only. Choose a shorter period for complete numbers.` : "";
@@ -508,7 +647,7 @@
     btn.disabled = false;
   });
   $("#sign-out").onclick = () => { keep(null); data = null; $("#report").innerHTML = ""; gate(); };
-  $("#days").onchange = refresh; $("#device").onchange = render;
+  $("#days").onchange = $("#vs").onchange = $("#vs-date").onchange = refresh; $("#device").onchange = render;
   $("#report").addEventListener("click", (e) => { const b = e.target.closest("[data-page]"); if (b) { heat.page = b.dataset.page; location.hash = "heatmaps"; scrollTo(0, 0); } });
   addEventListener("hashchange", render);
   addEventListener("resize", () => { if (redraw) redraw(); });
