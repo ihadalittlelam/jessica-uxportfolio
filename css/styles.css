@@ -273,8 +273,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   #flow-decathlon-membership .flow-node { max-width: 155px; }
   #flow-shipping-abandonment .flow-cols { gap: 1.9rem; }
   #flow-shipping-abandonment .flow-node { max-width: 130px; }
-  #flow-hopewell .flow-cols { gap: 1.6rem; }
-  #flow-hopewell .flow-node { max-width: 126px; }
 }
 
 /* ---------- Next project ---------- */

@@ -108,7 +108,7 @@ window.PROJECTS = [
     tags: ["Research", "Web + CMS", "Construction", "Built in code", "Prototype"],
     cover: img("hopewell", 1, "jpg", "The Hopewell CMS: a headline being edited directly on the home page"),
     prototype: "hopewell",
-    summary: "A Hong Kong laminate manufacturer needed a website its office could run without calling a developer. I designed and built the bilingual site and its CMS, then replaced my own first editor when it still felt like filling in forms.",
+    summary: "A Hong Kong laminate manufacturer needed a website its office could update without a developer. I designed and built the bilingual site, and a CMS where you click the page and type.",
     meta: { Role: "UX designer and vibe coder", Platform: "Bilingual website and custom CMS", Tools: "Claude Code, HTML, CSS, JavaScript, PHP", Duration: "Since August 2026, ongoing" },
     metrics: [
       { value: 8, from: 2, label: "of 8 product categories can be added to a quote, up from 2" },
@@ -118,100 +118,64 @@ window.PROJECTS = [
     ],
     sections: [
       { id: "problem", title: "The problem",
-        body: `<p>Hopewell has made decorative laminate, toilet cubicles and lockers for more than 30 years. Its website has
-          two groups of users, and each needed something different.</p>
+        body: `<p>Hopewell makes decorative laminate, toilet cubicles and lockers. Its website has two groups of users:</p>
           <ul>
-            <li><strong>Visitors</strong>, such as designers, contractors and facility managers, need to find a product, choose a colour
-              and ask for a price.</li>
-            <li><strong>The office</strong> needs to keep all of that up to date, in two languages. The editor isn't technical,
-              and works from two computers.</li>
-          </ul>
-          <p>So my goal for the CMS was simple to say: small changes shouldn't need a developer.</p>`,
-        images: [img("hopewell", 2, "jpg", "The Hopewell home page, with a moving river of colour swatches"), img("hopewell", 9, "jpg", "The Chinese home page on a phone")] },
-      { id: "research", title: "Research",
-        body: `<p>I audited both sides of the product in October, using Claude to help me check every screen. I compared the CMS with
-          Nielsen's usability heuristics and UX laws, and walked the public site as someone looking for a quote.</p>
-          <p>The website inspired people, then left them stuck. A visitor could pick from 469 colours and see them in 3D, but
-          <strong>the quote list held only colours and had no send button</strong>. The enquiry form then opened blank.</p>
-          <p>The first CMS audit led to five rounds of fixes. A second one, the day after, asked whether an editor could now work without me.
-          The answer was "not yet", for the five reasons below.</p>`,
-        extra: `<table class="compare">
-          <caption>Five problems from the second CMS audit</caption>
-          <thead><tr><th scope="col">What got in the way</th><th scope="col">Why it matters</th><th scope="col">What I did</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Some deletes were permanent once the tab closed</th><td>User control and freedom</td><td>Pages, products and sections stay in Recently deleted for 30 days</td></tr>
-            <tr><th scope="row">Three ideas of "save": autosave, Save now and Publish</th><td>Consistency</td><td>Drafts save themselves. Publish is the only button</td></tr>
-            <tr><th scope="row">Products sat four levels deep, under a separate menu</th><td>Tesler's law</td><td>Product pages are listed with every other page</td></tr>
-            <tr><th scope="row">The preview didn't always follow what you were editing</th><td>Visibility of system status</td><td>The preview became the editor</td></tr>
-            <tr><th scope="row">Old Chinese text still got a tick after the English changed</th><td>Error prevention</td><td>Still to do: flag it as out of date</td></tr>
-          </tbody></table>` },
-      { id: "website", title: "Design: from colour to quote",
-        body: `<p>I rebuilt the visitor's path so that each step hands something to the next.</p>
-          <ul>
-            <li><strong>One list for everything.</strong> Colours and products go into the same quote list, and the list fills in the
-              enquiry form.</li>
-            <li><strong>No dead-end pages.</strong> Six categories had no models to show, only two requests for a quotation in a row. I compared
-              three options and replaced the first request with "Add to quote" and "Request the catalogue".</li>
-            <li><strong>Tenders the way the industry does them.</strong> My first version added four fields. Contractors here just send their documents, so I cut
-              it to one tick box and a link to their files.</li>
+            <li><strong>Visitors</strong> need to find a product, choose a colour and ask for a price.</li>
+            <li><strong>The office</strong> needs to keep the site up to date in English and Chinese, without a developer.</li>
           </ul>`,
-        images: [img("hopewell", 3, "jpg", "Colour catalogue, searched for oak"), img("hopewell", 4, "jpg", "Trying a colour on a cubicle in 3D"), img("hopewell", 5, "jpg", "Past projects, with filters and a map"), img("hopewell", 6, "jpg", "A category page with Add to quote and Request the catalogue"), img("hopewell", 7, "jpg", "The quote list, with a Request a quotation button"), img("hopewell", 8, "jpg", "The enquiry form, filled in from the quote list")] },
-      { id: "cms", title: "Design: starting the CMS again",
-        body: `<p>By December the CMS passed its checks, and I still didn't like it. You found a section in a list on the left, edited it in a form, then looked
-          right to see what had happened. It felt old school.</p>
-          <p>Most people have met Wix or Squarespace, so I used what they already know: <strong>click the thing you want to change, and type</strong>.
-          The form panel went away, and the website itself became the editor.</p>
+        images: [img("hopewell", 2, "jpg", "The Hopewell home page, with a moving river of colour swatches"), img("hopewell", 9, "jpg", "The Chinese home page on a phone")] },
+      { id: "pain-points", title: "Pain points",
+        body: `<p><strong>For visitors</strong></p>
           <ul>
-            <li><strong>The page comes first.</strong> Text, photos, buttons and sections are all edited in place. A side panel opens only for settings.</li>
-            <li><strong>Always know what's public.</strong> One label says Published or Draft, with the number of changes waiting.</li>
-            <li><strong>Plain words.</strong> "Eyebrow" became "Small heading above the title", and "URL ID" became "Web address".</li>
-          </ul>` },
-      { id: "flow", title: "User flow", flow: true,
-        body: `<p>This is how the office changes a headline. Highlighted steps are the ones I added or redesigned. Click a step to open it in the prototype below.</p>` },
-      { id: "prototype", title: "Try the CMS", prototype: true,
-        body: `<p><strong>Click the headline</strong> to change it, then publish. Use <strong>Show the original</strong> to see the same job in
-          the form-based version. On a phone, swipe the screen sideways.</p>
-          <p>These are real screens from a demo copy, and the enquiries and version dates are made up.</p>` },
-      { id: "safety", title: "Designing for mistakes",
-        body: `<p>People only edit freely when they trust they can't break anything. These are the moments I designed for.</p>
-          <ul>
-            <li><strong>Two computers, one website.</strong> If someone else published first, the CMS stops and asks which version to keep. Before, the
-              last person to publish silently won.</li>
-            <li><strong>Going back.</strong> History previews or restores any of the last 20 versions, and a restore can be undone too.</li>
-            <li><strong>No lost enquiries.</strong> Each enquiry is saved to the CMS before it's emailed. I tested this with the email switched
-              off: the message was still there, and the visitor still got a thank you.</li>
-            <li><strong>Photos in use are protected.</strong> Each one says where it appears, and can't be deleted while a page needs it.</li>
-          </ul>` },
-      { id: "build", title: "How I built it",
-        body: `<p>I worked in code from the start, directing Claude Code the way I'd brief a developer. Each round had a goal, rules and
-          a list of checks to pass. One rule shaped the rest: <strong>never add a new idea to the CMS without removing one</strong>.</p>
-          <p>Working in code showed me problems a mockup would have hidden. The new-enquiry count, for example, ended up inside a closed menu where nobody
-          would see it, so I moved it to the top bar.</p>` },
-      { id: "results", title: "Where it stands",
-        body: `<p>The public site is live in both languages, and a visitor can now go from any of the eight product categories to a filled-in enquiry. The
-          on-page editor is the newest piece, finished in December 2026.</p>
-          <p>It's too early for conversion numbers, and I haven't watched the office use the new editor yet. The audits were expert
-          reviews, so they tell me where people might struggle, not where they do.</p>
-          <p>Next, I'll:</p>
-          <ul>
-            <li>watch the office make three everyday changes without help from me</li>
-            <li>flag Chinese text that's out of date when the English changes</li>
-            <li>compare how many enquiries arrive with a product, colour and quantity filled in</li>
+            <li>The quote list held only colours, and had no send button.</li>
+            <li>The enquiry form opened blank, so people had to start again.</li>
           </ul>
-          <p>If I started again, I'd test the form-based editor with the office in its first week. I fixed its details for two months
-          before questioning the idea itself.</p>
+          <p><strong>For the office</strong></p>
+          <ul>
+            <li>Editing meant finding a section in a list, filling in a form, then checking a preview.</li>
+            <li>Some deletes were permanent.</li>
+            <li>Autosave, "Save now" and "Publish" all seemed to mean "save".</li>
+          </ul>` },
+      { id: "research", title: "Research",
+        body: `<ul>
+            <li><strong>I walked the site as a customer</strong>, from choosing a colour to asking for a quote.</li>
+            <li><strong>I audited the CMS twice</strong> against Nielsen's usability heuristics and UX laws, using Claude to help
+              check every screen.</li>
+          </ul>
+          <p>The second audit asked one question: could the office work without me? <strong>The answer was "not yet".</strong></p>` },
+      { id: "design", title: "Design thinking loop",
+        body: `<p>Audit, build, check, repeat. I fixed the details round by round, but the CMS still felt old school. So I
+          questioned the idea itself, and <strong>replaced the forms with the page.</strong></p>`,
+        extra: `<table class="compare">
+          <caption>What I learned, and what I changed</caption>
+          <thead><tr><th scope="col">What I learned</th><th scope="col">What I changed</th></tr></thead>
+          <tbody>
+            <tr><td>Visitors lost their choices on the way to a quote</td><td>One list for colours and products, which fills in the form</td></tr>
+            <tr><td>Contractors just send their tender documents</td><td>Four fields became one tick box and a link</td></tr>
+            <tr><td>Forms kept the editor away from the page</td><td>Click the page and type</td></tr>
+            <tr><td>Three ideas of "save" were confusing</td><td>Drafts save themselves. Publish is the only button</td></tr>
+            <tr><td>Two computers could overwrite each other</td><td>The CMS stops and asks which version to keep</td></tr>
+          </tbody></table>
+          <div class="prose" style="margin-top: 2rem">
+          <p><strong>Try it:</strong> click the headline to change it, then publish. "Show the original" opens the old form-based
+          version. On a phone, swipe the screen sideways.</p>
+          <p class="diagram-note">Real screens from a demo copy, with made-up enquiries and dates.</p>
+          </div>`,
+        prototype: true,
+        images: [img("hopewell", 3, "jpg", "Colour catalogue, searched for oak"), img("hopewell", 7, "jpg", "The quote list, with a Request a quotation button"), img("hopewell", 8, "jpg", "The enquiry form, filled in from the quote list")] },
+      { id: "results", title: "Outcome",
+        body: `<p>The site is live in both languages. Visitors can add any of the eight product categories to a quote, up from two, and
+          send it in one go.</p>
+          <ul>
+            <li><strong>What I don't know yet:</strong> it's too early for enquiry numbers, and I haven't watched the office use the
+              new editor, finished in December 2026.</li>
+            <li><strong>What's next:</strong> watch the office make three everyday changes without my help, and flag Chinese text
+              that's out of date.</li>
+          </ul>
+          <p><strong>What I learned:</strong> I spent two months fixing the form-based editor before questioning the idea. Next time I'd
+          test it with the office in the first week.</p>
           <p><a href="https://www.hopewellplastics.com/" target="_blank" rel="noopener">Visit the Hopewell website</a></p>` }
-    ],
-    flow: {
-      columns: [
-        [{ id: "open", label: "Open the page" }],
-        [{ id: "type", label: "Click the headline and type", isNew: true }],
-        [{ id: "draft", label: "Draft saves itself", isNew: true }],
-        [{ id: "check", label: "Check the list of changes", isNew: true }, { id: "conflict", label: "Someone else published first", isNew: true }],
-        [{ id: "live", label: "Live for visitors" }]
-      ],
-      edges: [["open", "type"], ["type", "draft"], ["draft", "check"], ["draft", "conflict"], ["check", "live"], ["conflict", "live"]]
-    }
+    ]
   },
 
   /* ---------------------------------------------------------------- */
