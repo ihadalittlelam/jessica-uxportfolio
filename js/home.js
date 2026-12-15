@@ -304,6 +304,37 @@
     });
   }
 
+  /* ---------- Staff ID card sway ----------
+     A small sway on hover or keyboard focus. Pinching the face holds the card
+     exactly where it is; letting go eases it back to rest. */
+  const card = (() => {
+    const el = $("#lanyard");
+    if (!el) return { hold() {}, letGo() {} };
+    let held = false;
+    const sway = () => {
+      if (reduced || held || !el.classList.contains("still")) return; // still dropping in or already swaying
+      el.style.transition = el.style.transform = "";
+      el.classList.replace("still", "swinging");
+    };
+    el.addEventListener("animationend", (e) => {
+      if (e.target === el) { el.classList.remove("swinging"); el.classList.add("still"); }
+    });
+    el.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") sway(); });
+    el.addEventListener("focusin", (e) => { if (e.target.matches(":focus-visible")) sway(); });
+    return {
+      hold() {
+        held = true;
+        const now = getComputedStyle(el).transform;
+        el.style.transition = "none"; el.style.transform = now;
+        el.classList.remove("swinging"); el.classList.add("still");
+      },
+      letGo() {
+        held = false;
+        el.style.transition = reduced ? "none" : "transform .6s ease-out"; el.style.transform = "";
+      },
+    };
+  })();
+
   /* ---------- Pinchable face on the staff ID card ----------
      Grab any spot on the photo and drag: that spot stretches toward the cursor
      like jelly, then wobbles back when you let go. While it's pulled, the face
@@ -386,7 +417,7 @@
     const MAX = 0.35; // how far a spot can be pulled, as a share of the photo
 
     cv.addEventListener("pointerdown", (e) => {
-      e.preventDefault(); cancelAnimationFrame(raf);
+      e.preventDefault(); cancelAnimationFrame(raf); card.hold();
       try { cv.setPointerCapture(e.pointerId); } catch (err) { /* keep going without capture */ }
       from = at(e); grab = [from[0] - pull[0], from[1] - pull[1]]; // keep hold of a spot that's still wobbling
       box.classList.add("pinching", "pinched");
@@ -402,7 +433,7 @@
     });
     const release = () => {
       if (!from) return;
-      from = null; box.classList.remove("pinching");
+      from = null; box.classList.remove("pinching"); card.letGo();
       if (reduced) { pull = [0, 0]; show("normal"); return draw(grab, pull); }
       // Spring back with a jelly wobble.
       vel = [0, 0];

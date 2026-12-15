@@ -103,17 +103,23 @@ main > section { width: min(100% - 2 * var(--gap), var(--wrap)); margin: 0 auto;
 .hero-copy > p { max-width: 32rem; font-size: 1.15rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.5rem; }
 
-/* Lanyard + badge: swings when you hover or focus it */
-.lanyard { justify-self: center; align-self: start; margin-top: calc(-1 * clamp(1.5rem, 5vw, 4rem)); transform-origin: top center; animation: settle 2.4s ease-out 1; }
-.lanyard:hover, .lanyard:focus-within { animation: swing 1.2s ease-in-out; }
-@keyframes swing { 20% { transform: rotate(7deg); } 45% { transform: rotate(-5deg); } 70% { transform: rotate(2deg); } 100% { transform: rotate(0); } }
+/* Lanyard + badge: drops in once, then sways when you hover or focus it and stays still while the face is pinched (js/home.js) */
+.lanyard { justify-self: center; align-self: start; margin-top: calc(-1 * clamp(1.5rem, 5vw, 4rem)); transform-origin: top center; isolation: isolate; animation: settle 2.4s ease-out 1; }
+.lanyard.still { animation: none; }
+.lanyard.swinging { animation: swing 1.4s ease-in-out; }
+@keyframes swing { 20% { transform: rotate(2.5deg); } 45% { transform: rotate(-1.8deg); } 70% { transform: rotate(.8deg); } 100% { transform: rotate(0); } }
 @keyframes settle { 0% { transform: rotate(14deg); } 30% { transform: rotate(-9deg); } 55% { transform: rotate(4deg); } 80% { transform: rotate(-1deg); } 100% { transform: rotate(0); } }
-.strap { width: 26px; height: 120px; margin: 0 auto; background: repeating-linear-gradient(180deg, var(--red) 0 18px, var(--yellow) 18px 26px); border: var(--line); border-top: 0; }
+/* The strap runs 40px up behind the sign, so no gap opens when it sways. Below it, 22px is left for the clip. */
+.strap { --hang: 120px; position: relative; z-index: 1; width: 26px; height: calc(var(--hang) + 18px); margin: -40px auto 22px; pointer-events: none; background: repeating-linear-gradient(180deg, var(--red) 0 18px, var(--yellow) 18px 26px); border: var(--line); border-top: 0; }
+.clip { position: absolute; left: 50%; bottom: -46px; translate: -50% 0; fill: #D9E2E8; stroke: var(--ink); stroke-width: 3; }
+.clip path { fill: none; stroke-width: 10; }
+.clip .clip-wire { stroke: #D9E2E8; stroke-width: 4; }
 .badge {
+  transform-origin: 50% 22px; /* tilts around the slot, where the clip holds it */
   width: 240px; padding: 1rem 1rem .8rem; text-align: center; background: var(--yellow);
   border: var(--line); border-radius: 16px; box-shadow: var(--pop); rotate: -3deg;
 }
-.badge-hole { width: 50px; height: 10px; margin: -0.2rem auto .6rem; border: var(--line); border-radius: 999px; background: var(--tile); }
+.badge-hole { width: 52px; height: 13px; margin: -0.2rem auto .5rem; border-radius: 999px; background: var(--ink); }
 .badge-shop { margin: 0 0 .5rem; font-family: var(--display); font-size: .85rem; letter-spacing: .04em; }
 .badge-photo { position: relative; width: 170px; aspect-ratio: 1; margin: 0 auto .7rem; border: var(--line); border-radius: 12px; background: var(--paper); }
 .badge-photo img, .badge-photo canvas { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 9px; }
@@ -363,8 +369,8 @@ main > section { width: min(100% - 2 * var(--gap), var(--wrap)); margin: 0 auto;
 @media (max-width: 860px) {
   .topbar ul { display: none; }
   .shop-inside { grid-template-columns: 1fr; }
-  .lanyard { margin-top: 0; order: -1; }
-  .strap { height: 40px; }
+  .lanyard { order: -1; }
+  .strap { --hang: 68px; }
   .badge { width: 210px; }
   .badge-photo { width: 150px; }
   .sticker { position: relative; left: auto; top: auto; justify-self: start; font-size: .9rem; }
