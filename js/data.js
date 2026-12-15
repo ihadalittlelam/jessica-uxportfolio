@@ -433,10 +433,18 @@ window.PROJECTS = [
             information to the land developers to get their approval.”</p>
             <footer>An architect who used the website</footer>
           </blockquote>
+          <p><strong>Hopewell is showing up more often on Google.</strong> In Google Search Console, from 5 November to 13 December 2026:</p>
+          <ul>
+            <li><strong>Appearances in search more than doubled</strong>, from 242 in the first week to 521 in the fifth.</li>
+            <li><strong>The site was shown 2,287 times and clicked 111 times.</strong> 81% of those clicks came from Hong Kong.</li>
+            <li><strong>Chinese pages brought in about 4 in 10 clicks</strong>, so building the site in two languages was worth it.</li>
+          </ul>
+          <p>Clicks haven't grown yet. They stayed between 17 and 29 a week.</p>
           <ul>
             <li><strong>What I don't know yet:</strong> how many enquiries turn into orders, or how much of the growth comes from search. I also haven't watched the office use the
               new editor, finished in December 2026.</li>
-            <li><strong>What I'm working on now:</strong> search engine optimisation (SEO), so more designers find the site by themselves.</li>
+            <li><strong>What I'm working on now:</strong> search engine optimisation (SEO), to turn those appearances into visits. The data shows one gap
+              to close: the English toilet cubicles page ranks around 22nd on average, and the Chinese one around 6th.</li>
             <li><strong>What's next:</strong> track enquiries through to orders, and watch the office make three everyday changes
               without my help.</li>
           </ul>
