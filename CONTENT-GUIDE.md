@@ -11,10 +11,14 @@ css/styles.css        Case study pages: colours, fonts, spacing. Tokens at the t
 js/data.js            ★ ALL YOUR WORDS: bio, case studies, metrics, images, user flows
 js/prototype.js       ★ Clickable prototypes: screens and hotspots
 js/home.js            How the home page behaves (no need to edit)
+js/links.js           Keeps # out of page addresses (no need to edit)
 js/site.js            How the case study pages behave (no need to edit)
 images/projects/...   Case study images, one folder per project
 images/branding/      Branding and print work
-vercel.json           Hosting settings and redirects from your old Squarespace URLs
+sitemap.xml           The list of pages Google should know about
+robots.txt            Points search engines to sitemap.xml
+preview.py            Shows the site on your own computer
+vercel.json           Hosting settings, section addresses like /process/, and redirects from your old Squarespace URLs
 .image-sources.txt    Which Squarespace image each file came from
 ```
 
@@ -25,8 +29,11 @@ Open `js/data.js`, find the text, edit it, save, refresh. Text in `backticks` ca
 1. Put images in a new folder, for example `images/projects/new-thing/01.png`, `02.png` and so on.
 2. In `js/data.js`, copy a whole project block (from `{` to `},`) and paste it where you want it in the list. The order in the file is the order on the home page.
 3. Change `slug` to something like `new-thing`. That becomes the page address `/work/new-thing/`.
-4. Duplicate any folder inside `work/` (for example `work/kollabo`) and rename the copy to the same slug. Don't edit the file inside: it reads everything from `data.js`.
+4. Duplicate any folder inside `work/` (for example `work/kollabo`) and rename the copy to the same slug. The page itself reads everything from `data.js`, but Google and link previews read the top of the file inside: open its `index.html` and change the title, description, address and image lines to match the new project.
 5. Update the text, `img("new-thing", 1, "png", "Alt text")` image calls, metrics and flow.
+6. Add the new address to `sitemap.xml`, so Google finds it.
+
+If you later change a project's title, summary or cover in `data.js`, change those same lines in its `index.html` too.
 
 ### What I owned
 `owned` is a list of three short texts, always in this order: how you **took the initiative**, how you **studied the evidence**, and how you **made the decision**. They appear in the green panel near the top of a case study. Only write what you can talk through in an interview.

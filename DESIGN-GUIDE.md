@@ -7,7 +7,7 @@ The whole site uses one look, "Jessica's Design Shop": mint tiles, thick black o
 1. **Open the folder in a code editor.** In GitHub Desktop: **Repository → Open in Visual Studio Code**. If you don't have VS Code yet, download it free from code.visualstudio.com.
 2. **Start the preview.** In Terminal:
    ```bash
-   cd "/Users/jessicalam/Dropbox/Jessica Lam/Portfolio-web/jessica-uxportfolio" && python3 -m http.server 5173
+   cd "/Users/jessicalam/Dropbox/Jessica Lam/Portfolio-web/jessica-uxportfolio" && python3 preview.py
    ```
    Then open **http://localhost:5173**.
 3. **Put them side by side:** editor on the left, browser on the right. Save (⌘ S), then refresh the browser (⌘ R).

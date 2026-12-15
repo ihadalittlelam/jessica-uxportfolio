@@ -8,6 +8,16 @@
    Control" are skipped, and so is any browser that has signed in to /dashboard/.
    ========================================================================= */
 (function () {
+  /* A "Back office" link in the footer, only in browsers signed in to the dashboard. Visitors never see it. */
+  try {
+    const foot = document.querySelector(".footer p, .site-footer .fine");
+    if (foot && window.top === window && localStorage.getItem("visits:login")) {
+      const a = document.createElement("a");
+      a.href = "/dashboard/"; a.textContent = "Back office"; a.style.cssText = "color:inherit;margin-left:1em";
+      foot.append(a);
+    }
+  } catch (e) { /* storage blocked: no link */ }
+
   const C = window.VISITS_CONFIG || {};
   const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   if (!C.url || !C.key || (local && !C.trackLocal)) return;
@@ -27,7 +37,7 @@
 
   const missing = "missing" in document.body.dataset;
   const isPrivate = !!document.querySelector('meta[name="robots"][content*="noindex"]'); // locked pages: visits and time only
-  const path = missing ? "/404/" : location.pathname.replace(/index\.html$/, "");
+  const path = missing ? "/404/" : location.pathname.replace(/index\.html$/, "").replace(/^\/(work|process|branding|contact)\/$/, "/"); // the home page's sections count as Home
   const cut = (t, n) => String(t || "").replace(/\s+/g, " ").trim().slice(0, n);
 
   /* ---------- Sending ---------- */

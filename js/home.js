@@ -17,7 +17,7 @@
   const markSection = () => {
     const here = zones.filter((z) => z.getBoundingClientRect().top < innerHeight * 0.4).pop();
     navLinks.forEach((a) => {
-      if (here && here.id && a.hash === "#" + here.id) a.setAttribute("aria-current", "true");
+      if (here && here.id && Links.targetOf(a) === here) a.setAttribute("aria-current", "true");
       else a.removeAttribute("aria-current");
     });
   };
@@ -89,8 +89,8 @@
   handle.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openShop(); } });
   win.addEventListener("focusin", (e) => { if (e.target !== handle) openShop(); });
   // Jumping to a section: open at full height first, so the page doesn't shift and land in the wrong place.
-  document.addEventListener("click", (e) => { if (e.target.closest('a[href^="#"]:not([href="#top"])')) openShop(true); }, true);
-  if (location.hash) openShop(true);
+  document.addEventListener("click", (e) => { const a = e.target.closest("a[href]"), to = a && Links.targetOf(a); if (to && to.id !== "top") openShop(true); }, true);
+  if (Links.arriving()) openShop(true);
   // Don't make people scroll past a closed shutter.
   addEventListener("scroll", function once() { if (scrollY > 200) { openShop(); removeEventListener("scroll", once); } }, { passive: true });
 
@@ -495,4 +495,6 @@
     cv.addEventListener("pointerup", release);
     cv.addEventListener("pointercancel", release);
   })();
+
+  Links.arrive(); // opened on a section, like /process/: go there
 })();

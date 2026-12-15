@@ -15,9 +15,9 @@
       <a class="skip" href="#main">Skip to content</a>
       <a class="brand logo" href="/" aria-label="${esc(S.name)}, home"><span class="logo-first" aria-hidden="true"><span>J</span><span>e</span><span>s</span><span>s</span><span>i</span><span>c</span><span>a</span></span><span class="logo-last" aria-hidden="true"><span class="logo-en">Lam</span><span class="logo-zh">林</span></span></a>
       <nav aria-label="Main">
-        <a href="/#work"${document.body.dataset.page === "case" && !("missing" in document.body.dataset) ? ' aria-current="true"' : ""}>Case studies</a>
-        <a href="/#process">How I work</a>
-        <a href="/#about">Contact</a>
+        <a href="/work/"${document.body.dataset.page === "case" && !("missing" in document.body.dataset) ? ' aria-current="true"' : ""}>Case studies</a>
+        <a href="/process/">How I work</a>
+        <a href="/contact/">Contact</a>
         <a href="${S.resume}"${document.body.dataset.page === "resume" ? ' aria-current="page"' : ""}>Résumé</a>
       </nav>`;
     const footer = $("#site-footer");
@@ -250,7 +250,7 @@
           <div class="lock-row"><input id="lock-pw" type="password" autocomplete="off" required aria-describedby="lock-msg"><button class="button" type="submit">Unlock</button></div>
           <p id="lock-msg" class="lock-msg" role="alert"></p>
         </form>
-        <p><a href="/#work">Back to the other case studies</a></p>
+        <p><a href="/work/">Back to the other case studies</a></p>
       </section>`;
     const form = $(".lock-card", main), input = $("#lock-pw", main), msg = $("#lock-msg", main), btn = $("button", form);
     const open = async (password, quiet) => {
@@ -280,7 +280,7 @@
     const idx = P.findIndex(p => p.slug === slug);
     const p = P[idx];
     const main = $("#main");
-    if (!p) { main.innerHTML = `<section class="wrap"><h1>That page isn't here.</h1><p><a href="/#work">Go to the home page</a></p></section>`; return; }
+    if (!p) { main.innerHTML = `<section class="wrap"><h1>That page isn't here.</h1><p><a href="/work/">Go to the home page</a></p></section>`; return; }
     document.title = `${p.title} · ${S.name}`;
     if (p.locked) return showLock(p, main);
     const shown = P.filter(x => !x.hidden); // "Next project" skips hidden ones
@@ -347,17 +347,7 @@
       links.forEach(a => a.toggleAttribute("aria-current", a.hash === "#" + cur.id));
     };
     addEventListener("scroll", onScroll, { passive: true }); onScroll();
-    // Arriving on a link to one section: jump to it, and keep it lined up for a few seconds while
-    // images load and push things down. Stops as soon as the visitor does anything.
-    const target = location.hash && document.getElementById(location.hash.slice(1));
-    if (target) {
-      const jump = () => target.scrollIntoView({ behavior: "instant" });
-      const settle = new ResizeObserver(jump);
-      const stop = () => settle.disconnect();
-      setTimeout(() => { jump(); settle.observe(main); }, 50);
-      ["wheel", "touchstart", "keydown", "pointerdown"].forEach((ev) => addEventListener(ev, stop, { once: true, passive: true }));
-      setTimeout(stop, 5000);
-    }
+    Links.arrive(); // opened on a link to one section: go there
   }
 
   chrome();

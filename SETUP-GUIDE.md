@@ -22,7 +22,7 @@ You need to be able to see changes before anyone else does.
 1. Open the **Terminal** app (press ⌘ Space and type "Terminal").
 2. Paste this and press Return:
    ```bash
-   cd "/Users/jessicalam/Dropbox/Jessica Lam/Portfolio-web/jessica-uxportfolio" && python3 -m http.server 5173
+   cd "/Users/jessicalam/Dropbox/Jessica Lam/Portfolio-web/jessica-uxportfolio" && python3 preview.py
    ```
 3. Open **http://localhost:5173** in your browser. That's your site.
 4. Leave Terminal open while you work. To stop the preview, click into Terminal and press **Ctrl C**.
@@ -149,4 +149,4 @@ Either way, cancel the Squarespace *website plan* only once the new site has bee
 | A page is blank | Usually a typo in `js/data.js`, such as a missing comma or quote. In the browser, right-click → Inspect → **Console** shows the line number |
 | Domain doesn't load, or shows an old page | DNS hasn't updated yet. Wait, or recheck the records in 3.2 |
 | "Too many redirects", or an HTTPS/certificate error | In Cloudflare, set both records to **DNS only** (grey cloud) |
-| "Address already in use" when starting the preview | A preview is already running. Use it, or change `5173` to another number like `5174` |
+| "Address already in use" when starting the preview | A preview is already running. Use it, or run `python3 preview.py 5174` and open http://localhost:5174 |

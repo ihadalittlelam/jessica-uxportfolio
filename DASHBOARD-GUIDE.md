@@ -1,5 +1,7 @@
 # Your visitor dashboard
 
+**Quick way in:** go to **jessica.design/dashboard**. In a browser where you're signed in, there's also a **Back office** link at the very bottom of every page; visitors don't see it.
+
 Your dashboard lives at **/dashboard/** on your site. It shows who visits, where they click, how far they scroll and where they give up.
 
 Until it is connected to a database it shows **sample data**. You can always see the sample at `/dashboard/?sample`.

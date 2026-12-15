@@ -1,10 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>Jessica Lam, UX designer and vibe coder</title>
+  <title>Jessica Lam | UX designer and vibe coder in Hong Kong</title>
   <meta name="description" content="Jessica Lam is a UX designer and vibe coder in Hong Kong who helps traditional companies go digital. 10 years in design, from e-commerce and hospitality to civil engineering and AI. See case studies from Decathlon, Italian Tomato and Kollabo.">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://www.jessica.design/">
+  <!-- How the page looks when its link is shared (LinkedIn, WhatsApp, Slack) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jessica Lam">
+  <meta property="og:title" content="Jessica Lam | UX designer and vibe coder in Hong Kong">
+  <meta property="og:description" content="Jessica Lam is a UX designer and vibe coder in Hong Kong who helps traditional companies go digital. 10 years in design, from e-commerce and hospitality to civil engineering and AI. See case studies from Decathlon, Italian Tomato and Kollabo.">
+  <meta property="og:url" content="https://www.jessica.design/">
+  <meta property="og:image" content="https://www.jessica.design/images/og-home.png">
+  <meta property="og:image:alt" content="Jessica&#x27;s Design Shop, the home page of Jessica Lam&#x27;s portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Tells Google who this site is about -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.jessica.design/#website",
+      "url": "https://www.jessica.design/",
+      "name": "Jessica Lam",
+      "alternateName": "Jessica's Design Shop",
+      "publisher": {
+        "@id": "https://www.jessica.design/#jessica"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.jessica.design/#jessica",
+      "name": "Jessica Lam",
+      "url": "https://www.jessica.design/",
+      "jobTitle": "UX designer and vibe coder",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Hong Kong"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/jessicalamdesign/"
+      ]
+    }
+  ]
+}
+  </script>
   <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/images/icons/icon-512.png">
   <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
@@ -16,16 +58,16 @@
   <link rel="stylesheet" href="/css/home.css">
   <link rel="stylesheet" href="/css/logo.css">
 </head>
-<body>
-  <a class="skip" href="#work">Skip to case studies</a>
+<body data-page="home">
+  <a class="skip" href="/work/">Skip to case studies</a>
 
   <nav class="topbar" aria-label="Main">
-    <a class="topbar-name logo" href="#top" aria-label="Jessica Lam"><span class="logo-first" aria-hidden="true"><span>J</span><span>e</span><span>s</span><span>s</span><span>i</span><span>c</span><span>a</span></span><span class="logo-last" aria-hidden="true"><span class="logo-en">Lam</span><span class="logo-zh">林</span></span></a>
+    <a class="topbar-name logo" href="/" aria-label="Jessica Lam"><span class="logo-first" aria-hidden="true"><span>J</span><span>e</span><span>s</span><span>s</span><span>i</span><span>c</span><span>a</span></span><span class="logo-last" aria-hidden="true"><span class="logo-en">Lam</span><span class="logo-zh">林</span></span></a>
     <ul>
-      <li><a href="#work">Case studies</a></li>
-      <li><a href="#process">How I work</a></li>
-      <li><a href="#branding">Branding</a></li>
-      <li><a href="#about">Contact</a></li>
+      <li><a href="/work/">Case studies</a></li>
+      <li><a href="/process/">How I work</a></li>
+      <li><a href="/branding/">Branding</a></li>
+      <li><a href="/contact/">Contact</a></li>
       <li><a href="/resume/">Résumé</a></li>
     </ul>
   </nav>
@@ -45,8 +87,8 @@
             <h1 id="hero-h">Still doing it on paper? I&nbsp;can help.</h1>
             <p id="hero-intro"></p>
             <p class="hero-actions">
-              <a class="btn btn-red" href="#work">Pick a case study</a>
-              <a class="btn" href="#about">Say hello</a>
+              <a class="btn btn-red" href="/work/">Pick a case study</a>
+              <a class="btn" href="/contact/">Say hello</a>
             </p>
           </div>
 
@@ -217,6 +259,7 @@
   <dialog class="lightbox" id="lightbox"><form method="dialog"><button class="lb-close" aria-label="Close">×</button></form><img id="lb-img" alt=""><p id="lb-cap"></p></dialog>
 
   <script src="/js/data.js"></script>
+  <script src="/js/links.js"></script>
   <script src="/js/home.js"></script>
   <script src="/js/visits-config.js"></script>
   <script src="/js/visits.js"></script>
