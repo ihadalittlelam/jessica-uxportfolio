@@ -341,6 +341,14 @@ main > section { width: min(100% - 2 * var(--gap), var(--wrap)); margin: 0 auto;
 .r-items { list-style: none; padding: 0; margin: 0; }
 .r-items li { display: flex; justify-content: space-between; gap: 1rem; }
 .r-items li::after { content: "1×"; }
+.r-items li[hidden] { display: none; }
+/* "View more" under the tools list: plain receipt text, with room around it for fingertips */
+.r-more { padding: .7rem 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 700;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; cursor: pointer; }
+.r-more:hover { color: var(--blue); }
+.r-more:focus-visible { outline-offset: -5px; padding-inline: .7rem; margin-left: -.7rem; }
+.r-more[hidden] { display: none; }
+.r-more:not([hidden]) + .r-rule { margin-top: .5rem; }
 .r-total { display: flex; justify-content: space-between; gap: 1rem; font-weight: 700; font-size: 1.05rem; }
 .r-thanks { text-align: center; margin: 1.5rem 0 0; }
 

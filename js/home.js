@@ -272,6 +272,18 @@
   /* ---------- 5. Counter ---------- */
   $("#about-body").innerHTML = S.about;
   $("#tools").innerHTML = S.tools.map((t) => `<li>${esc(t)}</li>`).join("");
+  // Long lists start short, with a "View more" button. Change TOOLS_SHOWN to show more or fewer at first.
+  const TOOLS_SHOWN = 5, toolsMore = $("#tools-more"), extraTools = [...$("#tools").children].slice(TOOLS_SHOWN);
+  const showTools = (open) => {
+    extraTools.forEach((li) => { li.hidden = !open; });
+    toolsMore.setAttribute("aria-expanded", open);
+    toolsMore.textContent = open ? "View less" : `View ${extraTools.length} more`;
+  };
+  if (extraTools.length > 1) { // not worth a button to hide a single tool
+    toolsMore.hidden = false;
+    showTools(false);
+    toolsMore.addEventListener("click", () => showTools(toolsMore.getAttribute("aria-expanded") !== "true"));
+  }
   $("#contact").innerHTML = `
     <li><a class="btn btn-red" href="mailto:${S.email}">Email ${esc(S.email)}</a></li>
     <li><a class="btn" href="${S.linkedin}">LinkedIn</a></li>
