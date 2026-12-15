@@ -491,7 +491,7 @@ window.PROJECTS = [
     year: "2026",
     tags: ["Design thinking", "Internal tool", "Construction", "Designed and built"],
     cover: img("hopewell-quotation-tool", 1, "png", "A search for a saved client beside a finished quotation"),
-    summary: "My calculators gave Hopewell's team a total in about an hour. But that total still had to become a quotation, laid out by hand in Adobe Illustrator. I designed and built a tool that turns it into a finished PDF.",
+    summary: "My calculators gave Hopewell's team a total in about an hour. But that total still had to become a quotation, typed up by hand in Excel, Illustrator or Adobe Sign. I designed and built one tool that turns it into a finished PDF.",
     meta: { Role: "UX research, design and build", Platform: "Internal web tool, desktop", Tools: "Claude Code, HTML, JavaScript, PHP", Users: "The people who price and send quotations" },
     metrics: [
       { value: 2, label: "steps from tender to quotation: the calculators, then this tool" },
@@ -502,16 +502,16 @@ window.PROJECTS = [
       { id: "problem", title: "The problem",
         body: `<p>I first built <a href="/work/hopewell-calculators/">two calculators</a> that work out how many laminate sheets a cubicle
           or locker job needs. They sped up the maths, and exposed the next slow step.</p>
-          <p>The client never sees the maths. They see a quotation. <strong>Each one was its own Illustrator file, with the client, project,
-          price and terms filled in by hand.</strong></p>` },
+          <p>The client never sees the maths. They see a quotation, and <strong>the team had three ways of making one: an Excel form, Adobe
+          Illustrator, or typing onto a PDF in Adobe Sign.</strong></p>` },
       { id: "pain-points", title: "Pain points",
         body: `<ul>
-            <li><strong>The same details, typed again.</strong> Client addresses, contacts, scope of work and remarks barely change
-              between jobs.</li>
-            <li><strong>Easy to leave something behind.</strong> Even the blank template still had an old deposit amount in it.</li>
-            <li><strong>Numbers tracked by hand.</strong> Every quotation needs the next number in the sequence, so someone had to go back
-              and find the last one.</li>
-            <li><strong>Revisions.</strong> When a client asked for a change, the number, version and date all had to be right.</li>
+            <li><strong>No standard format.</strong> Quotations looked different depending on who made them, and how.</li>
+            <li><strong>Fiddly to lay out.</strong> In Excel, everything had to be lined up by hand, with no spacing errors.</li>
+            <li><strong>Number mix-ups.</strong> Several salespeople share one number sequence. They went back and forth to find the last
+              one used, and mistakes slipped in.</li>
+            <li><strong>Wrong client details.</strong> Company names and addresses were typed each time, so they could be misspelt or
+              mismatched.</li>
           </ul>
           <p>A wrong sheet count costs material. <strong>A wrong quotation goes to the client with Hopewell's name on it.</strong></p>` },
       { id: "research", title: "Research",
@@ -547,16 +547,23 @@ window.PROJECTS = [
           <p class="diagram-note">The screens below are from the real tool, with made-up clients and prices.</p>`,
         images: [img("hopewell-quotation-tool", 2, "png", "The form on the left updates the quotation on the right"), img("hopewell-quotation-tool", 3, "png", "Typing part of a name suggests saved clients"), img("hopewell-quotation-tool", 4, "png", "A revised quotation keeps its number and becomes V2"), img("hopewell-quotation-tool", 5, "png", "The return slip, for clients who only need one total")] },
       { id: "results", title: "Outcome",
-        body: `<p><strong>The path from tender to quotation is now two steps instead of pencil, paper and Illustrator.</strong> The team
-          says a tender of 10 to 20 cubicles takes about an hour on average, down from a day or two.</p>
-          <ul>
-            <li><strong>What I don't know yet:</strong> that hour is the team's own estimate, and much of the saving comes from the
-              calculators. I haven't timed the quotation step by itself.</li>
-            <li><strong>What's next:</strong> send the total straight from the calculators, because people still type it in. After that,
-              turn an accepted quotation into the factory order form, which staff fill in by hand today.</li>
-          </ul>
+        body: `<p><strong>The whole team can now make quotations in one tool, in one standard format.</strong> With the calculators, they say a tender of
+          10 to 20 cubicles takes about an hour on average, down from a day or two. That's their own estimate.</p>`,
+        extra: `<table class="compare">
+          <caption>Making a quotation, before and after</caption>
+          <thead><tr><th scope="col">Part of the job</th><th scope="col">Before</th><th scope="col">With the tool</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Format</th><td>Excel, Illustrator or Adobe Sign</td><td>One standard format for everyone</td></tr>
+            <tr><th scope="row">Layout</th><td>Lined up by hand</td><td>Lines itself up as you type</td></tr>
+            <tr><th scope="row">Quotation number</th><td>Check with other salespeople for the last one</td><td>The next number fills itself in</td></tr>
+            <tr><th scope="row">Client details</th><td>Typed again each time</td><td>Pick a saved client, and the details fill in together</td></tr>
+          </tbody></table>
+          <div class="prose" style="margin-top: 2rem">
+          <p><strong>What's next:</strong> send the total straight from the calculators, because people still type it in. After that,
+              turn an accepted quotation into the factory order form, which staff fill in by hand today.</p>
           <p><strong>What I learned:</strong> I started from scratch, and found out some of what a quotation needs only after the first version. Next
-          time I'd gather and study all the past cases first, so the structure is well organised before the first design.</p>` }
+          time I'd gather and study all the past cases first, so the structure is well organised before the first design.</p>
+          </div>` }
     ]
   },
 
