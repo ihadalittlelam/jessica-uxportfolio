@@ -15,7 +15,7 @@
       <a class="skip" href="#main">Skip to content</a>
       <a class="brand" href="/">${esc(S.name)}</a>
       <nav aria-label="Main">
-        <a href="/#work">Case studies</a>
+        <a href="/#work"${document.body.dataset.page === "case" && !("missing" in document.body.dataset) ? ' aria-current="true"' : ""}>Case studies</a>
         <a href="/#process">How I work</a>
         <a href="/#about">Contact</a>
         <a href="${S.resume}">Résumé</a>

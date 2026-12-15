@@ -58,6 +58,7 @@ The home page's style is in **`css/home.css`** and its interactions in **`js/hom
 
 | Part | What it does | Where to change it |
 |---|---|---|
+| Top bar | Plain links on a white bar with a striped shop awning along the bottom. The section you're in gets a red underline | Links: `<nav class="topbar">` in `index.html` (case study pages: `chrome()` in `js/site.js`). Style: "shop awning" in **both** CSS files. `--awning` sets how deep the awning hangs; the stripe colours are inside the SVG there, so change them by hand if you change `--red` |
 | Shop sign | Name and "Open since 2016" | `<div class="signboard">` in `index.html` |
 | Roller shutter | Covers the hero until someone clicks or pulls it up | To remove it, delete `<div class="shutter" …>…</div>` from `index.html` |
 | Stickers | Draggable labels in the hero | Edit the `<div class="sticker" …>` lines in `index.html`. `--x`/`--y` set the position, `--r` the tilt |

@@ -11,6 +11,19 @@
   $("#hero-intro").innerHTML = S.heroIntro;
   $("#year").textContent = new Date().getFullYear();
 
+  /* ---------- Top bar: underline the section you're in ---------- */
+  const navLinks = [...document.querySelectorAll(".topbar ul a")], zones = [...document.querySelectorAll("main > section")];
+  const markSection = () => {
+    const here = zones.filter((z) => z.getBoundingClientRect().top < innerHeight * 0.4).pop();
+    navLinks.forEach((a) => {
+      if (here && here.id && a.hash === "#" + here.id) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  };
+  addEventListener("scroll", markSection, { passive: true });
+  addEventListener("resize", markSection);
+  markSection();
+
   /* ---------- Drag helper: stickers and prints ---------- */
   // Moves an element with the pointer. Calls onTap if it barely moved (a click).
   function makeDraggable(el, onTap) {
