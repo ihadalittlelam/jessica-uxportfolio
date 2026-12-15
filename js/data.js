@@ -219,49 +219,102 @@ window.PROJECTS = [
     slug: "shipping-abandonment",
     title: "Decathlon Shipping Abandonment",
     client: "Decathlon Hong Kong",
-    year: "2025",
-    tags: ["Research", "Checkout", "Web + App", "A/B tested"],
-    cover: img("shipping", 16, "jpg", "Product page with delivery information"),
-    summary: "43% of Hong Kong shoppers dropped out at the shipping step, more than double other Decathlon markets. I moved delivery information to where people decide to buy.",
-    meta: { Role: "UX researcher and designer", Platform: "Website and app", Tools: "Figma, Contentsquare, Baymard Insights, Google Slides", Duration: "4+ months" },
+    year: "2023",
+    tags: ["Research", "Checkout", "Web + App", "A/B tested", "Prototype"],
+    cover: img("shipping", 1, "jpg", "Mobile cart, store finder and product page with delivery options, dates and fees"),
+    prototype: "shipping",
+    summary: "Hong Kong shoppers were leaving at the shipping step, where delivery fees and options first appeared. I moved that information to the product page. Add-to-cart rose 6%, the drop-off didn't move, and the test showed us why to launch anyway.",
+    meta: { Role: "UX researcher and designer", Platform: "Website, desktop and mobile", Tools: "Figma, Contentsquare, GA4, Baymard Insights", Duration: "4+ months" },
     metrics: [
-      { value: 43, suffix: "%", label: "shipping-step drop-off in Hong Kong, against about 17% elsewhere" },
-      { value: 6.05, prefix: "+", suffix: "%", decimals: 2, label: "cart-to-detail rate, at 100% significance" },
+      { value: 43, suffix: "%", label: "of Hong Kong shoppers dropped out at the shipping step when I started" },
+      { value: 6.05, prefix: "+", suffix: "%", decimals: 2, label: "cart-to-detail rate in the A/B test, statistically significant" },
+      { value: 1.35, suffix: "%", decimals: 2, label: "overall conversion in both versions: more carts, but not more orders" },
       { value: 1000, suffix: "+", label: "customer reviews analysed" }
     ],
     sections: [
       { id: "problem", title: "The problem",
         body: `<p>Shipping was the second-biggest drop-off in checkout: 43% in Hong Kong, against about 17% in other
-          Decathlon countries. Shipping costs and delivery times only appeared at the shipping step, so
-          shoppers met them for the first time after they'd committed.</p>`,
-        images: [img("shipping", 2, "png", "Checkout funnel"), img("shipping", 3, "png", "Original shipping step")] },
+          Decathlon countries.</p>
+          <p>The product page showed a free-delivery threshold and, at best, an earliest delivery date. The full
+          picture, <strong>which options you had and what each one cost</strong>, waited until the shipping step.
+          By then shoppers had already chosen a size, filled a cart and logged in.</p>`,
+        images: [img("shipping", 23, "png", "The original product page: an earliest date and a free-delivery threshold, but no delivery options or fees")] },
       { id: "research", title: "Research",
-        body: `<p>I read six months of customer reviews (1,000+), benchmarked Hong Kong against other countries in GA4,
-          watched sessions in Contentsquare, and compared our checkout with Baymard's benchmark (42.68% vs 48%)
-          and with Home Depot, Amazon, Kohl's and Zalando.</p>`,
-        notes: ["When will it arrive?", "How much more to get free shipping?", "I only saw the fee at the end."],
-        images: [img("shipping", 4, "png", "Review themes"), img("shipping", 5, "png", "Country benchmark"), img("shipping", 6, "png", "Baymard benchmark"), img("shipping", 7, "png", "Abandonment reasons"), img("shipping", 8, "png", "Competitor checkout"), img("shipping", 9, "png", "Competitor checkout"), img("shipping", 10, "png", "Competitor checkout"), img("shipping", 11, "png", "Competitor checkout")] },
+        body: `<p>I read six months of customer reviews, watched sessions in Contentsquare and compared Hong Kong with other
+          countries in GA4. Reviews kept returning to the same gaps: when it will arrive, what it will cost, and
+          whether the option they were promised is really available.</p>
+          <p>Outside research agreed. In Baymard's 2022 survey of US shoppers, 48% gave extra costs as a reason for
+          abandoning a checkout, and 22% said delivery was too slow.</p>
+          <p>Others were already answering these questions earlier. Decathlon Germany and Poland showed delivery times
+          and fees on the product page. Home Depot, Office Depot, HKTVmall and Zalando showed them in the cart.</p>`,
+        notes: ["e-shopping would be better if a definite delivery time would be advised at time of order confirmation.", "Stated delivery Friday the following day. Product did not arrive until Monday.", "After I've chosen products over the required value, the website said they cannot provide that delivery method."],
+        images: [img("shipping", 20, "png", "Decathlon Germany and Poland: delivery times and fees on the product page"), img("shipping", 6, "png", "Baymard survey: reasons for abandoning a checkout"), img("shipping", 7, "png", "SaleCycle chart: what online shoppers want most from delivery"), img("shipping", 8, "png", "Home Depot: delivery options for each item in the cart"), img("shipping", 10, "png", "HKTVmall: cart split by delivery, with the amount left to reach free shipping"), img("shipping", 11, "png", "Zalando: estimated delivery dates in the bag")] },
+      { id: "hypothesis", title: "The hypothesis",
+        body: `<p>If shoppers see delivery options, dates and fees <strong>before they add to cart</strong>, fewer will
+          leave at the shipping step, because nothing there will surprise them.</p>
+          <p>Shipping abandonment was the primary measure. Cart-to-detail
+          (product views that lead to an add to cart) and buy-to-detail (product views that lead to a purchase)
+          were the secondary ones.</p>` },
       { id: "flow", title: "User flow", flow: true,
-        body: `<p>Shipping information now appears three steps earlier. Highlighted steps are new.</p>` },
-      { id: "design", title: "Design",
-        body: `<p>From paper wireframes to mid-fi in Figma, for both Decathlon and marketplace product pages. Three
-          ideas carried through: a delivery information block, a progress bar toward free shipping, and real
-          delivery dates.</p>`,
-        images: [img("shipping", 12, "png", "Paper wireframes"), img("shipping", 13, "png", "Mid-fi product page"), img("shipping", 14, "png", "Mid-fi marketplace page"), img("shipping", 15, "png", "Hi-fi desktop"), img("shipping", 17, "png", "Hi-fi mobile"), img("shipping", 18, "png", "Delivery block"), img("shipping", 19, "png", "Free shipping progress")] },
+        body: `<p>I mapped what each step should tell people, then moved delivery information up to the product page,
+          three steps earlier. Highlighted steps are the ones I redesigned. The A/B test covered the product page only,
+          so we could see what that one change did. Click the product page step to open it in the prototype.</p>` },
+      { id: "prototype", title: "Try the A/B test", prototype: true,
+        body: `<p>These are the mobile screens from the test. <strong>Tap the size menu</strong> to change size and watch the
+          delivery block respond to stock. Use <strong>Show the original</strong> to see what the other half of shoppers saw.</p>` },
+      { id: "design", title: "Design decisions",
+        body: `<ul>
+            <li><strong>Three options, one glance.</strong> Click &amp; Collect, pick-up points and home delivery each show a
+              fee, and the two delivery options show a date range.</li>
+            <li><strong>Delivery before description.</strong> On mobile the block would have fallen below the fold, so the
+              product description moved down to make room for it.</li>
+            <li><strong>Honest in every state.</strong> Dates change when an item ships from overseas, fees switch to FREE
+              once the price passes the threshold, and sold-out options say so before anyone reaches checkout.</li>
+          </ul>`,
+        images: [img("shipping", 12, "png", "Content map: what each step of the journey should tell shoppers"), img("shipping", 13, "png", "Mid-fi product page on desktop and mobile"), img("shipping", 14, "png", "Mid-fi product page for marketplace sellers"), img("shipping", 24, "png", "Redesigned desktop product page with the delivery block under Add to cart"), img("shipping", 19, "png", "Four delivery states: standard, overseas, unavailable and free"), img("shipping", 16, "jpg", "Desktop product and cart pages")] },
       { id: "results", title: "Results",
-        body: `<p>A 3-week A/B test (31 January to 21 February) didn't move shipping abandonment overall: it improved for
-          two weeks, then reversed. But cart-to-detail rate rose <strong>6.05%</strong> at 100% significance.</p>
-          <p>Because the gain was higher up the funnel, the team launched the delivery information block permanently.
-          Not every test wins where you expect, and reading the whole funnel is part of the job.</p>` }
+        body: `<p>We split product page visitors 50/50 for three weeks, from 31 January to 21 February 2023.
+          <strong>The hypothesis didn't hold.</strong> Shipping abandonment improved for two weeks, then reversed from
+          13 February, and ended with no significant difference.</p>
+          <p>The gain came higher up: significantly more product views turned into an add to cart. But slightly more
+          people then dropped out at login, shipping and payment, so overall conversion stayed level.</p>`,
+        extra: `<table class="compare">
+          <caption>A/B test results, 31 January to 21 February 2023</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Original</th><th scope="col">Redesign</th><th scope="col">Verdict</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Shipping abandonment (primary)</th><td>32.30%</td><td>33.57%</td><td>No significant change</td></tr>
+            <tr><th scope="row">Cart-to-detail</th><td>6.18%</td><td>6.55%</td><td>Up 6.05%, significant</td></tr>
+            <tr><th scope="row">Buy-to-detail</th><td>0.88%</td><td>0.83%</td><td>Down 5.84%</td></tr>
+            <tr><th scope="row">Overall conversion</th><td>1.35%</td><td>1.35%</td><td>Level</td></tr>
+          </tbody></table>
+          <p class="diagram-note">These rates cover product page visitors during the test, so they aren't directly comparable with the 43% at the top of the page.</p>` },
+      { id: "behaviour", title: "What the heatmaps showed",
+        body: `<p>The numbers said what happened. Contentsquare helped explain how people used the block.</p>
+          <ul>
+            <li><strong>Desktop saw it, mobile often didn't.</strong> 96% of desktop visitors had the delivery options on
+              screen, against about 60% on mobile, even after I moved the block up.</li>
+            <li><strong>It looked tappable.</strong> Few people tapped the rows, but those who did tapped two or three times.
+              They seemed to expect to choose an option or see more detail.</li>
+            <li><strong>It overshadowed another feature.</strong> On desktop, clicks on "Check stock in-store" fell from
+              12% to 1.68%, and express checkout orders fell 13%.</li>
+          </ul>`,
+        images: [img("shipping", 21, "png", "Mobile exposure heatmap: about 60% of visitors saw the delivery options"), img("shipping", 22, "png", "Mobile tap heatmap: people who tapped a delivery row did so two or three times")] },
+      { id: "next", title: "The decision, and what's next",
+        body: `<p>The block did its job at the moment people decide to buy, and overall conversion didn't suffer. So we chose to
+          <strong>launch it to everyone</strong>, and to fix the "Check stock in-store" button in the next version.</p>
+          <p>If I ran it again, I'd make the delivery rows open into more detail, since people were already tapping them.
+          I'd also test the cart and shipping step on their own. The product page could set expectations, but it couldn't fix
+          the steps where people were actually leaving.</p>` }
     ],
     flow: {
       columns: [
         [{ id: "pdp", label: "Product page with delivery block", isNew: true }],
         [{ id: "cart", label: "Cart with free-shipping progress", isNew: true }],
+        [{ id: "login", label: "Log in" }],
         [{ id: "ship", label: "Shipping step with delivery dates", isNew: true }],
         [{ id: "pay", label: "Payment" }]
       ],
-      edges: [["pdp", "cart"], ["cart", "ship"], ["ship", "pay"]]
+      edges: [["pdp", "cart"], ["cart", "login"], ["login", "ship"], ["ship", "pay"]]
     }
   },
 

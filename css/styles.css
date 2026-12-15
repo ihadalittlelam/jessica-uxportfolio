@@ -269,6 +269,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (min-width: 561px) {
   #flow-decathlon-membership .flow-cols { gap: 2.2rem; }
   #flow-decathlon-membership .flow-node { max-width: 155px; }
+  #flow-shipping-abandonment .flow-cols { gap: 1.9rem; }
+  #flow-shipping-abandonment .flow-node { max-width: 130px; }
 }
 
 /* ---------- Next project ---------- */

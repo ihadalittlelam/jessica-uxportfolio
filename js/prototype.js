@@ -116,6 +116,35 @@ window.PROTOTYPES = {
       { to: "store", label: "Seller storefront" }
     ],
     flowMap: { search: "search", plp: "listing", store: "store" }
+  },
+
+  /* Shipping: the A/B test's mobile product page. The size menu steps through the delivery states */
+  shipping: {
+    title: "Decathlon delivery information",
+    image: "/images/projects/shipping/proto/standard.png",
+    imageSize: [458, 850],
+    start: "standard",
+    screens: {
+      standard: { name: "In stock locally", version: "after", pair: "before", crop: [0, 0, 458, 850], hotspots: [
+        { rect: [4, 46, 92, 5.5], to: "overseas", label: "Change size to UK 5, which ships from overseas" }
+      ]},
+      before: { name: "In stock locally", version: "before", pair: "standard",
+        image: "/images/projects/shipping/proto/before.png", crop: [0, 0, 458, 850], hotspots: [] },
+      overseas: { name: "Ships from overseas", image: "/images/projects/shipping/proto/overseas.png", crop: [0, 0, 458, 850], hotspots: [
+        { rect: [4, 45, 92, 5.5], to: "unavailable", label: "Change size to UK 5.5, which is out of stock" }
+      ]},
+      unavailable: { name: "Can't be delivered", image: "/images/projects/shipping/proto/unavailable.png", crop: [0, 0, 458, 850], hotspots: [
+        { rect: [4, 45.5, 92, 5.5], to: "standard", label: "Change size to UK 3, which is in stock" }
+      ]},
+      free: { name: "Free delivery", image: "/images/projects/shipping/proto/free.png", crop: [0, 0, 458, 850], hotspots: [] }
+    },
+    states: [
+      { to: "standard", label: "In stock locally" },
+      { to: "overseas", label: "Ships from overseas" },
+      { to: "unavailable", label: "Can't be delivered" },
+      { to: "free", label: "Free delivery" }
+    ],
+    flowMap: { pdp: "standard" }
   }
 };
 
