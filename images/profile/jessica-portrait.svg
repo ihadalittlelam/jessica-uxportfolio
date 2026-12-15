@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="640" viewBox="0 0 640 640">
+  <defs>
+    <!-- one side of the shirt, mirrored for the other -->
+    <g id="side">
+      <path fill="#5f8cd9" d="M247.1 678.2C261.5 720.3 280.9 761.6 305.4 800L67.8 800C71.4 740 84 690 107.4 650L211.8 650Z"/>
+      <path fill="#8fb5f3" d="M216.3 490C215.2 550 225.5 615 247.1 678.2C253.2 697 242.4 713 220.8 712C175.8 710 132.6 696 96.6 676C85.8 670 84 660 89.4 650C120 592 165 534 216.3 490Z"/>
+    </g>
+    <!-- one ear, mirrored for the other: hair falls in front, so only the outer part shows -->
+    <path id="ear" fill="#fcdcca" d="M134 274C122 288 119 308 124 328C131 352 150 370 176 375L168 352C152 330 139 304 134 274Z"/>
+  </defs>
+  <rect width="640" height="640" fill="#cfe9dc"/>
+  <!-- everything is drawn larger, then zoomed out here -->
+  <g transform="translate(65.6 34) scale(.8)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- hair -->
+    <path fill="#dfa7a3" d="M317 10C225 10 152 84 120 160C93.5 225 85 290 105 350C121.5 400 136 425 119.5 468C107 500 85 520 59 531C47 536 48 546 61 550C93 562 134 564 166 548C230 530 404 530 468 548C500 564 541 562 573 550C586 546 587 536 575 531C549 520 527 500 514.5 468C498 425 512.5 400 529 350C549 290 540.5 225 514 160C482 84 409 10 317 10Z"/>
+    <!-- neck and shoulders, with the shadow under the chin -->
+    <path fill="#fcdcca" d="M216.3 440L419.7 440L419.7 540C427.8 590 481.8 602 469.2 598C568.2 634 660 650 687 800L-51 800C-24 650 67.8 634 166.8 598C193.8 590 216.3 580 216.3 540Z"/>
+    <path fill="#e8b199" d="M216.3 440L419.7 440L419.7 498C388.2 548 354 573 318 573C282 573 247.8 548 216.3 498Z"/>
+    <path fill="none" stroke="#c97868" stroke-width="6" d="M264 704C278.4 705 292.8 711 303.6 722M372 704C357.6 705 343.2 711 332.4 722"/>
+    <!-- pearls -->
+    <path fill="none" stroke="#e8b199" stroke-width="14" stroke-dasharray="0 16" d="M199.2 576C224.4 642 267.6 672 318 672C368.4 672 411.6 642 436.8 576"/>
+    <path fill="none" stroke="#fff" stroke-width="13" stroke-dasharray="0 16" d="M199.2 572C224.4 638 267.6 668 318 668C368.4 668 411.6 638 436.8 572"/>
+    <!-- shirt -->
+    <use href="#side" xlink:href="#side"/><use href="#side" xlink:href="#side" transform="translate(636 0) scale(-1 1)"/>
+    <!-- ears -->
+    <use href="#ear" xlink:href="#ear"/><use href="#ear" xlink:href="#ear" transform="translate(634 0) scale(-1 1)"/>
+    <!-- face and hairline -->
+    <path fill="#fcdcca" d="M263 157C226 168 194 198 176 240C163 275 160 340 166 388C170 424 180 452 198 476C224 511 274 544 316 544C358 544 410 511 436 476C454 452 464 424 468 388C472 345 472 300 470 264C468 248 462 243 448 241C424 237 401 229 377 213C336 184 308 151 263 157Z"/>
+    <!-- rosy cheeks -->
+    <g fill="#f7b9b0"><ellipse cx="210" cy="367" rx="28" ry="18"/><ellipse cx="420" cy="367" rx="28" ry="18"/></g>
+    <!-- hair strands: parting and fringe, then the mirrored sides -->
+    <g fill="none" stroke="#8e4a52" stroke-width="6.5">
+      <path d="M261 130C251 100 257 70 279 46"/>
+      <path d="M221 90C176 128 150 182 142 238"/>
+      <path d="M296 74C376 88 474 146 492 238"/>
+      <path d="M288 112C336 128 368 166 415 192"/>
+      <g id="strands"><path d="M110 214C104 240 103 264 106 288"/><path d="M148 420C154 454 146 486 126 512"/></g>
+      <use href="#strands" xlink:href="#strands" transform="translate(634 0) scale(-1 1)"/>
+    </g>
+    <!-- brows -->
+    <path fill="none" stroke="#7a3f47" stroke-width="13" d="M208.2 262C226.2 247 253.2 245 278.4 254M348.6 253C373.8 243 402.6 244 420.6 259"/>
+    <!-- eyes -->
+    <g transform="translate(246.9 301) scale(1.224 1.28) translate(-242 -300)">
+      <path fill="#fff" d="M206 302C222 283 256 281 274 308C256 317 226 317 206 302Z"/><circle cx="242" cy="300.5" r="14" fill="#2b1a24"/>
+      <path fill="none" stroke="#2b1a24" stroke-width="5.5" d="M198 299L206 302C222 283 256 281 274 308"/>
+    </g>
+    <g transform="translate(381.9 300) scale(1.224 1.28) translate(-386 -299)">
+      <path fill="#fff" d="M422 301C406 282 372 280 354 307C372 316 402 316 422 301Z"/><circle cx="386" cy="299.5" r="14" fill="#2b1a24"/>
+      <path fill="none" stroke="#2b1a24" stroke-width="5.5" d="M430 298L422 301C406 282 372 280 354 307"/>
+    </g>
+    <!-- nose: one soft line, its sides lined up with the inner eye corners -->
+    <path fill="none" stroke="#c97868" stroke-width="6" transform="translate(0 -5)" d="M293 375C282 383 284 399 297 397C304 396 307 404 314.5 404C322 404 325 396 332 397C345 399 347 383 336 375"/>
+    <!-- dimples -->
+    <path fill="none" stroke="#c97868" stroke-width="5" d="M236 412C230 418 230 427 235 433M396 411C402 417 402 426 397 432"/>
+    <!-- mouth -->
+    <g transform="translate(0 -9)">
+    <path fill="#d9667a" d="M262.2 443C282 438 301.8 433 316.2 438C330.6 433 350.4 438 370.2 442C355.8 468 339.6 478 316.2 478C292.8 478 276.6 468 262.2 443Z"/>
+    <path fill="none" stroke="#7d2c3e" stroke-width="6" d="M250.5 436C280.2 456 350.4 456 381.9 435"/>
+    </g>
+  </g>
+</svg>
