@@ -111,7 +111,7 @@ main > section { width: min(100% - 2 * var(--gap), var(--wrap)); margin: 0 auto;
 @keyframes neon { 0%, 92%, 96%, 100% { opacity: 1; } 94% { opacity: .45; } }
 
 .shop-window {
-  position: relative; overflow: hidden; overflow: clip; min-height: min(72vh, 640px); /* clip, not hidden, so the shutter handle can stick */
+  position: relative; overflow: hidden; overflow: clip; min-height: min(72vh, 640px);
   background: var(--paper); border: var(--line); border-radius: 0 0 14px 14px; box-shadow: 8px 8px 0 var(--ink);
 }
 .shop-inside {
@@ -179,12 +179,20 @@ main > section { width: min(100% - 2 * var(--gap), var(--wrap)); margin: 0 auto;
   transition: transform 1.1s cubic-bezier(.6, -0.15, .25, 1);
 }
 .shutter-slats { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, #D8DBE1 0 22px, #9EA3AE 22px 25px, #C2C6CE 25px 28px); }
-/* Sits at the bottom of the gate. If the gate is taller than the screen, it sticks to the bottom of the screen instead. */
+/* Hangs just below the gate on a short cord. If the gate is taller than the screen, it sticks to the bottom of the screen instead. */
 .shutter-handle {
-  position: sticky; bottom: 1.5rem; margin-bottom: 1.5rem; padding: .9em 1.6em; background: var(--red); color: var(--paper); font-weight: 800; font-size: 1.1rem;
+  --handle-h: 4rem;
+  position: sticky; bottom: .5rem; z-index: 31; display: block; width: fit-content; height: var(--handle-h); margin: 1rem auto 0; padding: 0 1.6em;
+  background: var(--red); color: var(--paper); font-weight: 800; font-size: 1.1rem;
   border: var(--line); border-radius: 999px; box-shadow: var(--pop); touch-action: none; cursor: grab;
+  transition: transform .5s ease-in, opacity .3s .2s, visibility 0s .5s;
 }
-.shutter-handle::before { content: ""; position: absolute; left: 50%; top: -34px; width: 4px; height: 32px; background: var(--ink); }
+.shutter-handle::before { content: ""; position: absolute; left: 50%; bottom: 100%; translate: -50% 0; width: 4px; height: 1.2rem; background: var(--ink); }
+.shutter-handle.dragging { transition: none; cursor: grabbing; }
+.shutter-handle.open { transform: translateY(-8rem); opacity: 0; visibility: hidden; pointer-events: none; }
+/* The hint shares the handle's row, on the right */
+.shutter-handle + .drag-hint { display: flex; align-items: center; justify-content: flex-end; height: 4rem; margin-top: -4rem; }
+@media (max-width: 860px) { .shutter-handle + .drag-hint { height: auto; margin-top: 1.2rem; justify-content: center; text-align: center; } }
 .shutter.open { transform: translateY(-101%); pointer-events: none; }
 .shutter.dragging { transition: none; }
 

@@ -53,22 +53,22 @@
   /* ---------- 1. Roller shutter ---------- */
   const shutter = $("#shutter"), handle = $("#shutter-btn"), win = $("#shop-window");
   shutter.removeAttribute("aria-hidden"); handle.tabIndex = 0;
-  const openShop = () => { shutter.classList.add("open"); shutter.style.transform = ""; shutter.setAttribute("aria-hidden", "true"); handle.tabIndex = -1; };
+  const openShop = () => { [shutter, handle].forEach((el) => { el.classList.add("open"); el.style.transform = ""; }); shutter.setAttribute("aria-hidden", "true"); handle.tabIndex = -1; };
   if (reduced) openShop();
   // Drag the handle up, or just click it.
   let startY = null, lastDy = 0;
-  handle.addEventListener("pointerdown", (e) => { startY = e.clientY; lastDy = 0; handle.setPointerCapture(e.pointerId); shutter.classList.add("dragging"); });
+  handle.addEventListener("pointerdown", (e) => { startY = e.clientY; lastDy = 0; handle.setPointerCapture(e.pointerId); [shutter, handle].forEach((el) => el.classList.add("dragging")); });
   handle.addEventListener("pointermove", (e) => {
     if (startY === null) return;
     lastDy = Math.min(0, e.clientY - startY);
-    shutter.style.transform = `translateY(${lastDy}px)`;
+    shutter.style.transform = handle.style.transform = `translateY(${lastDy}px)`;
   });
   handle.addEventListener("pointerup", () => {
-    shutter.classList.remove("dragging");
+    [shutter, handle].forEach((el) => el.classList.remove("dragging"));
     startY = null;
     // A click (no real drag) or a pull past 15% opens it; otherwise it falls back down.
     if (lastDy > -8 || -lastDy > win.offsetHeight * 0.15) openShop();
-    else shutter.style.transform = "";
+    else shutter.style.transform = handle.style.transform = "";
   });
   // Clicks that don't come from a pointer (keyboard, assistive tech) still open it.
   handle.addEventListener("click", (e) => { if (e.detail === 0) openShop(); });
