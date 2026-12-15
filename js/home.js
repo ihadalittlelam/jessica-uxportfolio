@@ -306,8 +306,9 @@
 
   /* ---------- Pinchable face on the staff ID card ----------
      Grab any spot on the photo and drag: that spot stretches toward the cursor
-     like jelly, then wobbles back when you let go. Drawn with WebGL; if the
-     browser can't, the plain <img> simply stays. */
+     like jelly, then wobbles back when you let go. While it's pulled, the face
+     winks on that side (the two jessica-pinch-*.svg drawings). Drawn with WebGL;
+     if the browser can't, the plain <img> simply stays. */
   (function pinchableFace() {
     const box = $("#face"), img = box && box.querySelector("img");
     if (!img) return;
@@ -323,10 +324,11 @@
     // Each pixel looks back along the pull: pixels near the grabbed spot move the most.
     gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, `
       precision mediump float; varying vec2 v;
-      uniform sampler2D t; uniform vec2 grab; uniform vec2 pull; uniform float radius;
+      uniform sampler2D t; uniform vec2 grab; uniform vec2 pull; uniform vec3 reach;
       void main() {
         vec2 d = v - (grab + pull);
-        float w = exp(-dot(d, d) / (radius * radius));
+        d /= vec2(reach.x, d.y < 0. ? reach.y : reach.z); // reach: sideways, above, below
+        float w = exp(-dot(d, d));
         gl_FragColor = texture2D(t, clamp(v - pull * w, 0., 1.));
       }`));
     gl.linkProgram(prog);
@@ -337,19 +339,40 @@
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     const aLoc = gl.getAttribLocation(prog, "a");
     gl.enableVertexAttribArray(aLoc); gl.vertexAttribPointer(aLoc, 2, gl.FLOAT, false, 0, 0);
-    const uGrab = gl.getUniformLocation(prog, "grab"), uPull = gl.getUniformLocation(prog, "pull");
-    gl.uniform1f(gl.getUniformLocation(prog, "radius"), 0.2);
+    const uGrab = gl.getUniformLocation(prog, "grab"), uPull = gl.getUniformLocation(prog, "pull"), uReach = gl.getUniformLocation(prog, "reach");
 
-    const draw = (g, p) => { gl.uniform2f(uGrab, g[0], g[1]); gl.uniform2f(uPull, p[0], p[1]); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+    const REACH = 0.22, EYES = 0.43; // how much of the face comes along, and where the eyes sit
+    const draw = (g, p) => {
+      // A cheek pulled sideways stretches below the eye, so the wink isn't smeared.
+      const upDown = Math.abs(p[1]) / (Math.hypot(...p) || 1);
+      const below = g[1] > EYES + 0.02 ? Math.min(REACH, Math.max(0.045, (g[1] - EYES) / 1.6)) : REACH;
+      gl.uniform2f(uGrab, g[0], g[1]); gl.uniform2f(uPull, p[0], p[1]);
+      gl.uniform3f(uReach, REACH, below + (REACH - below) * upDown, REACH * 0.75 + REACH * 0.25 * upDown);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    };
+
+    // One texture per face: the normal one, plus a wink for each side once loaded.
+    const faces = {};
+    const addFace = (name, image) => {
+      gl.bindTexture(gl.TEXTURE_2D, faces[name] = gl.createTexture());
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+      show(face);
+    };
+    let face = "normal";
+    const show = (name) => { face = name; gl.bindTexture(gl.TEXTURE_2D, faces[name] || faces.normal); };
 
     function start() {
       const size = Math.round(box.clientWidth * Math.min(devicePixelRatio || 1, 2));
       cv.width = cv.height = size; gl.viewport(0, 0, size, size);
-      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      addFace("normal", img);
+      for (const side of ["left", "right"]) {
+        const wink = new Image();
+        wink.onload = () => addFace(side, wink);
+        wink.src = `/images/profile/jessica-pinch-${side}.svg`;
+      }
       cv.setAttribute("role", "img");
       cv.setAttribute("aria-label", img.alt + ". Drag to stretch it.");
       img.replaceWith(cv);
@@ -360,13 +383,14 @@
     // Where the pointer is, from 0 to 1 across the photo.
     const at = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
     let grab = [0.5, 0.5], pull = [0, 0], vel = [0, 0], from = null, raf = 0;
-    const MAX = 0.32; // how far a spot can be pulled, as a share of the photo
+    const MAX = 0.35; // how far a spot can be pulled, as a share of the photo
 
     cv.addEventListener("pointerdown", (e) => {
       e.preventDefault(); cancelAnimationFrame(raf);
       try { cv.setPointerCapture(e.pointerId); } catch (err) { /* keep going without capture */ }
       from = at(e); grab = [from[0] - pull[0], from[1] - pull[1]]; // keep hold of a spot that's still wobbling
       box.classList.add("pinching", "pinched");
+      show(grab[0] < 0.5 ? "left" : "right"); draw(grab, pull);
     });
     cv.addEventListener("pointermove", (e) => {
       if (!from) return;
@@ -379,7 +403,7 @@
     const release = () => {
       if (!from) return;
       from = null; box.classList.remove("pinching");
-      if (reduced) { pull = [0, 0]; return draw(grab, pull); }
+      if (reduced) { pull = [0, 0]; show("normal"); return draw(grab, pull); }
       // Spring back with a jelly wobble.
       vel = [0, 0];
       const step = () => {
@@ -387,7 +411,7 @@
         pull = [pull[0] + vel[0], pull[1] + vel[1]];
         draw(grab, pull);
         if (Math.hypot(...pull) + Math.hypot(...vel) > 0.0008) raf = requestAnimationFrame(step);
-        else { pull = [0, 0]; draw(grab, pull); }
+        else { pull = [0, 0]; show("normal"); draw(grab, pull); }
       };
       raf = requestAnimationFrame(step);
     };

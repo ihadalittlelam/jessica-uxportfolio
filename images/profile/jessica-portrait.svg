@@ -12,9 +12,10 @@
   <!-- everything is drawn larger, then zoomed out here -->
   <g transform="translate(65.6 34) scale(.8)" stroke-linecap="round" stroke-linejoin="round">
     <!-- hair -->
-    <path fill="#dfa7a3" d="M317 10C225 10 152 84 120 160C93.5 225 85 290 105 350C121.5 400 136 425 119.5 468C107 500 85 520 59 531C47 536 48 546 61 550C93 562 134 564 166 548C230 530 404 530 468 548C500 564 541 562 573 550C586 546 587 536 575 531C549 520 527 500 514.5 468C498 425 512.5 400 529 350C549 290 540.5 225 514 160C482 84 409 10 317 10Z"/>
+    <path fill="#dfa7a3" stroke="#8e4a52" stroke-width="6.5" d="M317 10C225 10 152 84 120 160C93.5 225 85 290 105 350C121.5 400 136 425 119.5 468C107 500 85 520 59 531C47 536 48 546 61 550C93 562 134 564 166 548C230 530 404 530 468 548C500 564 541 562 573 550C586 546 587 536 575 531C549 520 527 500 514.5 468C498 425 512.5 400 529 350C549 290 540.5 225 514 160C482 84 409 10 317 10Z"/>
     <!-- neck and shoulders, with the shadow under the chin -->
     <path fill="#fcdcca" d="M216.3 440L419.7 440L419.7 540C427.8 590 481.8 602 469.2 598C568.2 634 660 650 687 800L-51 800C-24 650 67.8 634 166.8 598C193.8 590 216.3 580 216.3 540Z"/>
+    <path fill="none" stroke="#8e4a52" stroke-width="6.5" d="M166.8 598C67.8 634 -24 650 -51 800M469.2 598C568.2 634 660 650 687 800"/>
     <path fill="#e8b199" d="M216.3 440L419.7 440L419.7 498C388.2 548 354 573 318 573C282 573 247.8 548 216.3 498Z"/>
     <path fill="none" stroke="#c97868" stroke-width="6" d="M264 704C278.4 705 292.8 711 303.6 722M372 704C357.6 705 343.2 711 332.4 722"/>
     <!-- pearls -->
@@ -22,6 +23,7 @@
     <path fill="none" stroke="#fff" stroke-width="13" stroke-dasharray="0 16" d="M199.2 572C224.4 638 267.6 668 318 668C368.4 668 411.6 638 436.8 572"/>
     <!-- shirt -->
     <use href="#side" xlink:href="#side"/><use href="#side" xlink:href="#side" transform="translate(636 0) scale(-1 1)"/>
+    <g fill="none" stroke="#8e4a52" stroke-width="6.5"><path id="edge" d="M108.4 617.0C122.9 593.6 139.7 570.6 158.0 549.0"/><use href="#edge" xlink:href="#edge" transform="translate(636 0) scale(-1 1)"/></g>
     <!-- ears -->
     <use href="#ear" xlink:href="#ear"/><use href="#ear" xlink:href="#ear" transform="translate(634 0) scale(-1 1)"/>
     <!-- face and hairline -->
@@ -34,7 +36,7 @@
       <path d="M221 90C176 128 150 182 142 238"/>
       <path d="M296 74C376 88 474 146 492 238"/>
       <path d="M288 112C336 128 368 166 415 192"/>
-      <g id="strands"><path d="M110 214C104 240 103 264 106 288"/><path d="M148 420C154 454 146 486 126 512"/></g>
+      <g id="strands"><path d="M148 420C154 454 146 486 126 512"/></g>
       <use href="#strands" xlink:href="#strands" transform="translate(634 0) scale(-1 1)"/>
     </g>
     <!-- brows -->

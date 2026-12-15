@@ -61,7 +61,7 @@ The home page's style is in **`css/home.css`** and its interactions in **`js/hom
 | Shop sign | Name and "Open since 2017" | `<div class="signboard">` in `index.html` |
 | Roller shutter | Covers the hero until someone clicks or pulls it up | To remove it, delete `<div class="shutter" …>…</div>` from `index.html` |
 | Stickers | Draggable labels in the hero | Edit the `<div class="sticker" …>` lines in `index.html`. `--x`/`--y` set the position, `--r` the tilt |
-| Staff ID card | Swings when you hover over it | `<div class="badge" …>` in `index.html`. The portrait is `images/profile/jessica-portrait.svg`; swap it by changing the `<img src>` (the original photo is `images/profile/jessica.jpg`) |
+| Staff ID card | Swings when you hover over it | `<div class="badge" …>` in `index.html`. The portrait is `images/profile/jessica-portrait.svg`; swap it by changing the `<img src>` (the original photo is `images/profile/jessica.jpg`). Dragging the face stretches it and shows `jessica-pinch-left.svg` or `jessica-pinch-right.svg`, the winks for each side |
 | Vending machine | Your case studies, with codes A1, A2… | Automatic from `js/data.js`. The order in that file sets the codes. Filter buttons: `const filters` in `js/home.js` |
 | Queue tickets | "How I work" | `process` in `js/data.js` |
 | Pinboard | Branding prints, draggable | `branding` in `js/data.js` |
