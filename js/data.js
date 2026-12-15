@@ -21,7 +21,7 @@ window.SITE = {
   // While it's empty, the slip falls back to opening the visitor's email app instead.
   formKey: "94c8f9ed-3deb-48d9-9fd7-9098fbb3da59",
 
-  heroTitle: "New industry? Great, I have questions.",
+  heroTitle: "Still doing it on paper? I can help.",
   heroIntro: `I'm Jessica. I started out in graphic design in 2016, got into branding, and grew into UX design
     and strategy. Now I help traditional companies go digital, so their teams get more done and the day-to-day
     runs smoother. I've worked across service, e-commerce, hospitality, construction and civil engineering,
