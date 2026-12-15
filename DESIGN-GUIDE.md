@@ -58,7 +58,7 @@ The home page's style is in **`css/home.css`** and its interactions in **`js/hom
 
 | Part | What it does | Where to change it |
 |---|---|---|
-| Shop sign | Name and "Open since 2017" | `<div class="signboard">` in `index.html` |
+| Shop sign | Name and "Open since 2016" | `<div class="signboard">` in `index.html` |
 | Roller shutter | Covers the hero until someone clicks or pulls it up | To remove it, delete `<div class="shutter" …>…</div>` from `index.html` |
 | Stickers | Draggable labels in the hero | Edit the `<div class="sticker" …>` lines in `index.html`. `--x`/`--y` set the position, `--r` the tilt |
 | Staff ID card | Sways a little when you hover over it, and stays still while the face is pinched | `<div class="badge" …>` in `index.html`. The portrait is `images/profile/jessica-portrait.svg`; swap it by changing the `<img src>` (the original photo is `images/profile/jessica.jpg`). Dragging the face stretches it and shows `jessica-pinch-left.svg` or `jessica-pinch-right.svg`, the winks for each side |

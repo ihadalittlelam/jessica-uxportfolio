@@ -21,10 +21,11 @@ window.SITE = {
   // While it's empty, the slip falls back to opening the visitor's email app instead.
   formKey: "94c8f9ed-3deb-48d9-9fd7-9098fbb3da59",
 
-  heroTitle: "I design the screens people actually finish.",
-  heroIntro: `I'm Jessica, a UX designer with 7 years in e-commerce and hospitality, and a vibe coder.
-    I run the design thinking process on every design, then build it into working code with AI tools,
-    so teams can click the real thing instead of imagining it.`,
+  heroTitle: "New industry? Great, I have questions.",
+  heroIntro: `I'm Jessica. I started out in graphic design in 2016, got into branding, and grew into UX design
+    and strategy. Now I help traditional companies go digital, so their teams get more done and the day-to-day
+    runs smoother. I've worked across service, e-commerce, hospitality, construction and civil engineering,
+    and now AI. I love being the new person who gets to ask the obvious questions.`,
 
   /* The "House special" board on the home page: what sets you apart.
      Each row compares the usual order with yours. Use true/false for the ticks,
@@ -44,12 +45,15 @@ window.SITE = {
   },
   heroTryLabel: "This is the Gift Card Wallet I designed for Decathlon's app. Tap \"Gift Cards Wallet\" to try it.",
 
-  about: `<p>I started in graphic design and illustration, moved into key account and project
-    management, and found my way to UX because I kept asking why people did what they did.</p>
-    <p>Now I help teams rebuild websites and apps around what users actually need: systems
-    maps, customer journeys and service blueprints first, screens second. I also advise brand
-    and C-suite leaders on where design can move the business.</p>
-    <p>I've led digital work for Decathlon, Epicurean Group and Studio AM.</p>`,
+  about: `<p>My first job, in 2016, was in graphic design. Branding came next, then key account and
+    project management, and I found my way to UX because I kept asking why people did what they did.</p>
+    <p>Ten years on, I'm still asking. These days it's mostly at traditional companies that are going
+    digital. I learn how the work gets done today, find what slows people down, and design tools and
+    services that make their operations run better.</p>
+    <p>Every industry comes with its own jargon and its own way of doing things. Learning it from
+    scratch is the part I look forward to most.</p>
+    <p>I've led digital work for Decathlon, Epicurean Group and Studio AM, and I advise brand and
+    C-suite leaders on where design can move the business.</p>`,
   tools: ["Figma", "Contentsquare", "Medallia", "Amplitude", "Baymard", "Jira", "Adobe Creative Suite", "HTML/CSS"],
 
   /* The "How I work" stepper on the home page. This IS a sequence, so it's numbered. */
