@@ -1,21 +1,21 @@
 {
   "trailingSlash": true,
   "redirects": [
-    { "source": "/decathlon-marketplace", "destination": "/work/decathlon-marketplace/", "permanent": true },
-    { "source": "/shipping-abandonment", "destination": "/work/shipping-abandonment/", "permanent": true },
-    { "source": "/decathlon-gift-card-wallet", "destination": "/work/gift-card-wallet/", "permanent": true },
-    { "source": "/italian-tomato", "destination": "/work/italian-tomato/", "permanent": true },
-    { "source": "/kollabo", "destination": "/work/kollabo/", "permanent": true },
-    { "source": "/ui-design", "destination": "/#work", "permanent": true },
-    { "source": "/ui-ux", "destination": "/#work", "permanent": true },
-    { "source": "/branding-visuals", "destination": "/#branding", "permanent": true },
-    { "source": "/social-media-posts", "destination": "/#branding", "permanent": true },
-    { "source": "/Branding", "destination": "/#branding", "permanent": true },
-    { "source": "/home/about-jessica-5wgee", "destination": "/#about", "permanent": true },
-    { "source": "/contactme", "destination": "/#about", "permanent": true },
-    { "source": "/home/contactme-nzlan", "destination": "/#about", "permanent": true },
-    { "source": "/jessicalamart-resume", "destination": "/resume.pdf", "permanent": false },
-    { "source": "/home/jessicalamart-resume-2knya", "destination": "/resume.pdf", "permanent": false }
+    { "source": "/decathlon-marketplace/", "destination": "/work/decathlon-marketplace/", "permanent": true },
+    { "source": "/shipping-abandonment/", "destination": "/work/shipping-abandonment/", "permanent": true },
+    { "source": "/decathlon-gift-card-wallet/", "destination": "/work/gift-card-wallet/", "permanent": true },
+    { "source": "/italian-tomato/", "destination": "/work/italian-tomato/", "permanent": true },
+    { "source": "/kollabo/", "destination": "/work/kollabo/", "permanent": true },
+    { "source": "/ui-design/", "destination": "/#work", "permanent": true },
+    { "source": "/ui-ux/", "destination": "/#work", "permanent": true },
+    { "source": "/branding-visuals/", "destination": "/#branding", "permanent": true },
+    { "source": "/social-media-posts/", "destination": "/#branding", "permanent": true },
+    { "source": "/Branding/", "destination": "/#branding", "permanent": true },
+    { "source": "/home/about-jessica-5wgee/", "destination": "/#about", "permanent": true },
+    { "source": "/contactme/", "destination": "/#about", "permanent": true },
+    { "source": "/home/contactme-nzlan/", "destination": "/#about", "permanent": true },
+    { "source": "/jessicalamart-resume/", "destination": "/resume.pdf", "permanent": false },
+    { "source": "/home/jessicalamart-resume-2knya/", "destination": "/resume.pdf", "permanent": false }
   ],
   "headers": [
     { "source": "/images/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] }

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Back office · Jessica Lam</title>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+  <header class="bar">
+    <p class="bar-name">Back office</p>
+    <nav id="tabs" aria-label="Reports" hidden>
+      <a href="#overview">Overview</a>
+      <a href="#heatmaps">Heatmaps</a>
+      <a href="#journeys">Journeys</a>
+      <a href="#problems">Problems</a>
+    </nav>
+    <p class="bar-end"><a href="/">View site</a> <button type="button" id="sign-out" hidden>Sign out</button></p>
+  </header>
+
+  <main>
+    <form class="login" id="login" hidden>
+      <h1>Staff only</h1>
+      <p>Sign in to see how the shop is doing.</p>
+      <label>Email<input name="email" type="email" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn" type="submit">Sign in</button>
+      <p class="login-msg" id="login-msg" role="alert"></p>
+    </form>
+
+    <div id="office" hidden>
+      <p class="sample" id="sample" hidden><strong>Sample data.</strong> These visits are made up to show how the dashboard works. Real numbers replace them once tracking is connected.</p>
+      <div class="filters">
+        <h1 id="title">Overview</h1>
+        <label>Period
+          <select id="days"><option value="7">Last 7 days</option><option value="28" selected>Last 28 days</option><option value="90">Last 90 days</option></select>
+        </label>
+        <label>Screen
+          <select id="device"><option value="all">All screens</option><option value="desktop">Desktop</option><option value="small">Phone and tablet</option></select>
+        </label>
+      </div>
+      <p class="status" id="status" role="status"></p>
+      <div id="report"></div>
+      <p class="own" id="own"></p>
+    </div>
+  </main>
+  <div class="tip" id="tip" hidden></div>
+
+  <script src="/js/data.js"></script>
+  <script src="/js/visits-config.js"></script>
+  <script src="/js/dashboard-sample.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
