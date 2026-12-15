@@ -399,6 +399,81 @@ window.PROJECTS = [
 
   /* ---------------------------------------------------------------- */
   {
+    slug: "hopewell-calculators",
+    title: "Hopewell Sheet Calculators",
+    client: "Hopewell Plastic LLC",
+    year: "2026",
+    tags: ["Design thinking", "Internal tool", "Construction", "Designed and built"],
+    cover: img("hopewell-calculators", 1, "png", "A cutting plan for toilet cubicles above a front view of a locker run"),
+    summary: "Pricing a small cubicle job took Hopewell's team a day or two of pen-and-pencil maths. I designed and built two calculators that get it done in about an hour.",
+    meta: { Role: "UX research, design and build", Platform: "Internal web tools, desktop", Users: "The people who price cubicle and locker jobs" },
+    metrics: [
+      { value: 1, suffix: " hour", label: "on average to price 10 to 20 cubicles, down from a day or two" },
+      { value: 2, suffix: " days", label: "to price a hospital project, down from a whole week" },
+      { value: 1, suffix: " sheet", label: "at most between the tool and the hand count, on each line of a test tender" }
+    ],
+    sections: [
+      { id: "problem", title: "The problem",
+        body: `<p>Hopewell makes toilet cubicles and lockers from large laminate sheets. To price a job, the team has to work
+          out how many sheets it needs. <strong>They did it by hand, and it could take days.</strong></p>` },
+      { id: "pain-points", title: "Pain points",
+        body: `<ul>
+            <li><strong>Slow.</strong> A tender of 10 to 20 cubicles took a day or two. A hospital project took a week.</li>
+            <li><strong>Hard to check.</strong> The answer was one figure, such as "5.5 pcs", with no working shown.</li>
+            <li><strong>Repetitive.</strong> One job had 45 lines, and each needed its own set of figures.</li>
+            <li><strong>Easy to get wrong.</strong> Width and depth could swap places partway through a tender.</li>
+          </ul>
+          <p>Count too low and the job runs out of material. Count too high and the quote is less competitive.</p>` },
+      { id: "research", title: "Research",
+        body: `<ul>
+            <li><strong>I talked to the team.</strong> They walked me through how they price a job by hand.</li>
+            <li><strong>I learned the maths.</strong> I worked out how a cubicle breaks into panels, and how panels are cut
+              from a sheet.</li>
+            <li><strong>I followed the paperwork</strong> from the tender to the costing sheet.</li>
+          </ul>
+          <p>Most of the work was repeatable maths, so a tool could do it. But estimators put their name to the quote, so
+          <strong>they need a number they can check.</strong></p>` },
+      { id: "design", title: "Design thinking loop",
+        body: `<p>Talk to the team, build a working version, use it, learn, repeat. Each round aimed for the same thing:
+          <strong>quick to pick up and easy to check.</strong></p>`,
+        extra: `<table class="compare">
+          <caption>What I learned, and what I changed</caption>
+          <thead><tr><th scope="col">What I learned</th><th scope="col">What I changed</th></tr></thead>
+          <tbody>
+            <tr><td>Sizes change order between tenders</td><td>Drag the size fields to match the page</td></tr>
+            <tr><td>A single total is hard to trust</td><td>Draw every sheet to scale</td></tr>
+            <tr><td>Customers order lockers by the column, not the set</td><td>Start from one column and a total</td></tr>
+            <tr><td>The locker drawing only showed one set</td><td>Draw the whole run</td></tr>
+            <tr><td>The costing sheet used a margin, not a markup</td><td>Correct the sum and explain it on screen</td></tr>
+          </tbody></table>`,
+        images: [img("hopewell-calculators", 2, "png", "Tender pages as tabs, and size fields that can be dragged into the document's order"), img("hopewell-calculators", 3, "png", "Cutting plan: ten sets of three cubicles need 55 sheets, against 60 if each set is cut separately"), img("hopewell-calculators", 4, "png", "Front view of a 37-column run: 12 sets of three and one single column")] },
+      { id: "results", title: "Outcome",
+        body: `<p>Pricing a small job went from a day or two to about an hour.</p>`,
+        extra: `<table class="compare">
+          <caption>Time to work out a tender, as reported by the team</caption>
+          <thead><tr><th scope="col">Job</th><th scope="col">Pen and pencil</th><th scope="col">With the calculator</th><th scope="col">Time saved</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">10 to 20 cubicles</th><td>A day or two</td><td>Within an hour, on average</td><td>About 88%</td></tr>
+            <tr><th scope="row">Hospital project, about 145 cubicles</th><td>A whole week</td><td>2 days</td><td>60%</td></tr>
+          </tbody></table>
+          <p class="diagram-note">These are the team's own estimates, not a timed study. Time saved assumes an 8-hour day and a
+          5-day week, and counts the small tender as one day.</p>
+          <div class="prose">
+          <ul>
+            <li><strong>Is it accurate?</strong> On a 29-cubicle tender, every line came within one sheet of the hand count.
+              The total was 65 sheets against 61, because the estimator shares half-sheets between lines.</li>
+            <li><strong>What's next?</strong> Teach the cubicle tool to share sheets too. A prototype got the same tender down to 60.</li>
+            <li><strong>Where did it lead?</strong> It started the quotation tool. The team types in the total, reviews the quote
+              and sends it to the client and architects.</li>
+          </ul>
+          <p><strong>What I learned:</strong> the most useful test was the one where the tool and the estimator disagreed. Next
+          time I'd run it first.</p>
+          </div>` }
+    ]
+  },
+
+  /* ---------------------------------------------------------------- */
+  {
     // LOCKED: this is only the public teaser. The case study itself is encrypted in
     // work/decathlon-membership/locked.json. See "Password-protected case study" in CONTENT-GUIDE.md.
     slug: "decathlon-membership",

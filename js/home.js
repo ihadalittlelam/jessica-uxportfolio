@@ -53,7 +53,20 @@
   /* ---------- 1. Roller shutter ---------- */
   const shutter = $("#shutter"), handle = $("#shutter-btn"), win = $("#shop-window");
   shutter.removeAttribute("aria-hidden"); handle.tabIndex = 0;
-  const openShop = () => { [shutter, handle].forEach((el) => { el.classList.add("open"); el.style.transform = ""; }); shutter.setAttribute("aria-hidden", "true"); handle.tabIndex = -1; };
+  // The closed shop is shorter on desktop, so grow it to full height as the gate rises.
+  const growShop = (instant) => {
+    if (!win.classList.contains("closed")) return;
+    const from = win.offsetHeight;
+    win.classList.remove("closed");
+    const to = win.offsetHeight;
+    if (instant || reduced || from === to) return;
+    win.style.height = `${from}px`;
+    win.offsetHeight; // apply the starting height before animating
+    win.classList.add("growing");
+    win.style.height = `${to}px`;
+    setTimeout(() => { win.classList.remove("growing"); win.style.height = ""; }, 950);
+  };
+  const openShop = (instant = false) => { growShop(instant); [shutter, handle].forEach((el) => { el.classList.add("open"); el.style.transform = ""; }); shutter.setAttribute("aria-hidden", "true"); handle.tabIndex = -1; };
   if (reduced) openShop();
   // Drag the handle up, or just click it.
   let startY = null, lastDy = 0;
@@ -74,6 +87,9 @@
   handle.addEventListener("click", (e) => { if (e.detail === 0) openShop(); });
   handle.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openShop(); } });
   win.addEventListener("focusin", (e) => { if (e.target !== handle) openShop(); });
+  // Jumping to a section: open at full height first, so the page doesn't shift and land in the wrong place.
+  document.addEventListener("click", (e) => { if (e.target.closest('a[href^="#"]:not([href="#top"])')) openShop(true); }, true);
+  if (location.hash) openShop(true);
   // Don't make people scroll past a closed shutter.
   addEventListener("scroll", function once() { if (scrollY > 200) { openShop(); removeEventListener("scroll", once); } }, { passive: true });
 
