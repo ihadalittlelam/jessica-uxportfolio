@@ -325,7 +325,8 @@
     $("#slip-no").textContent = "No. " + String(Math.floor(Math.random() * 9000) + 1000);
     const hint = $("#slip-hint"), bell = $("#ring-to-send"), label = $("#bell-label"), stamp = $("#slip-stamp");
     const emailBox = slip.elements.email;
-    let sending = false;
+    const STAMP_STAYS = 2500; // how long "Order up!" stays on the slip, in milliseconds
+    let sending = false, stampTimer;
     const say = (text, kind) => { hint.textContent = text; hint.classList.toggle("warn", kind === "warn"); hint.classList.toggle("ok", kind === "ok"); };
     if (!S.formKey) say("Opens your email app with this filled in. Press send there.");
 
@@ -396,6 +397,8 @@
         slip.reset();
         slip.classList.remove("sent"); void slip.offsetWidth; slip.classList.add("sent");
         stamp.classList.add("down");
+        clearTimeout(stampTimer);
+        stampTimer = setTimeout(() => stamp.classList.remove("down"), STAMP_STAYS); // then it fades, so the slip is clear again
         say(`Ding! Got it. I'll reply to ${email}.`, "ok");
         $("#slip-no").textContent = "No. " + String(Math.floor(Math.random() * 9000) + 1000);
       } catch (err) {
