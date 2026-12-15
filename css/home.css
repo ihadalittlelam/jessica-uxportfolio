@@ -171,6 +171,7 @@ main > section { width: min(100% - 2 * var(--gap), var(--wrap)); margin: 0 auto;
 .s-yellow { background: var(--yellow); }
 .s-blue { background: var(--blue); color: var(--paper); }
 .s-white { background: var(--paper); }
+.s-red { background: var(--red); color: var(--paper); }
 .drag-hint { margin: 1rem 0 0; font-weight: 600; text-align: right; }
 
 /* Roller shutter */
