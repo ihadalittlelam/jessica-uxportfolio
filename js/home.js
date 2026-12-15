@@ -287,8 +287,7 @@
   $("#contact").innerHTML = `
     <li><a class="btn btn-red" href="mailto:${S.email}">Email ${esc(S.email)}</a></li>
     <li><a class="btn" href="${S.linkedin}">LinkedIn</a></li>
-    <li><a class="btn" href="${S.resume}">View résumé</a></li>
-    <li><a class="btn" href="${S.resumePdf}" download="Jessica-Lam-Resume.pdf">Download résumé (PDF)</a></li>`;
+    <li><a class="btn" href="${S.resume}">View résumé</a></li>`;
 
   // The bell: a small "ding" made in the browser, no sound file needed.
   const bell = $("#bell");
