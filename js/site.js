@@ -13,7 +13,7 @@
     const header = $("#site-header");
     if (header) header.innerHTML = `
       <a class="skip" href="#main">Skip to content</a>
-      <a class="brand" href="/">${esc(S.name)}</a>
+      <a class="brand logo" href="/" aria-label="${esc(S.name)}, home"><span class="logo-first" aria-hidden="true"><span>J</span><span>e</span><span>s</span><span>s</span><span>i</span><span>c</span><span>a</span></span><span class="logo-last" aria-hidden="true"><span class="logo-en">Lam</span><span class="logo-zh">林</span></span></a>
       <nav aria-label="Main">
         <a href="/#work"${document.body.dataset.page === "case" && !("missing" in document.body.dataset) ? ' aria-current="true"' : ""}>Case studies</a>
         <a href="/#process">How I work</a>

@@ -1,0 +1,33 @@
+/* Jessica Lam logo, shared by the home page and the case studies.
+   "Jessica" is bubble letters, matching the 林 badge. "Lam" sits on a tile that flips to 林 on hover.
+   Colours come from the tokens in home.css / styles.css. */
+.logo {
+  display: inline-flex; align-items: center; gap: .3em; padding: 0;
+  font: 900 1.75rem/1 "M PLUS Rounded 1c", var(--body); color: var(--ink); text-decoration: none; white-space: nowrap;
+}
+.logo-first { display: inline-flex; }
+.logo-first span {
+  display: inline-block; margin-right: .05em; color: var(--yellow);
+  -webkit-text-stroke: .2em var(--ink); paint-order: stroke fill; text-shadow: .06em .09em 0 var(--ink);
+  rotate: var(--tilt, 0deg); transition: translate .25s cubic-bezier(.3, 1.8, .5, 1);
+}
+.logo-first span:nth-child(odd) { --tilt: -4deg; }
+.logo-first span:nth-child(even) { --tilt: 4deg; }
+
+.logo-last { display: grid; perspective: 300px; rotate: 4deg; }
+.logo-last span {
+  grid-area: 1 / 1; display: grid; place-items: center; height: 1.25em; padding-inline: .3em;
+  color: var(--paper); border: 3px solid var(--ink); border-radius: 8px; box-shadow: 2px 2px 0 var(--ink);
+  backface-visibility: hidden; transition: transform .4s cubic-bezier(.3, 1.4, .5, 1);
+}
+.logo-en { background: var(--green); font-size: .86em; }
+.logo-zh { background: var(--red); font-size: .86em; transform: rotateX(180deg); }
+
+.logo:is(:hover, :focus-visible) .logo-first span { translate: 0 -3px; }
+.logo:is(:hover, :focus-visible) .logo-first span:nth-child(even) { translate: 0 2px; }
+.logo:is(:hover, :focus-visible) .logo-en { transform: rotateX(-180deg); }
+.logo:is(:hover, :focus-visible) .logo-zh { transform: none; }
+
+@media (max-width: 700px) {
+  .logo { align-self: flex-start; font-size: 1.5rem; }
+}
