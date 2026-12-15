@@ -15,7 +15,8 @@ window.SITE = {
   role: "UX designer and vibe coder",
   email: "jesslam.design@gmail.com",
   linkedin: "https://www.linkedin.com/in/jessicalamdesign/",
-  resume: "/resume.pdf", // drop your résumé PDF in the project folder with this name
+  resume: "/resume/", // the résumé page people read online (resume/index.html)
+  resumePdf: "/resume.pdf", // the PDF they can download; replace the file to update it
   location: "Hong Kong",
   // Order slip on the home page: paste your Web3Forms access key here (free, from web3forms.com).
   // While it's empty, the slip falls back to opening the visitor's email app instead.

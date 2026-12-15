@@ -18,7 +18,7 @@
         <a href="/#work"${document.body.dataset.page === "case" && !("missing" in document.body.dataset) ? ' aria-current="true"' : ""}>Case studies</a>
         <a href="/#process">How I work</a>
         <a href="/#about">Contact</a>
-        <a href="${S.resume}">Résumé</a>
+        <a href="${S.resume}"${document.body.dataset.page === "resume" ? ' aria-current="page"' : ""}>Résumé</a>
       </nav>`;
     const footer = $("#site-footer");
     if (footer) footer.innerHTML = `
@@ -27,7 +27,8 @@
         <p class="footer-links">
           <a class="button" href="mailto:${S.email}">Email me</a>
           <a href="${S.linkedin}" rel="noopener">LinkedIn</a>
-          <a href="${S.resume}">Download résumé</a>
+          <a href="${S.resume}">View résumé</a>
+          <a href="${S.resumePdf}" download="Jessica-Lam-Resume.pdf">Download résumé (PDF)</a>
         </p>
         <p class="fine">© ${new Date().getFullYear()} ${esc(S.name)}. Based in ${esc(S.location)}.</p>
       </div>`;

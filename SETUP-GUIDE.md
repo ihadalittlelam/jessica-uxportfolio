@@ -29,7 +29,7 @@ You need to be able to see changes before anyone else does.
 
 After editing a file, save it and refresh the browser.
 
-> Before going live, add your résumé: put the PDF in this folder and name it **resume.pdf**. The "Résumé" links point to it.
+> Your résumé lives in two places: the page people read online (**resume/index.html**) and the PDF they download (**resume.pdf**). When you change one, change the other too.
 
 ---
 

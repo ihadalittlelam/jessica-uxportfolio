@@ -83,6 +83,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .topbar ul a { --pad: 6px; padding-block: .45rem; font-size: clamp(.8rem, 4vw, 1rem); }
   main > section { scroll-margin-top: 16px; } /* keeps headings clear of the awning */
 }
+/* Small phones: five links don't fit, so Branding drops out of the bar (it's still on the page) */
+@media (max-width: 480px) { .topbar ul a[href="#branding"] { display: none; } }
 
 /* ---------- Zones (shared) ---------- */
 main > section { width: min(100% - 2 * var(--gap), var(--wrap)); margin: 0 auto; padding-block: clamp(3rem, 8vw, 6rem); }
