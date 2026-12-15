@@ -406,7 +406,7 @@ window.PROJECTS = [
     tags: ["Design thinking", "Internal tool", "Construction", "Designed and built"],
     cover: img("hopewell-calculators", 1, "png", "A cutting plan for toilet cubicles above a front view of a locker run"),
     summary: "Pricing a small cubicle job took Hopewell's team a day or two of pen-and-pencil maths. I designed and built two calculators that get it done in about an hour.",
-    meta: { Role: "UX research, design and build", Platform: "Internal web tools, desktop", Users: "The people who price cubicle and locker jobs" },
+    meta: { Role: "UX research, design and build", Platform: "Internal web tools, desktop", Tools: "Claude Code, HTML, JSON", Users: "The people who price cubicle and locker jobs" },
     metrics: [
       { value: 1, suffix: " hour", label: "on average to price 10 to 20 cubicles, down from a day or two" },
       { value: 2, suffix: " days", label: "to price a hospital project, down from a whole week" },
