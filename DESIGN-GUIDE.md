@@ -1,6 +1,6 @@
 # Updating the design, step by step
 
-The whole site uses one look, "Jessica's Design Shop": mint tiles, thick black outlines, hard sticker shadows and bright shop colours. It lives in two files: **`css/home.css`** for the home page and **`css/styles.css`** for the case study pages. The top of each file is a list of **design tokens**, like Figma variables. Change a token once and every place that uses it updates. **Use the same colour values in both files** so the pages keep matching.
+The whole site uses one look, "Jess's Design Shop": mint tiles, thick black outlines, hard sticker shadows and bright shop colours. It lives in two files: **`css/home.css`** for the home page and **`css/styles.css`** for the case study pages. The top of each file is a list of **design tokens**, like Figma variables. Change a token once and every place that uses it updates. **Use the same colour values in both files** so the pages keep matching.
 
 ## Step 0: Set up your workspace (once)
 
@@ -50,7 +50,7 @@ The fonts are **Dela Gothic One** for headings and **Bricolage Grotesque** for e
 
 **Type sizes** on case study pages are the `--t-...` tokens in `styles.css`. Where you see `clamp(min, preferred, max)`, the size grows with the window but never goes below the minimum or above the maximum.
 
-## Step 3: The home page ("Jessica's Design Shop")
+## Step 3: The home page ("Jess's Design Shop")
 
 The home page's style is in **`css/home.css`** and its interactions in **`js/home.js`**.
 

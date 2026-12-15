@@ -342,7 +342,7 @@
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
-            access_key: S.formKey, subject, from_name: "Jessica's Design Shop",
+            access_key: S.formKey, subject, from_name: "Jess's Design Shop",
             name: name || "(no name given)", email, replyto: email, message,
             botcheck: slip.elements.botcheck.checked
           })
