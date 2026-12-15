@@ -183,8 +183,8 @@ window.PROJECTS = [
             <li><strong>What's next:</strong> track enquiries through to orders, and watch the office make three everyday changes
               without my help.</li>
           </ul>
-          <p><strong>What I learned:</strong> the swatch book didn't fail because it was printed. It failed because nobody kept it up to date,
-          and a website can fail the same way. The part visitors never see, the CMS, matters as much as the part they do.</p>
+          <p><strong>What I learned:</strong> I wasn't competing with other websites. I was competing with a swatch book in someone's hand. So the site
+          had to do what paper can't: show the colour on a finished cubicle.</p>
           <p><a href="https://www.hopewellplastics.com/" target="_blank" rel="noopener">Visit the Hopewell website</a></p>` }
     ]
   },
