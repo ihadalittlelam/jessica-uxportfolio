@@ -108,50 +108,60 @@ window.PROJECTS = [
     tags: ["Research", "Web + CMS", "Construction", "Built in code", "Prototype"],
     cover: img("hopewell", 1, "jpg", "The Hopewell CMS: a headline being edited directly on the home page"),
     prototype: "hopewell",
-    summary: "A Hong Kong laminate manufacturer needed a website its office could update without a developer. I designed and built the bilingual site, and a CMS where you click the page and type.",
-    meta: { Role: "UX designer and vibe coder", Platform: "Bilingual website and custom CMS", Tools: "Claude Code, HTML, CSS, JavaScript, PHP", Duration: "Since August 2026, ongoing" },
+    summary: "Hopewell had no website, only a swatch book about eight years out of date. I designed and built its first website, in English and Chinese, and the CMS that lets the office keep it up to date.",
+    meta: { Role: "UX designer and vibe coder: designed and built the website and CMS", Platform: "Bilingual website and custom CMS", Tools: "Claude Code, HTML, CSS, JavaScript, PHP", Duration: "Since August 2026, ongoing" },
     metrics: [
-      { value: 8, from: 2, label: "of 8 product categories can be added to a quote, up from 2" },
-      { value: 50, label: "pages in English and Chinese, published with one button" },
-      { value: 469, label: "laminate colours to search, photographed from the sample book" },
+      { value: 469, label: "up-to-date laminate colours to search online, from the new swatch book" },
+      { value: 50, label: "pages designed and built in English and Chinese" },
+      { value: 8, from: 2, label: "of 8 product categories can be added to a quote, up from 2 in my first version" },
       { value: 20, label: "past versions of the site kept, ready to restore" }
     ],
     sections: [
       { id: "problem", title: "The problem",
-        body: `<p>Hopewell makes decorative laminate, toilet cubicles and lockers. Its website has two groups of users:</p>
-          <ul>
-            <li><strong>Visitors</strong> need to find a product, choose a colour and ask for a price.</li>
-            <li><strong>The office</strong> needs to keep the site up to date in English and Chinese, without a developer.</li>
-          </ul>`,
-        images: [img("hopewell", 2, "jpg", "The Hopewell home page, with a moving river of colour swatches"), img("hopewell", 9, "jpg", "The Chinese home page on a phone")] },
+        body: `<p>Hopewell makes decorative laminate, toilet cubicles and lockers. <strong>It had no website.</strong> To show its colours,
+          the sales team had to visit architecture firms in person and hand over a swatch book.</p>
+          <p>That book was about eight years out of date, and most of its swatches had been discontinued.</p>` },
       { id: "pain-points", title: "Pain points",
-        body: `<p><strong>For visitors</strong></p>
-          <ul>
-            <li>The quote list held only colours, and had no send button.</li>
-            <li>The enquiry form opened blank, so people had to start again.</li>
-          </ul>
-          <p><strong>For the office</strong></p>
-          <ul>
-            <li>Editing meant finding a section in a list, filling in a form, then checking a preview.</li>
-            <li>Some deletes were permanent.</li>
-            <li>Autosave, "Save now" and "Publish" all seemed to mean "save".</li>
+        body: `<ul>
+            <li><strong>Designers couldn't picture the result.</strong> A small swatch doesn't show how a colour looks on a finished
+              toilet cubicle. They had to keep colour matching, with nothing to inspire them.</li>
+            <li><strong>Designers couldn't rely on the book.</strong> They could choose a colour that was no longer made.</li>
+            <li><strong>Sales had a hard sell.</strong> Every firm needed a visit, and people weren't excited to receive the book.</li>
           </ul>` },
       { id: "research", title: "Research",
-        body: `<ul>
-            <li><strong>I walked the site as a customer</strong>, from choosing a colour to asking for a quote.</li>
+        body: `<p>The swatch book showed me what the website had to do: <strong>inspire designers, and stay up to date.</strong> Once I'd
+          built a first version, I tested it against both.</p>
+          <ul>
+            <li><strong>I walked the site as a designer</strong>, from choosing a colour to asking for a quote. The quote list held only
+              colours, and the enquiry form opened blank.</li>
             <li><strong>I audited the CMS twice</strong> against Nielsen's usability heuristics and UX laws, using Claude to help
-              check every screen.</li>
-          </ul>
-          <p>The second audit asked one question: could the office work without me? <strong>The answer was "not yet".</strong></p>` },
-      { id: "design", title: "Design thinking loop",
-        body: `<p>Audit, build, check, repeat. I fixed the details round by round, but the CMS still felt old school. So I
-          questioned the idea itself, and <strong>replaced the forms with the page.</strong></p>`,
+              check every screen. Could the office work without me? Not yet.</li>
+          </ul>` },
+      { id: "design", title: "Design thinking loop: the website",
+        body: `<p>I designed and built the whole website from scratch, then kept refining it. <strong>Each part does something the old swatch
+          book couldn't.</strong></p>
+          <p>The colours come from Hopewell's newly updated swatch book. I used Claude to extract every swatch from its PDF, and turned them
+          into a catalogue of 469 colours people can search.</p>`,
+        extra: `<table class="compare">
+          <caption>From pain point to website</caption>
+          <thead><tr><th scope="col">Pain point</th><th scope="col">What I built</th></tr></thead>
+          <tbody>
+            <tr><td>A swatch doesn't show the finished product</td><td>See a colour in 3D on a cubicle, locker or wall panel</td></tr>
+            <tr><td>The book gave designers no inspiration</td><td>A home page of moving swatches, and past projects to browse</td></tr>
+            <tr><td>Most swatches were discontinued</td><td>The updated range, to search by name or code and filter by colour or finish</td></tr>
+            <tr><td>Seeing the range took a sales visit</td><td>A website open to anyone, in English and Chinese</td></tr>
+            <tr><td>Choices got lost on the way to a quote</td><td>One list for colours and products, which fills in the form</td></tr>
+          </tbody></table>`,
+        images: [img("hopewell", 4, "jpg", "Trying a colour on a toilet cubicle in 3D"), img("hopewell", 3, "jpg", "Colour catalogue, searched for oak"), img("hopewell", 2, "jpg", "The Hopewell home page, with a moving river of colour swatches"), img("hopewell", 5, "jpg", "Past projects, with filters and a map"), img("hopewell", 7, "jpg", "The quote list, with a Request a quotation button"), img("hopewell", 9, "jpg", "The Chinese home page on a phone")] },
+      { id: "cms", title: "Design thinking loop: the CMS",
+        body: `<p>A website can go out of date just like a swatch book. So I also built a CMS where <strong>the office can add colours and
+          change pages without a developer.</strong></p>
+          <p>My first version used forms. I fixed it round by round, but it still felt old school, so I replaced the forms with the
+          page itself.</p>`,
         extra: `<table class="compare">
           <caption>What I learned, and what I changed</caption>
           <thead><tr><th scope="col">What I learned</th><th scope="col">What I changed</th></tr></thead>
           <tbody>
-            <tr><td>Visitors lost their choices on the way to a quote</td><td>One list for colours and products, which fills in the form</td></tr>
-            <tr><td>Contractors just send their tender documents</td><td>Four fields became one tick box and a link</td></tr>
             <tr><td>Forms kept the editor away from the page</td><td>Click the page and type</td></tr>
             <tr><td>Three ideas of "save" were confusing</td><td>Drafts save themselves. Publish is the only button</td></tr>
             <tr><td>Two computers could overwrite each other</td><td>The CMS stops and asks which version to keep</td></tr>
@@ -161,14 +171,13 @@ window.PROJECTS = [
           version. On a phone, swipe the screen sideways.</p>
           <p class="diagram-note">Real screens from a demo copy, with made-up enquiries and dates.</p>
           </div>`,
-        prototype: true,
-        images: [img("hopewell", 3, "jpg", "Colour catalogue, searched for oak"), img("hopewell", 7, "jpg", "The quote list, with a Request a quotation button"), img("hopewell", 8, "jpg", "The enquiry form, filled in from the quote list")] },
+        prototype: true },
       { id: "results", title: "Outcome",
-        body: `<p>The site is live in both languages. Visitors can add any of the eight product categories to a quote, up from two, and
-          send it in one go.</p>
+        body: `<p><strong>Hopewell now has its first website.</strong> Designers can find a colour, see it on a cubicle and ask for a quote,
+          without waiting for a visit or a swatch book.</p>
           <ul>
-            <li><strong>What I don't know yet:</strong> it's too early for enquiry numbers, and I haven't watched the office use the
-              new editor, finished in December 2026.</li>
+            <li><strong>What I don't know yet:</strong> it's too early to say how it has changed enquiries or sales visits. I also haven't
+              watched the office use the new editor, finished in December 2026.</li>
             <li><strong>What's next:</strong> watch the office make three everyday changes without my help, and flag Chinese text
               that's out of date.</li>
           </ul>
