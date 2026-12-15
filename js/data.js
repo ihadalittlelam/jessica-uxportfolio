@@ -108,13 +108,13 @@ window.PROJECTS = [
     tags: ["Research", "Web + CMS", "Construction", "Built in code", "Prototype"],
     cover: img("hopewell", 1, "jpg", "The Hopewell CMS: a headline being edited directly on the home page"),
     prototype: "hopewell",
-    summary: "Hopewell had no website, only a swatch book about eight years out of date. I designed and built its first website, in English and Chinese, and the CMS that lets the office keep it up to date.",
+    summary: "Hopewell had no website, only a swatch book about eight years out of date. I designed and built its first website, in English and Chinese, and the CMS that lets the office keep it up to date. It now brings in roughly 10 enquiries a week.",
     meta: { Role: "UX designer and vibe coder: designed and built the website and CMS", Platform: "Bilingual website and custom CMS", Tools: "Claude Code, HTML, CSS, JavaScript, PHP", Duration: "Since August 2026, ongoing" },
     metrics: [
+      { value: 10, prefix: "~", label: "enquiries a week, giving the sales team more chances to win work" },
       { value: 469, label: "up-to-date laminate colours to search online, from the new swatch book" },
       { value: 50, label: "pages designed and built in English and Chinese" },
-      { value: 8, from: 2, label: "of 8 product categories can be added to a quote, up from 2 in my first version" },
-      { value: 20, label: "past versions of the site kept, ready to restore" }
+      { value: 8, from: 2, label: "of 8 product categories can be added to a quote, up from 2 in my first version" }
     ],
     sections: [
       { id: "problem", title: "The problem",
@@ -173,12 +173,13 @@ window.PROJECTS = [
           </div>`,
         prototype: true },
       { id: "results", title: "Outcome",
-        body: `<p><strong>Hopewell now has its first website.</strong> Designers can find a colour, see it on a cubicle and ask for a quote,
-          without waiting for a visit or a swatch book.</p>
+        body: `<p><strong>Hopewell's first website now brings in roughly 10 enquiries a week.</strong> Each one is a lead who came to Hopewell,
+          which gives the sales team more chances to close a deal.</p>
+          <p>Designers can find a colour, see it on a cubicle and ask for a quote, without waiting for a visit or a swatch book.</p>
           <ul>
-            <li><strong>What I don't know yet:</strong> it's too early to say how it has changed enquiries or sales visits. I also haven't
-              watched the office use the new editor, finished in December 2026.</li>
-            <li><strong>What's next:</strong> watch the office make three everyday changes without my help, and flag Chinese text
+            <li><strong>What I don't know yet:</strong> how many enquiries turn into orders. I also haven't watched the office use the
+              new editor, finished in December 2026.</li>
+            <li><strong>What's next:</strong> track enquiries through to orders, watch the office make three everyday changes without my help, and flag Chinese text
               that's out of date.</li>
           </ul>
           <p><strong>What I learned:</strong> I spent two months fixing the form-based editor before questioning the idea. Next time I'd
