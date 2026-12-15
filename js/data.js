@@ -474,12 +474,89 @@ window.PROJECTS = [
             <li><strong>Is it accurate?</strong> On a 29-cubicle tender, every line came within one sheet of the hand count.
               The total was 65 sheets against 61, because the estimator shares half-sheets between lines.</li>
             <li><strong>What's next?</strong> Teach the cubicle tool to share sheets too. A prototype got the same tender down to 60.</li>
-            <li><strong>Where did it lead?</strong> It started the quotation tool. The team types in the total, reviews the quote
+            <li><strong>Where did it lead?</strong> It started <a href="/work/hopewell-quotation-tool/">the quotation tool</a>. The team types in the total, reviews the quote
               and sends it to the client and architects.</li>
           </ul>
           <p><strong>What I learned:</strong> the most useful test was the one where the tool and the estimator disagreed. Next
           time I'd run it first.</p>
           </div>` }
+    ]
+  },
+
+  /* ---------------------------------------------------------------- */
+  {
+    slug: "hopewell-quotation-tool",
+    title: "Hopewell Quotation Tool",
+    client: "Hopewell Plastic LLC",
+    year: "2026",
+    tags: ["Design thinking", "Internal tool", "Construction", "Designed and built"],
+    cover: img("hopewell-quotation-tool", 1, "png", "A search for a saved client beside a finished quotation"),
+    summary: "My calculators gave Hopewell's team a total in about an hour. But that total still had to become a quotation, laid out by hand in Adobe Illustrator. I designed and built a tool that turns it into a finished PDF.",
+    meta: { Role: "UX research, design and build", Platform: "Internal web tool, desktop", Tools: "Claude Code, HTML, JavaScript, PHP", Users: "The people who price and send quotations" },
+    metrics: [
+      { value: 2, label: "steps from tender to quotation: the calculators, then this tool" },
+      { value: 1, suffix: " hour", label: "on average for a tender of 10 to 20 cubicles, using both. This is the team's estimate" },
+      { value: 3, label: "languages: English, Traditional Chinese and Simplified Chinese" }
+    ],
+    sections: [
+      { id: "problem", title: "The problem",
+        body: `<p>I first built <a href="/work/hopewell-calculators/">two calculators</a> that work out how many laminate sheets a cubicle
+          or locker job needs. They sped up the maths, and exposed the next slow step.</p>
+          <p>The client never sees the maths. They see a quotation. <strong>Each one was its own Illustrator file, with the client, project,
+          price and terms filled in by hand.</strong></p>` },
+      { id: "pain-points", title: "Pain points",
+        body: `<ul>
+            <li><strong>The same details, typed again.</strong> Client addresses, contacts, scope of work and remarks barely change
+              between jobs.</li>
+            <li><strong>Easy to leave something behind.</strong> Even the blank template still had an old deposit amount in it.</li>
+            <li><strong>Numbers tracked by hand.</strong> Every quotation needs the next number in the sequence, so someone had to go back
+              and find the last one.</li>
+            <li><strong>Revisions.</strong> When a client asked for a change, the number, version and date all had to be right.</li>
+          </ul>
+          <p>A wrong sheet count costs material. <strong>A wrong quotation goes to the client with Hopewell's name on it.</strong></p>` },
+      { id: "research", title: "Research",
+        body: `<ul>
+            <li><strong>I started with the team.</strong> They had shown me how they price a job by hand. Their next step was to put the
+              total into a quotation, check it and send it to the client and architects.</li>
+            <li><strong>I looked at past quotations</strong> to separate what changes on every job from what stays the same.</li>
+            <li><strong>I found two kinds of quotation.</strong> Some clients need an itemised price. Others send their own tender document
+              and only need one total back. That total is what the calculators produce.</li>
+          </ul>
+          <p>Most of a quotation was already known before anyone started typing. So the tool should <strong>fill in what Hopewell knows, and
+          leave people to check what's new.</strong></p>` },
+      { id: "design", title: "Design thinking loop",
+        body: `<p>Three rules guided each round:</p>
+          <ul>
+            <li><strong>Type it once.</strong> If it's been on a quotation before, offer it again.</li>
+            <li><strong>Suggest, don't lock.</strong> Prices, terms and numbers fill themselves in, but people can change them. They know the
+              job better than the tool does.</li>
+            <li><strong>Keep the PDF as the file.</strong> The team already saves and sends PDFs. Drag one back in and it opens, ready
+              to revise.</li>
+          </ul>`,
+        extra: `<table class="compare">
+          <caption>What I learned, and what I changed</caption>
+          <thead><tr><th scope="col">What I learned</th><th scope="col">What I changed</th></tr></thead>
+          <tbody>
+            <tr><td>People had to look up the last quotation number</td><td>The next number fills itself in, shared by everyone</td></tr>
+            <tr><td>A revision is the same quotation, not a new one</td><td>It keeps its number and adds V2, with today's date</td></tr>
+            <tr><td>One company can have several contacts</td><td>Pick a client, and the address and latest contact fill in</td></tr>
+            <tr><td>Scope and remarks are similar on most projects</td><td>Save the wording as templates the whole team can use</td></tr>
+            <tr><td>Laminate prices sat in a separate PDF</td><td>Choose the sheet, and its list price fills in</td></tr>
+            <tr><td>Reopening a PDF brought back terms someone had deleted</td><td>Every term now returns exactly as it was sent</td></tr>
+          </tbody></table>
+          <p class="diagram-note">The screens below are from the real tool, with made-up clients and prices.</p>`,
+        images: [img("hopewell-quotation-tool", 2, "png", "The form on the left updates the quotation on the right"), img("hopewell-quotation-tool", 3, "png", "Typing part of a name suggests saved clients"), img("hopewell-quotation-tool", 4, "png", "A revised quotation keeps its number and becomes V2"), img("hopewell-quotation-tool", 5, "png", "The return slip, for clients who only need one total")] },
+      { id: "results", title: "Outcome",
+        body: `<p><strong>The path from tender to quotation is now two steps instead of pencil, paper and Illustrator.</strong> The team
+          says a tender of 10 to 20 cubicles takes about an hour on average, down from a day or two.</p>
+          <ul>
+            <li><strong>What I don't know yet:</strong> that hour is the team's own estimate, and much of the saving comes from the
+              calculators. I haven't timed the quotation step by itself.</li>
+            <li><strong>What's next:</strong> send the total straight from the calculators, because people still type it in. After that,
+              turn an accepted quotation into the factory order form, which staff fill in by hand today.</li>
+          </ul>
+          <p><strong>What I learned:</strong> I started from scratch, and found out some of what a quotation needs only after the first version. Next
+          time I'd gather and study all the past cases first, so the structure is well organised before the first design.</p>` }
     ]
   },
 
