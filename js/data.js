@@ -77,7 +77,7 @@ window.SITE = {
     my designs, even when the result proved me wrong. I usually take a project from first research to final
     design myself, and I can build it in code too. Every industry has its own jargon, and learning it from
     scratch is the part I look forward to most.</p>`,
-  tools: ["Figma", "Contentsquare", "Medallia", "Amplitude", "Baymard", "Jira", "Adobe Creative Suite", "HTML/CSS"],
+  tools: ["Figma", "Claude Code", "Contentsquare", "GA4", "Medallia", "Amplitude", "Baymard", "Jira", "Adobe Creative Suite", "HTML/CSS/JavaScript", "PHP"],
 
   /* The "How I work" tickets on the home page. This IS a sequence, so it's numbered.
        methods   the techniques, shown as small tags
