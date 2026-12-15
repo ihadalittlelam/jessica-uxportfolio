@@ -346,7 +346,17 @@
       links.forEach(a => a.toggleAttribute("aria-current", a.hash === "#" + cur.id));
     };
     addEventListener("scroll", onScroll, { passive: true }); onScroll();
-    if (location.hash) setTimeout(() => { const t = document.getElementById(location.hash.slice(1)); t && t.scrollIntoView(); }, 50);
+    // Arriving on a link to one section: jump to it, and keep it lined up for a few seconds while
+    // images load and push things down. Stops as soon as the visitor does anything.
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target) {
+      const jump = () => target.scrollIntoView({ behavior: "instant" });
+      const settle = new ResizeObserver(jump);
+      const stop = () => settle.disconnect();
+      setTimeout(() => { jump(); settle.observe(main); }, 50);
+      ["wheel", "touchstart", "keydown", "pointerdown"].forEach((ev) => addEventListener(ev, stop, { once: true, passive: true }));
+      setTimeout(stop, 5000);
+    }
   }
 
   chrome();

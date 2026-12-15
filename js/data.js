@@ -64,8 +64,7 @@ window.SITE = {
         figure: "+6% add-to-cart",
         label: "but overall conversion stayed level, and my hypothesis didn't hold. I said so, studied the heatmaps, and made the case study about what we learned.",
         links: ["shipping-abandonment"] }
-    ],
-    proof: "This website is my work too. I designed it and vibe coded it with AI tools: the vending machine, the queue tickets, even the face you can pinch."
+    ]
   },
   heroTryLabel: "This is the Gift Card Wallet I designed for Decathlon's app. Tap \"Gift Cards Wallet\" to try it.",
 
@@ -80,23 +79,71 @@ window.SITE = {
     C-suite leaders on where design can move the business.</p>`,
   tools: ["Figma", "Contentsquare", "Medallia", "Amplitude", "Baymard", "Jira", "Adobe Creative Suite", "HTML/CSS"],
 
-  /* The "How I work" stepper on the home page. This IS a sequence, so it's numbered. */
+  /* The "How I work" tickets on the home page. This IS a sequence, so it's numbered.
+       methods   the techniques, shown as small tags
+       result    the label above each example's outcome
+       cases     real examples from your case studies:
+                   slug     which case study
+                   section  the part of that page the link opens (its "id" below)
+                   did      what you did
+                   got      what came of it
+     Only use facts that are already in those case studies. */
   process: [
     { name: "Discover", text: "Find where people struggle before deciding what to build.",
-      methods: ["Session replays (Contentsquare)", "Review mining (1,000+ reviews)", "User interviews", "Surveys", "Heuristic evaluation"],
-      projects: ["shipping-abandonment", "decathlon-marketplace", "hopewell-calculators"] },
+      methods: ["Session replays", "Review mining", "User interviews", "Surveys", "Heuristic evaluation"],
+      result: "What I found",
+      cases: [
+        { slug: "shipping-abandonment", section: "research",
+          did: "43% of Hong Kong shoppers left at the shipping step. I read six months of reviews and watched session replays to learn why.",
+          got: "Delivery dates and fees showed up too late, after people had filled a cart and logged in." },
+        { slug: "hopewell-calculators", section: "research",
+          did: "I asked the team to walk me through pricing a job with pen and paper, then learned the maths myself.",
+          got: "Speed wasn't enough. They sign the quote, so they need a number they can check." }
+      ] },
     { name: "Define", text: "Turn raw observations into a problem the team agrees on.",
       methods: ["Affinity mapping", "Personas", "Journey maps", "Benchmarking against other markets"],
-      projects: ["decathlon-marketplace", "gift-card-wallet"] },
-    { name: "Design", text: "Sketch wide, then narrow down in Figma with the design system.",
-      methods: ["Card sorting and sitemaps", "User flows", "Paper wireframes", "Mid- and hi-fi prototypes"],
-      projects: ["decathlon-marketplace", "gift-card-wallet"] },
-    { name: "Test", text: "Put it in front of people before it's expensive to change.",
-      methods: ["Moderated usability tests", "UAT with stakeholders", "Iterating on findings"],
-      projects: ["gift-card-wallet", "hopewell-calculators"] },
-    { name: "Measure", text: "Ship it as an experiment and let the data decide.",
-      methods: ["A/B tests (50/50 split)", "KPI tracking: cart-to-detail, buy-to-detail", "Post-launch usage"],
-      projects: ["decathlon-marketplace", "shipping-abandonment", "gift-card-wallet"] }
+      result: "What became clear",
+      cases: [
+        { slug: "gift-card-wallet", section: "research",
+          did: "Customers couldn't find gift cards they'd paid for. I ran an affinity mapping session with the business team.",
+          got: "There were four types of card, and all of them needed the same three things: number, balance and expiry." },
+        { slug: "hopewell-quotation-tool", section: "research",
+          did: "I studied past quotations to separate what changes on every job from what stays the same.",
+          got: "Most of a quotation is known before anyone starts typing, so the tool should fill that part in." }
+      ] },
+    { name: "Design", text: "Sketch wide, narrow down, and build it in code when the project needs it.",
+      methods: ["Card sorting and sitemaps", "User flows", "Wireframes", "Figma prototypes", "HTML, CSS and JavaScript"],
+      result: "What I made",
+      cases: [
+        { slug: "decathlon-marketplace", section: "design",
+          did: "Shoppers couldn't tell who was selling what. I used a card sort to plan a new sitemap, then designed it for web and app.",
+          got: "Sellers are now visible in three places: the listing, the product page and their own storefront." },
+        { slug: "hopewell", section: "design",
+          did: "Architects couldn't picture a finished cubicle from a small swatch. I designed and built Hopewell's first website.",
+          got: "Any designer can search 469 colours, and see one in 3D on a cubicle, locker or wall panel." }
+      ] },
+    { name: "Test", text: "Find out what's wrong before it's expensive to change.",
+      methods: ["Moderated usability tests", "Usability audits", "UAT with stakeholders", "Checks against work done by hand"],
+      result: "What it showed",
+      cases: [
+        { slug: "hopewell", section: "cms",
+          did: "I audited my own CMS twice, asking one question: could the office work without me?",
+          got: "Not yet. The forms kept people away from the page, so now they click the page and type." },
+        { slug: "hopewell-calculators", section: "results",
+          did: "I ran a 29-cubicle tender through the calculator and compared it with the team's hand count.",
+          got: "Every line came within one sheet. The gap in the total showed me what to improve next: sharing half-sheets." }
+      ] },
+    { name: "Measure", text: "Ship it, then let the data tell you if it worked.",
+      methods: ["50/50 A/B tests", "Cart-to-detail and buy-to-detail", "Heatmaps", "Post-launch usage"],
+      result: "What happened",
+      cases: [
+        { slug: "decathlon-marketplace", section: "results",
+          did: "I tested the new seller labels and storefronts against the original in a three-week A/B test.",
+          got: "Conversion inside storefronts went from 1.49% to 2.93%, and average order value from $560 to $794." },
+        { slug: "shipping-abandonment", section: "results",
+          did: "I tested showing delivery options on the product page, expecting fewer people to leave at shipping.",
+          got: "I was wrong about that. But add-to-cart rose 6% and conversion held steady, so we launched it." }
+      ] }
   ],
 
   branding: [

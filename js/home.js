@@ -195,7 +195,6 @@
   if (sp) {
     $("#special-h").textContent = sp.title;
     $("#special-intro").textContent = sp.intro;
-    $("#special-proof").textContent = sp.proof;
     const links = (slugs) => slugs.map((slug) => window.PROJECTS.find((p) => p.slug === slug)).filter(Boolean)
       .map((p) => `<a href="/work/${p.slug}/">${esc(p.title)}</a>`).join("");
     $("#special-rows").innerHTML = sp.rows.map((r) => `<li>
@@ -235,8 +234,12 @@
       <p class="ticket-num">${pad(i + 1)}</p>
       <h3>${esc(s.name)}</h3>
       <p class="lede">${esc(s.text)}</p>
-      <ul>${s.methods.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
-      <p class="seen">See it in: ${s.projects.map((slug) => `<a href="/work/${slug}/">${esc(titleOf(slug))}</a>`).join("")}</p>`;
+      <ul class="methods" aria-label="Methods I use">${s.methods.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
+      <div class="cases">${s.cases.map((c) => `<section class="case">
+        <h4><a href="/work/${c.slug}/#${c.section}">${esc(titleOf(c.slug))}</a></h4>
+        <p>${esc(c.did)}</p>
+        <p class="case-got"><strong>${esc(s.result)}</strong> ${esc(c.got)}</p>
+      </section>`).join("")}</div>`;
     if (animate && !reduced) { ticket.classList.remove("printing"); void ticket.offsetWidth; ticket.classList.add("printing"); }
   }
   serve(0, false);
