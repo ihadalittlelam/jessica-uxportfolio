@@ -69,15 +69,14 @@ window.SITE = {
   },
   heroTryLabel: "This is the Gift Card Wallet I designed for Decathlon's app. Tap \"Gift Cards Wallet\" to try it.",
 
-  about: `<p>My first job, in 2016, was in graphic design. Branding came next, then key account and
-    project management, and I found my way to UX because I kept asking why people did what they did.</p>
-    <p>Ten years on, I'm still asking. These days it's mostly at traditional companies that are going
-    digital. I learn how the work gets done today, find what slows people down, and design tools and
-    services that make their operations run better.</p>
-    <p>Every industry comes with its own jargon and its own way of doing things. Learning it from
-    scratch is the part I look forward to most.</p>
-    <p>I've led digital work for Decathlon, Epicurean Group and Studio AM, and I advise brand and
-    C-suite leaders on where design can move the business.</p>`,
+  about: `<p>I started in graphic design in 2016, moved through branding and project management, and found
+    my way to UX because I kept asking why people did what they did. I still ask, and I learn the job before
+    I design for it. At Hopewell, that meant learning to price cubicles with pen and paper, then building the
+    calculators that do it now.</p>
+    <p>At Decathlon, it meant reading months of customer reviews, watching how people shopped, and A/B testing
+    my designs, even when the result proved me wrong. I usually take a project from first research to final
+    design myself, and I can build it in code too. Every industry has its own jargon, and learning it from
+    scratch is the part I look forward to most.</p>`,
   tools: ["Figma", "Contentsquare", "Medallia", "Amplitude", "Baymard", "Jira", "Adobe Creative Suite", "HTML/CSS"],
 
   /* The "How I work" tickets on the home page. This IS a sequence, so it's numbered.
