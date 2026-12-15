@@ -224,6 +224,55 @@
     $("#about-tools").innerHTML = S.tools.map(t => `<li>${esc(t)}</li>`).join("");
   }
 
+  /* ================= PASSWORD-PROTECTED CASE STUDY =================
+     The case study is AES-encrypted in work/<slug>/locked.json. The password is never stored
+     on the site: it only turns the file back into readable text here, in the visitor's browser. */
+  async function unlock(p, password) {
+    const box = await (await fetch(`/work/${p.slug}/locked.json`)).json();
+    const bytes = (b64) => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    const raw = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+    const key = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: bytes(box.salt), iterations: box.iterations },
+      raw, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(box.iv) }, key, bytes(box.data));
+    Object.assign(p, JSON.parse(new TextDecoder().decode(plain)), { locked: false });
+  }
+  function showLock(p, main) {
+    const store = "unlock:" + p.slug; // remembered until the tab is closed
+    main.innerHTML = `
+      <section class="wrap lock">
+        <p class="cs-client">${esc(p.client)}, ${esc(p.year)}</p>
+        <h1>${esc(p.title)}</h1>
+        <form class="lock-card">
+          <h2>This one's behind the counter</h2>
+          <p>The work is private, so it needs a password. Don't have one? <a href="mailto:${S.email}?subject=${encodeURIComponent("Password for " + p.title)}">Email me</a> and I'll help.</p>
+          <label for="lock-pw">Password</label>
+          <div class="lock-row"><input id="lock-pw" type="password" autocomplete="off" required aria-describedby="lock-msg"><button class="button" type="submit">Unlock</button></div>
+          <p id="lock-msg" class="lock-msg" role="alert"></p>
+        </form>
+        <p><a href="/#work">Back to the other case studies</a></p>
+      </section>`;
+    const form = $(".lock-card", main), input = $("#lock-pw", main), msg = $("#lock-msg", main), btn = $("button", form);
+    const open = async (password, quiet) => {
+      btn.disabled = true; msg.textContent = quiet ? "" : "Checking…";
+      try {
+        await unlock(p, password);
+      } catch (err) {
+        btn.disabled = false;
+        sessionStorage.removeItem(store);
+        msg.textContent = quiet ? "" : err.name === "OperationError" ? "That password didn't work. Check it and try again." : "Something went wrong loading this page. Refresh and try again.";
+        if (!quiet) input.select();
+        return;
+      }
+      sessionStorage.setItem(store, password);
+      caseStudy();
+      const h1 = $("h1", main); h1.tabIndex = -1; h1.focus({ preventScroll: true });
+      if (!location.hash) scrollTo(0, 0);
+    };
+    form.addEventListener("submit", e => { e.preventDefault(); open(input.value.trim()); });
+    const saved = sessionStorage.getItem(store);
+    if (saved) open(saved, true);
+  }
+
   /* ================= CASE STUDY PAGE ================= */
   function caseStudy() {
     const slug = location.pathname.split("/").filter(Boolean).pop() || new URLSearchParams(location.search).get("p");
@@ -232,6 +281,7 @@
     const main = $("#main");
     if (!p) { main.innerHTML = `<section class="wrap"><h1>That page isn't here.</h1><p><a href="/#work">Go to the home page</a></p></section>`; return; }
     document.title = `${p.title} · ${S.name}`;
+    if (p.locked) return showLock(p, main);
     const next = P[(idx + 1) % P.length];
 
     main.innerHTML = `
@@ -251,6 +301,7 @@
             <section id="${s.id}" class="cs-section">
               <h2>${esc(s.title)}</h2>
               <div class="prose">${s.body}</div>
+              ${s.extra || ""}
               ${s.notes ? `<ul class="stickies" aria-label="What we heard">${s.notes.map(n => `<li>“${esc(n)}”</li>`).join("")}</ul>` : ""}
               ${s.flow && p.flow ? `<div class="flow-host" id="flow-${p.slug}"></div>` : ""}
               ${s.prototype && p.prototype ? `<div class="cs-proto" id="cs-proto"></div>` : ""}

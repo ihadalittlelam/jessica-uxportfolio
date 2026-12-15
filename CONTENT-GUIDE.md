@@ -34,6 +34,22 @@ Open `js/data.js`, find the text, edit it, save, refresh. Text in `backticks` ca
 ```
 `from` is optional: the number counts up from there when it scrolls into view. Put the context in `label` so the number makes sense on its own.
 
+### Diagrams made of text
+A section can have an `extra` block of HTML, which appears full width under its text.
+
+### Password-protected case study
+`decathlon-membership` is locked. `data.js` only holds its public teaser (title, summary, cover). The real case study is encrypted in `work/decathlon-membership/locked.json`, and the readable version is **outside this folder** so it never reaches GitHub:
+
+`Portfolio-web/private-case-studies/decathlon-membership/`
+- `content.js`: the words. Edit these.
+- `password.txt`: the password. Change it here if you need a new one.
+- `lock.js`: run this after changing either file, then commit and push as usual:
+  ```bash
+  node "/Users/jessicalam/Dropbox/Jessica Lam/Portfolio-web/private-case-studies/decathlon-membership/lock.js"
+  ```
+
+Never paste the case study's text into `data.js`, because everything in that file is public.
+
 ### User flow
 `columns` lists the steps left to right. Several steps in one column means a branch. `edges` connects steps by `id`. Add `isNew: true` to highlight steps your redesign introduced.
 

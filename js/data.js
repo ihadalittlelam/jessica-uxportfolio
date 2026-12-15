@@ -60,7 +60,7 @@ window.SITE = {
   process: [
     { name: "Discover", text: "Find where people struggle before deciding what to build.",
       methods: ["Session replays (Contentsquare)", "Review mining (1,000+ reviews)", "User interviews", "Surveys", "Heuristic evaluation"],
-      projects: ["shipping-abandonment", "italian-tomato"] },
+      projects: ["shipping-abandonment", "decathlon-membership", "italian-tomato"] },
     { name: "Define", text: "Turn raw observations into a problem the team agrees on.",
       methods: ["Affinity mapping", "Personas", "Journey maps", "Benchmarking against other markets"],
       projects: ["decathlon-marketplace", "gift-card-wallet"] },
@@ -263,6 +263,23 @@ window.PROJECTS = [
       ],
       edges: [["pdp", "cart"], ["cart", "ship"], ["ship", "pay"]]
     }
+  },
+
+  /* ---------------------------------------------------------------- */
+  {
+    // LOCKED: this is only the public teaser. The case study itself is encrypted in
+    // work/decathlon-membership/locked.json. See "Password-protected case study" in CONTENT-GUIDE.md.
+    slug: "decathlon-membership",
+    locked: true,
+    title: "Decathlon Membership Strategy",
+    client: "Decathlon Hong Kong",
+    year: "2023",
+    tags: ["Research", "Strategy"],
+    cover: img("membership", 1, "png", "A padlock: this case study needs a password"),
+    summary: "A solo research project on membership strategy. This one is private, so you'll need a password to read it.",
+    meta: {},
+    metrics: [],
+    sections: []
   },
 
   /* ---------------------------------------------------------------- */
