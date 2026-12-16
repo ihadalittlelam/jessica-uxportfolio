@@ -28,7 +28,15 @@
 <body data-page="resume">
   <!-- The words on this page are typed here, not in js/data.js.
        The PDF (/resume.pdf) is a separate file: when you change one, change the other too. -->
-  <header id="site-header" class="site-header"></header>
+  <header id="site-header" class="site-header">
+      <a class="skip" href="#main">Skip to content</a>
+      <a class="brand logo" href="/" aria-label="Jessica Lam, home"><span class="logo-first" aria-hidden="true"><span>J</span><span>e</span><span>s</span><span>s</span><span>i</span><span>c</span><span>a</span></span><span class="logo-last" aria-hidden="true"><span class="logo-en">Lam</span><span class="logo-zh">林</span></span></a>
+      <nav aria-label="Main">
+        <a href="/work/">Case studies</a>
+        <a href="/process/">How I work</a>
+        <a href="/contact/">Contact</a>
+        <a href="/resume/" aria-current="page">Résumé</a>
+      </nav></header>
   <main id="main" class="wrap cv">
     <header class="cv-head">
       <h1>Jessica Lam</h1>
@@ -127,8 +135,19 @@
       </section>
     </div>
   </main>
-  <footer id="site-footer" class="site-footer"></footer>
+  <footer id="site-footer" class="site-footer">
+      <div class="footer-inner">
+        <h2>Got a flow people keep abandoning? Let's look at it together.</h2>
+        <p class="footer-links">
+          <a class="button" href="mailto:jesslam.design@gmail.com">Email me</a>
+          <a href="https://www.linkedin.com/in/jessicalamdesign/" rel="noopener">LinkedIn</a>
+          <a href="/resume/">View résumé</a>
+          <a href="/resume.pdf" download="Jessica-Lam-Resume.pdf">Download résumé (PDF)</a>
+        </p>
+        <p class="fine">© 2026 Jessica Lam. Based in Hong Kong.</p>
+      </div></footer>
   <script src="/js/data.js"></script>
+  <script src="/js/pages.js"></script>
   <script src="/js/links.js"></script>
   <script src="/js/site.js"></script>
   <script src="/js/visits-config.js"></script>

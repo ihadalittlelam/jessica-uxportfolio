@@ -3,46 +3,19 @@
    Content lives in js/data.js; prototypes in js/prototype.js.
    ========================================================================= */
 (function () {
-  const S = window.SITE, P = window.PROJECTS;
+  const S = window.SITE, P = window.PROJECTS, Pages = window.Pages;
+  const { fmt, fill } = Pages;
   const $ = (sel, root) => (root || document).querySelector(sel);
   const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Header and footer (shared by every page) ---------- */
   function chrome() {
-    const header = $("#site-header");
-    if (header) header.innerHTML = `
-      <a class="skip" href="#main">Skip to content</a>
-      <a class="brand logo" href="/" aria-label="${esc(S.name)}, home"><span class="logo-first" aria-hidden="true"><span>J</span><span>e</span><span>s</span><span>s</span><span>i</span><span>c</span><span>a</span></span><span class="logo-last" aria-hidden="true"><span class="logo-en">Lam</span><span class="logo-zh">林</span></span></a>
-      <nav aria-label="Main">
-        <a href="/work/"${document.body.dataset.page === "case" && !("missing" in document.body.dataset) ? ' aria-current="true"' : ""}>Case studies</a>
-        <a href="/process/">How I work</a>
-        <a href="/contact/">Contact</a>
-        <a href="${S.resume}"${document.body.dataset.page === "resume" ? ' aria-current="page"' : ""}>Résumé</a>
-      </nav>`;
-    const footer = $("#site-footer");
-    if (footer) footer.innerHTML = `
-      <div class="footer-inner">
-        <h2>Got a flow people keep abandoning? Let's look at it together.</h2>
-        <p class="footer-links">
-          <a class="button" href="mailto:${S.email}">Email me</a>
-          <a href="${S.linkedin}" rel="noopener">LinkedIn</a>
-          <a href="${S.resume}">View résumé</a>
-          <a href="${S.resumePdf}" download="Jessica-Lam-Resume.pdf">Download résumé (PDF)</a>
-        </p>
-        <p class="fine">© ${new Date().getFullYear()} ${esc(S.name)}. Based in ${esc(S.location)}.</p>
-      </div>`;
+    fill($("#site-header"), Pages.header(document.body.dataset.page, "missing" in document.body.dataset));
+    fill($("#site-footer"), Pages.footer());
   }
 
   /* ---------- Numbers that count up once when they scroll into view ---------- */
-  function fmt(n, m) {
-    const d = m.decimals || 0;
-    const s = Number(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
-    return (m.prefix || "") + s + (m.suffix || "");
-  }
-  function metricsHTML(metrics) {
-    return metrics.map((m, i) => `<div class="metric"><span class="metric-value" data-i="${i}">${fmt(m.value, m)}</span><span class="metric-label">${esc(m.label)}</span></div>`).join("");
-  }
   function animateMetrics(root, metrics) {
     if (reduceMotion || !("IntersectionObserver" in window)) return;
     const els = root.querySelectorAll(".metric-value");
@@ -76,11 +49,6 @@
       }
     });
     dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest(".lightbox-close")) dlg.close(); });
-  }
-
-  function figure(im, eager) {
-    return `<button type="button" class="shot" data-zoom data-caption="${esc(im.caption || im.alt)}" aria-label="Enlarge: ${esc(im.alt)}">
-      <img src="${im.src}" alt="${esc(im.alt)}" loading="${eager ? "eager" : "lazy"}" decoding="async"></button>`;
   }
 
   /* ---------- User flow diagram ---------- */
@@ -281,42 +249,9 @@
     const p = P[idx];
     const main = $("#main");
     if (!p) { main.innerHTML = `<section class="wrap"><h1>That page isn't here.</h1><p><a href="/work/">Go to the home page</a></p></section>`; return; }
-    document.title = `${p.title} · ${S.name}`;
+    document.title = Pages.title(p);
     if (p.locked) return showLock(p, main);
-    const shown = P.filter(x => !x.hidden); // "Next project" skips hidden ones
-    const next = shown[(shown.indexOf(p) + 1) % shown.length];
-
-    main.innerHTML = `
-      <header class="cs-head wrap">
-        <p class="cs-client">${esc(p.client)}, ${esc(p.year)}</p>
-        <h1>${esc(p.title)}</h1>
-        <p class="cs-summary">${esc(p.summary)}</p>
-        <dl class="cs-meta">${Object.entries(p.meta).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-      </header>
-      <div class="cs-cover wrap">${figure(p.cover)}</div>
-      ${p.metrics && p.metrics.length ? `<section class="cs-outcomes wrap" aria-label="Outcomes"><h2 class="sr-only">Outcomes</h2><div class="metrics">${metricsHTML(p.metrics)}</div></section>` : ""}
-      ${p.owned ? `<section class="cs-owned wrap" aria-labelledby="owned-h"><h2 id="owned-h">What I owned</h2>
-        <dl>${["Took the initiative", "Studied the evidence", "Made the decision"].map((t, i) => `<div><dt>${t}</dt><dd>${esc(p.owned[i])}</dd></div>`).join("")}</dl></section>` : ""}
-      <div class="cs-body wrap">
-        <nav class="cs-toc" aria-label="On this page"><ol>${p.sections.map(s => `<li><a href="#${s.id}">${esc(s.title)}</a></li>`).join("")}</ol>
-          <div class="cs-progress" aria-hidden="true"><span></span></div></nav>
-        <div class="cs-sections">
-          ${p.sections.map(s => `
-            <section id="${s.id}" class="cs-section">
-              <h2>${esc(s.title)}</h2>
-              <div class="prose">${s.body}</div>
-              ${s.extra || ""}
-              ${s.notes ? `<ul class="stickies" aria-label="What we heard">${s.notes.map(n => `<li>“${esc(n)}”</li>`).join("")}</ul>` : ""}
-              ${s.flow && p.flow ? `<div class="flow-host" id="flow-${p.slug}"></div>` : ""}
-              ${s.prototype && p.prototype ? `<div class="cs-proto" id="cs-proto"></div>` : ""}
-              ${s.id === "design" && p.externalPrototypes ? `<p class="ext-protos">${p.externalPrototypes.map(x => `<a class="button ghost" href="${x.url}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join("")}</p>` : ""}
-              ${s.images && s.images.length ? `<div class="shots shots-${Math.min(s.images.length, 3)}">${s.images.map(figure).join("")}</div>` : ""}
-            </section>`).join("")}
-        </div>
-      </div>
-      <nav class="cs-next wrap" aria-label="Next project">
-        <a href="/work/${next.slug}/"><span>Next project</span><strong>${esc(next.title)}</strong></a>
-      </nav>`;
+    fill(main, Pages.caseStudy(p));
 
     animateMetrics(main, p.metrics || []);
 

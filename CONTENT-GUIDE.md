@@ -12,11 +12,13 @@ js/data.js            ★ ALL YOUR WORDS: bio, case studies, metrics, images, us
 js/prototype.js       ★ Clickable prototypes: screens and hotspots
 js/home.js            How the home page behaves (no need to edit)
 js/links.js           Keeps # out of page addresses (no need to edit)
+js/pages.js           The page templates, shared by the browser and build.js (no need to edit)
 js/site.js            How the case study pages behave (no need to edit)
 images/projects/...   Case study images, one folder per project
 images/branding/      Branding and print work
 sitemap.xml           The list of pages Google should know about
 robots.txt            Points search engines to sitemap.xml
+build.js              Saves your words into the pages so Google can read them. Run it after editing data.js
 preview.py            Shows the site on your own computer
 vercel.json           Hosting settings, section addresses like /process/, and redirects from your old Squarespace URLs
 .image-sources.txt    Which Squarespace image each file came from
@@ -25,15 +27,25 @@ vercel.json           Hosting settings, section addresses like /process/, and re
 ## Change some words
 Open `js/data.js`, find the text, edit it, save, refresh. Text in `backticks` can include `<strong>bold</strong>` and links.
 
+**Then run the build**, from the `jessica-uxportfolio` folder, and commit and push as usual:
+```bash
+node build.js
+```
+This saves your words into each page, with its title and description, so search engines can read them without running any scripts. If you forget, visitors still see your latest words, but some search tools read the old ones.
+
+### Titles for Google
+`seoTitle` in a project is the title shown in the browser tab and in Google, followed by your name. Keep it under about 45 characters and say what the project is, for example "Decathlon gift card wallet: app UX case study". The heading on the page still uses `title`.
+
 ## Add a new case study
 1. Put images in a new folder, for example `images/projects/new-thing/01.png`, `02.png` and so on.
 2. In `js/data.js`, copy a whole project block (from `{` to `},`) and paste it where you want it in the list. The order in the file is the order on the home page.
 3. Change `slug` to something like `new-thing`. That becomes the page address `/work/new-thing/`.
-4. Duplicate any folder inside `work/` (for example `work/kollabo`) and rename the copy to the same slug. The page itself reads everything from `data.js`, but Google and link previews read the top of the file inside: open its `index.html` and change the title, description, address and image lines to match the new project.
+4. Duplicate any folder inside `work/` (for example `work/kollabo`) and rename the copy to the same slug. Open its `index.html` and change the address lines (`canonical` and `og:url`) and the image lines to match the new project.
 5. Update the text, `img("new-thing", 1, "png", "Alt text")` image calls, metrics and flow.
 6. Add the new address to `sitemap.xml`, so Google finds it.
+7. Run `node build.js`. It fills in the title, description and text.
 
-If you later change a project's title, summary or cover in `data.js`, change those same lines in its `index.html` too.
+If you later change a project's cover in `data.js`, change the image lines in its `index.html` too.
 
 ### What I owned
 `owned` is a list of three short texts, always in this order: how you **took the initiative**, how you **studied the evidence**, and how you **made the decision**. They appear in the green panel near the top of a case study. Only write what you can talk through in an interview.

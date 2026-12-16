@@ -8,6 +8,10 @@
   ],
   "redirects": [
     { "source": "/work/ui-design/", "destination": "/work/", "permanent": true },
+    { "source": "/home/", "destination": "/", "permanent": true },
+    { "source": "/new-page-3/", "destination": "/branding/", "permanent": true },
+    { "source": "/decathlon-membership-strategy/", "destination": "/work/decathlon-membership/", "permanent": true },
+    { "source": "/decathlon-marketplace-copy/", "destination": "/work/decathlon-marketplace/", "permanent": true },
     { "source": "/decathlon-marketplace/", "destination": "/work/decathlon-marketplace/", "permanent": true },
     { "source": "/shipping-abandonment/", "destination": "/work/shipping-abandonment/", "permanent": true },
     { "source": "/decathlon-gift-card-wallet/", "destination": "/work/gift-card-wallet/", "permanent": true },

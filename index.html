@@ -84,8 +84,11 @@
       <div class="shop-window closed" id="shop-window">
         <div class="shop-inside">
           <div class="hero-copy">
-            <h1 id="hero-h">Still doing it on paper? I&nbsp;can help.</h1>
-            <p id="hero-intro"></p>
+            <h1 id="hero-h"><span class="hero-who">Jessica Lam, UX designer in Hong Kong</span> Still doing it on paper? I&nbsp;can help.</h1>
+            <p id="hero-intro">I'm Jessica. I started out in graphic design in 2016, got into branding, and grew into UX design
+    and strategy. Now I help traditional companies go digital, so their teams get more done and the day-to-day
+    runs smoother. I've worked across service, e-commerce, hospitality, construction and civil engineering,
+    and now AI. I love being the new person who gets to ask the obvious questions.</p>
             <p class="hero-actions">
               <a class="btn btn-red" href="/work/">Pick a case study</a>
               <a class="btn" href="/contact/">Say hello</a>
@@ -117,7 +120,7 @@
           <div class="sticker s-yellow" style="--x:49.3%; --y:76%; --r:-8deg" data-drag>10 years in, still curious</div>
           <div class="sticker s-blue round" style="--x:83%; --y:6%; --r:10deg" data-drag>Based in Hong Kong</div>
           <div class="sticker s-white" style="--x:78.4%; --y:84.7%; --r:5deg" data-drag>A/B tested, not guessed</div>
-          <div class="sticker s-green" style="--x:44%; --y:25.7%; --r:-5deg" data-drag>No design is perfect, so I hunt for pain points</div>
+          <div class="sticker s-green" style="--x:44%; --y:calc(25.7% + 2.6rem); --r:-5deg" data-drag>No design is perfect, so I hunt for pain points</div>
         </div>
 
         <!-- Roller shutter covers the window until opened -->
@@ -162,10 +165,50 @@
     <section class="special-zone" id="special" aria-labelledby="special-h">
       <div class="menu-board">
         <div class="menu-head">
-          <h2 id="special-h"></h2>
-          <p id="special-intro"></p>
+          <h2 id="special-h">House special</h2>
+          <p id="special-intro">Most UX designers hand over a picture of the product. I learn how your team works, test what I design, and can build it in real code.</p>
         </div>
-        <ul class="menu-list" id="special-rows"></ul>
+        <ul class="menu-list" id="special-rows"><li>
+      <div class="menu-item">
+        <h3>I build what I design</h3>
+        <p><strong>The usual order:</strong> a Figma file, handed to developers.</p>
+        <p class="menu-skills">UX and UI design, HTML, CSS, JavaScript, PHP, Claude Code</p>
+      </div>
+      <div class="menu-proof">
+        <p class="menu-figure">1–2 <span aria-hidden="true">→</span><span class="sr-only">to</span> 8–10</p>
+        <p>enquiries a week, three months after I designed and built Hopewell's first website and its CMS.</p>
+        <p class="menu-links"><a href="/work/hopewell/">Hopewell website and CMS</a></p>
+      </div></li><li>
+      <div class="menu-item">
+        <h3>I learn the job before I design for it</h3>
+        <p><strong>The usual order:</strong> a brief, then straight to screens.</p>
+        <p class="menu-skills">User research, workflow mapping, internal tools</p>
+      </div>
+      <div class="menu-proof">
+        <p class="menu-figure">1–2 days <span aria-hidden="true">→</span><span class="sr-only">to</span> 1 hour</p>
+        <p>to price a small tender, by the team's estimate. I learned their pen-and-pencil maths, then built the tools to replace it.</p>
+        <p class="menu-links"><a href="/work/hopewell-calculators/">Hopewell Sheet Calculators</a><a href="/work/hopewell-quotation-tool/">Hopewell Quotation Tool</a></p>
+      </div></li><li>
+      <div class="menu-item">
+        <h3>I design for results you can measure</h3>
+        <p><strong>The usual order:</strong> done when the screens are approved.</p>
+        <p class="menu-skills">E-commerce UX, A/B testing, Contentsquare</p>
+      </div>
+      <div class="menu-proof">
+        <p class="menu-figure">1.49% <span aria-hidden="true">→</span><span class="sr-only">to</span> 2.93%</p>
+        <p>conversion in Decathlon's seller storefronts. My gift card wallet also grew the number of cards used by 180%.</p>
+        <p class="menu-links"><a href="/work/decathlon-marketplace/">Decathlon Marketplace</a><a href="/work/gift-card-wallet/">Decathlon Gift Card Wallet</a></p>
+      </div></li><li>
+      <div class="menu-item">
+        <h3>I tell you when I'm wrong</h3>
+        <p><strong>The usual order:</strong> only the wins.</p>
+        <p class="menu-skills">GA4, hypothesis testing, data-informed decisions</p>
+      </div>
+      <div class="menu-proof">
+        <p class="menu-figure">+6% add-to-cart</p>
+        <p>but overall conversion stayed level, and my hypothesis didn't hold. I said so, studied the heatmaps, and made the case study about what we learned.</p>
+        <p class="menu-links"><a href="/work/shipping-abandonment/">Decathlon Shipping Abandonment</a></p>
+      </div></li></ul>
         <div class="menu-foot">
           <button class="btn btn-red" id="order-set">Order this set</button>
         </div>
@@ -205,10 +248,17 @@
       <div class="receipt" id="receipt">
         <p class="r-shop">Jess's Design Shop<br>Hong Kong</p>
         <h2 id="counter-h">About me</h2>
-        <div id="about-body" class="r-about"></div>
+        <div id="about-body" class="r-about"><p>I started in graphic design in 2016, moved through branding and project management, and found
+    my way to UX because I kept asking why people did what they did. I still ask, and I learn the job before
+    I design for it. At Hopewell, that meant learning to price cubicles with pen and paper, then building the
+    calculators that do it now.</p>
+    <p>At Decathlon, it meant reading months of customer reviews, watching how people shopped, and A/B testing
+    my designs, even when the result proved me wrong. I usually take a project from first research to final
+    design myself, and I can build it in code too. Every industry has its own jargon, and learning it from
+    scratch is the part I look forward to most.</p></div>
         <p class="r-rule" aria-hidden="true"></p>
         <h3>Tools I work with</h3>
-        <ul class="r-items" id="tools"></ul>
+        <ul class="r-items" id="tools"><li>Figma</li><li>Claude Code</li><li>Contentsquare</li><li>GA4</li><li>Medallia</li><li>Amplitude</li><li>Baymard</li><li>Jira</li><li>Adobe Creative Suite</li><li>HTML/CSS/JavaScript</li><li>PHP</li></ul>
         <button class="r-more" id="tools-more" type="button" aria-controls="tools" aria-expanded="false" hidden></button>
         <p class="r-rule" aria-hidden="true"></p>
         <p class="r-total"><span>Total</span><span>One good conversation</span></p>
@@ -264,6 +314,7 @@
   <dialog class="lightbox" id="lightbox"><form method="dialog"><button class="lb-close" aria-label="Close">×</button></form><img id="lb-img" alt=""><p id="lb-cap"></p></dialog>
 
   <script src="/js/data.js"></script>
+  <script src="/js/pages.js"></script>
   <script src="/js/links.js"></script>
   <script src="/js/home.js"></script>
   <script src="/js/visits-config.js"></script>

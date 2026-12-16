@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>Hopewell Sheet Calculators · Jessica Lam</title>
+  <title>Hopewell calculators: internal tool UX case study · Jessica Lam</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Pricing a small cubicle job took Hopewell&#x27;s team a day or two of pen-and-pencil maths. I designed and built two calculators that get it done in about an hour.">
@@ -9,7 +9,7 @@
   <!-- How the page looks when its link is shared (LinkedIn, WhatsApp, Slack) -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Jessica Lam">
-  <meta property="og:title" content="Hopewell Sheet Calculators · Jessica Lam">
+  <meta property="og:title" content="Hopewell calculators: internal tool UX case study · Jessica Lam">
   <meta property="og:description" content="Pricing a small cubicle job took Hopewell&#x27;s team a day or two of pen-and-pencil maths. I designed and built two calculators that get it done in about an hour.">
   <meta property="og:url" content="https://www.jessica.design/work/hopewell-calculators/">
   <meta property="og:image" content="https://www.jessica.design/images/projects/hopewell-calculators/01.png">
@@ -27,10 +27,148 @@
 </head>
 <body data-page="case">
   <!-- This page is filled in from js/data.js, using the folder name as the project's "slug". -->
-  <header id="site-header" class="site-header"></header>
-  <main id="main"></main>
-  <footer id="site-footer" class="site-footer"></footer>
+  <header id="site-header" class="site-header">
+      <a class="skip" href="#main">Skip to content</a>
+      <a class="brand logo" href="/" aria-label="Jessica Lam, home"><span class="logo-first" aria-hidden="true"><span>J</span><span>e</span><span>s</span><span>s</span><span>i</span><span>c</span><span>a</span></span><span class="logo-last" aria-hidden="true"><span class="logo-en">Lam</span><span class="logo-zh">林</span></span></a>
+      <nav aria-label="Main">
+        <a href="/work/" aria-current="true">Case studies</a>
+        <a href="/process/">How I work</a>
+        <a href="/contact/">Contact</a>
+        <a href="/resume/">Résumé</a>
+      </nav></header>
+  <main id="main">
+      <header class="cs-head wrap">
+        <p class="cs-client">Hopewell Plastic LLC, 2026</p>
+        <h1>Hopewell Sheet Calculators</h1>
+        <p class="cs-summary">Pricing a small cubicle job took Hopewell's team a day or two of pen-and-pencil maths. I designed and built two calculators that get it done in about an hour.</p>
+        <dl class="cs-meta"><div><dt>Role</dt><dd>UX research, design and build</dd></div><div><dt>Platform</dt><dd>Internal web tools, desktop</dd></div><div><dt>Tools</dt><dd>Claude Code, HTML, JSON</dd></div><div><dt>Users</dt><dd>The people who price cubicle and locker jobs</dd></div></dl>
+      </header>
+      <div class="cs-cover wrap"><button type="button" class="shot" data-zoom data-caption="A cutting plan for toilet cubicles above a front view of a locker run" aria-label="Enlarge: A cutting plan for toilet cubicles above a front view of a locker run">
+      <img src="/images/projects/hopewell-calculators/01.png" alt="A cutting plan for toilet cubicles above a front view of a locker run" loading="lazy" decoding="async"></button></div>
+      <section class="cs-outcomes wrap" aria-label="Outcomes"><h2 class="sr-only">Outcomes</h2><div class="metrics"><div class="metric"><span class="metric-value" data-i="0">1 hour</span><span class="metric-label">on average to price 10 to 20 cubicles, down from a day or two</span></div><div class="metric"><span class="metric-value" data-i="1">2 days</span><span class="metric-label">to price a hospital project, down from a whole week</span></div><div class="metric"><span class="metric-value" data-i="2">1 sheet</span><span class="metric-label">at most between the tool and the hand count, on each line of a test tender</span></div></div></section>
+      <section class="cs-owned wrap" aria-labelledby="owned-h"><h2 id="owned-h">What I owned</h2>
+        <dl><div><dt>Took the initiative</dt><dd>I learned the team's pricing maths myself, and followed the paperwork from the tender to the costing sheet.</dd></div><div><dt>Studied the evidence</dt><dd>Qualitative: the team walked me through pricing a job by hand. Quantitative: I checked the tool against a hand count, line by line.</dd></div><div><dt>Made the decision</dt><dd>I drew every sheet to scale instead of showing one total, because estimators need a number they can check.</dd></div></dl></section>
+      <div class="cs-body wrap">
+        <nav class="cs-toc" aria-label="On this page"><ol><li><a href="#problem">The problem</a></li><li><a href="#pain-points">Pain points</a></li><li><a href="#research">Research</a></li><li><a href="#design">Design thinking loop</a></li><li><a href="#results">Outcome</a></li></ol>
+          <div class="cs-progress" aria-hidden="true"><span></span></div></nav>
+        <div class="cs-sections">
+          
+            <section id="problem" class="cs-section">
+              <h2>The problem</h2>
+              <div class="prose"><p>Hopewell makes toilet cubicles and lockers from large laminate sheets. To price a job, the team has to work
+          out how many sheets it needs. <strong>They did it by hand, and it could take days.</strong></p></div>
+              
+              
+              
+              
+              
+              
+            </section>
+            <section id="pain-points" class="cs-section">
+              <h2>Pain points</h2>
+              <div class="prose"><ul>
+            <li><strong>Slow.</strong> A tender of 10 to 20 cubicles took a day or two. A hospital project took a week.</li>
+            <li><strong>Hard to check.</strong> The answer was one figure, such as "5.5 pcs", with no working shown.</li>
+            <li><strong>Repetitive.</strong> One job had 45 lines, and each needed its own set of figures.</li>
+            <li><strong>Easy to get wrong.</strong> Width and depth could swap places partway through a tender.</li>
+          </ul>
+          <p>Count too low and the job runs out of material. Count too high and the quote is less competitive.</p></div>
+              
+              
+              
+              
+              
+              
+            </section>
+            <section id="research" class="cs-section">
+              <h2>Research</h2>
+              <div class="prose"><ul>
+            <li><strong>I talked to the team.</strong> They walked me through how they price a job by hand.</li>
+            <li><strong>I learned the maths.</strong> I worked out how a cubicle breaks into panels, and how panels are cut
+              from a sheet.</li>
+            <li><strong>I followed the paperwork</strong> from the tender to the costing sheet.</li>
+          </ul>
+          <p>Most of the work was repeatable maths, so a tool could do it. But estimators put their name to the quote, so
+          <strong>they need a number they can check.</strong></p></div>
+              
+              
+              
+              
+              
+              
+            </section>
+            <section id="design" class="cs-section">
+              <h2>Design thinking loop</h2>
+              <div class="prose"><p>Talk to the team, build a working version, use it, learn, repeat. Each round aimed for the same thing:
+          <strong>quick to pick up and easy to check.</strong></p></div>
+              <table class="compare">
+          <caption>What I learned, and what I changed</caption>
+          <thead><tr><th scope="col">What I learned</th><th scope="col">What I changed</th></tr></thead>
+          <tbody>
+            <tr><td>Sizes change order between tenders</td><td>Drag the size fields to match the page</td></tr>
+            <tr><td>A single total is hard to trust</td><td>Draw every sheet to scale</td></tr>
+            <tr><td>Customers order lockers by the column, not the set</td><td>Start from one column and a total</td></tr>
+            <tr><td>The locker drawing only showed one set</td><td>Draw the whole run</td></tr>
+            <tr><td>The costing sheet used a margin, not a markup</td><td>Correct the sum and explain it on screen</td></tr>
+          </tbody></table>
+              
+              
+              
+              
+              <div class="shots shots-3"><button type="button" class="shot" data-zoom data-caption="Tender pages as tabs, and size fields that can be dragged into the document's order" aria-label="Enlarge: Tender pages as tabs, and size fields that can be dragged into the document's order">
+      <img src="/images/projects/hopewell-calculators/02.png" alt="Tender pages as tabs, and size fields that can be dragged into the document's order" loading="lazy" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="Cutting plan: ten sets of three cubicles need 55 sheets, against 60 if each set is cut separately" aria-label="Enlarge: Cutting plan: ten sets of three cubicles need 55 sheets, against 60 if each set is cut separately">
+      <img src="/images/projects/hopewell-calculators/03.png" alt="Cutting plan: ten sets of three cubicles need 55 sheets, against 60 if each set is cut separately" loading="eager" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="Front view of a 37-column run: 12 sets of three and one single column" aria-label="Enlarge: Front view of a 37-column run: 12 sets of three and one single column">
+      <img src="/images/projects/hopewell-calculators/04.png" alt="Front view of a 37-column run: 12 sets of three and one single column" loading="eager" decoding="async"></button></div>
+            </section>
+            <section id="results" class="cs-section">
+              <h2>Outcome</h2>
+              <div class="prose"><p>Pricing a small job went from a day or two to about an hour.</p></div>
+              <table class="compare">
+          <caption>Time to work out a tender, as reported by the team</caption>
+          <thead><tr><th scope="col">Job</th><th scope="col">Pen and pencil</th><th scope="col">With the calculator</th><th scope="col">Time saved</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">10 to 20 cubicles</th><td>A day or two</td><td>Within an hour, on average</td><td>About 88%</td></tr>
+            <tr><th scope="row">Hospital project, about 145 cubicles</th><td>A whole week</td><td>2 days</td><td>60%</td></tr>
+          </tbody></table>
+          <p class="diagram-note">These are the team's own estimates, not a timed study. Time saved assumes an 8-hour day and a
+          5-day week, and counts the small tender as one day.</p>
+          <div class="prose">
+          <ul>
+            <li><strong>Is it accurate?</strong> On a 29-cubicle tender, every line came within one sheet of the hand count.
+              The total was 65 sheets against 61, because the estimator shares half-sheets between lines.</li>
+            <li><strong>What's next?</strong> Teach the cubicle tool to share sheets too. A prototype got the same tender down to 60.</li>
+            <li><strong>Where did it lead?</strong> It started <a href="/work/hopewell-quotation-tool/">the quotation tool</a>. The team types in the total, reviews the quote
+              and sends it to the client and architects.</li>
+          </ul>
+          <p><strong>What I learned:</strong> the most useful test was the one where the tool and the estimator disagreed. Next
+          time I'd run it first.</p>
+          </div>
+              
+              
+              
+              
+              
+            </section>
+        </div>
+      </div>
+      <nav class="cs-next wrap" aria-label="Next project">
+        <a href="/work/hopewell-quotation-tool/"><span>Next project</span><strong>Hopewell Quotation Tool</strong></a>
+        <h2>More UX case studies</h2>
+        <ul><li><a href="/work/decathlon-marketplace/">Decathlon Marketplace</a></li><li><a href="/work/shipping-abandonment/">Decathlon Shipping Abandonment</a></li><li><a href="/work/hopewell/">Hopewell website and CMS</a></li><li><a href="/work/gift-card-wallet/">Decathlon Gift Card Wallet</a></li></ul>
+      </nav></main>
+  <footer id="site-footer" class="site-footer">
+      <div class="footer-inner">
+        <h2>Got a flow people keep abandoning? Let's look at it together.</h2>
+        <p class="footer-links">
+          <a class="button" href="mailto:jesslam.design@gmail.com">Email me</a>
+          <a href="https://www.linkedin.com/in/jessicalamdesign/" rel="noopener">LinkedIn</a>
+          <a href="/resume/">View résumé</a>
+          <a href="/resume.pdf" download="Jessica-Lam-Resume.pdf">Download résumé (PDF)</a>
+        </p>
+        <p class="fine">© 2026 Jessica Lam. Based in Hong Kong.</p>
+      </div></footer>
   <script src="/js/data.js"></script>
+  <script src="/js/pages.js"></script>
   <script src="/js/prototype.js"></script>
   <script src="/js/links.js"></script>
   <script src="/js/site.js"></script>

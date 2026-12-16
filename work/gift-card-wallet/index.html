@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>Decathlon Gift Card Wallet · Jessica Lam</title>
+  <title>Decathlon gift card wallet: app UX case study · Jessica Lam</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="After a site revamp, customers couldn&#x27;t find gift cards they&#x27;d paid for. I designed a wallet that shows every card&#x27;s balance, expiry and barcode. Card usage grew 180%.">
@@ -9,7 +9,7 @@
   <!-- How the page looks when its link is shared (LinkedIn, WhatsApp, Slack) -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Jessica Lam">
-  <meta property="og:title" content="Decathlon Gift Card Wallet · Jessica Lam">
+  <meta property="og:title" content="Decathlon gift card wallet: app UX case study · Jessica Lam">
   <meta property="og:description" content="After a site revamp, customers couldn&#x27;t find gift cards they&#x27;d paid for. I designed a wallet that shows every card&#x27;s balance, expiry and barcode. Card usage grew 180%.">
   <meta property="og:url" content="https://www.jessica.design/work/gift-card-wallet/">
   <meta property="og:image" content="https://www.jessica.design/images/projects/giftcard/08.jpg">
@@ -27,10 +27,128 @@
 </head>
 <body data-page="case">
   <!-- This page is filled in from js/data.js, using the folder name as the project's "slug". -->
-  <header id="site-header" class="site-header"></header>
-  <main id="main"></main>
-  <footer id="site-footer" class="site-footer"></footer>
+  <header id="site-header" class="site-header">
+      <a class="skip" href="#main">Skip to content</a>
+      <a class="brand logo" href="/" aria-label="Jessica Lam, home"><span class="logo-first" aria-hidden="true"><span>J</span><span>e</span><span>s</span><span>s</span><span>i</span><span>c</span><span>a</span></span><span class="logo-last" aria-hidden="true"><span class="logo-en">Lam</span><span class="logo-zh">林</span></span></a>
+      <nav aria-label="Main">
+        <a href="/work/" aria-current="true">Case studies</a>
+        <a href="/process/">How I work</a>
+        <a href="/contact/">Contact</a>
+        <a href="/resume/">Résumé</a>
+      </nav></header>
+  <main id="main">
+      <header class="cs-head wrap">
+        <p class="cs-client">Decathlon APAC, 2024</p>
+        <h1>Decathlon Gift Card Wallet</h1>
+        <p class="cs-summary">After a site revamp, customers couldn't find gift cards they'd paid for. I designed a wallet that shows every card's balance, expiry and barcode. Card usage grew 180%.</p>
+        <dl class="cs-meta"><div><dt>Role</dt><dd>Sole UX designer</dd></div><div><dt>Platform</dt><dd>Website, and the app's web view</dd></div><div><dt>Tools</dt><dd>Figma, Medallia, Google Docs</dd></div><div><dt>Duration</dt><dd>2 months</dd></div></dl>
+      </header>
+      <div class="cs-cover wrap"><button type="button" class="shot" data-zoom data-caption="Gift Card Wallet on phone, tablet and desktop" aria-label="Enlarge: Gift Card Wallet on phone, tablet and desktop">
+      <img src="/images/projects/giftcard/08.jpg" alt="Gift Card Wallet on phone, tablet and desktop" loading="lazy" decoding="async"></button></div>
+      <section class="cs-outcomes wrap" aria-label="Outcomes"><h2 class="sr-only">Outcomes</h2><div class="metrics"><div class="metric"><span class="metric-value" data-i="0">+180%</span><span class="metric-label">gift cards used</span></div><div class="metric"><span class="metric-value" data-i="1">+26.8%</span><span class="metric-label">weekly gift card spend</span></div><div class="metric"><span class="metric-value" data-i="2">+498%</span><span class="metric-label">refunded cards used in store</span></div><div class="metric"><span class="metric-value" data-i="3">76%</span><span class="metric-label">of gift card use happens in store, so the barcode had to be one tap away</span></div></div></section>
+      <section class="cs-owned wrap" aria-labelledby="owned-h"><h2 id="owned-h">What I owned</h2>
+        <dl><div><dt>Took the initiative</dt><dd>I ran an affinity mapping session with the business team, so we agreed on what the wallet had to cover before I designed it.</dd></div><div><dt>Studied the evidence</dt><dd>Qualitative: four card types, which all needed a number, balance and expiry. Quantitative: 76% of gift card use happens in store.</dd></div><div><dt>Made the decision</dt><dd>I built the card screen around the barcode, for scanning at the till, and designed the empty and error states too.</dd></div></dl></section>
+      <div class="cs-body wrap">
+        <nav class="cs-toc" aria-label="On this page"><ol><li><a href="#problem">The problem</a></li><li><a href="#research">Research</a></li><li><a href="#flow">User flow</a></li><li><a href="#prototype">Try the prototype</a></li><li><a href="#design">Design</a></li><li><a href="#results">Results</a></li></ol>
+          <div class="cs-progress" aria-hidden="true"><span></span></div></nav>
+        <div class="cs-sections">
+          
+            <section id="problem" class="cs-section">
+              <h2>The problem</h2>
+              <div class="prose"><p>After the APAC website revamp, the wallet only listed cards bought with membership points.
+          Gift cards bought in store, refunds and B2B cards disappeared from customers' accounts, and
+          support inquiries piled up.</p></div>
+              
+              
+              
+              
+              
+              <div class="shots shots-1"><button type="button" class="shot" data-zoom data-caption="The wallet before the redesign" aria-label="Enlarge: The wallet before the redesign">
+      <img src="/images/projects/giftcard/02.png" alt="The wallet before the redesign" loading="lazy" decoding="async"></button></div>
+            </section>
+            <section id="research" class="cs-section">
+              <h2>Research</h2>
+              <div class="prose"><p>I ran an affinity mapping session with the business team and found four card types: commercial
+          gestures, cards bought in store, membership rewards, and B2B. Every card needed the same three
+          things on screen: <strong>number, balance and expiry</strong>.</p></div>
+              
+              <ul class="stickies" aria-label="What we heard"><li>“Where did my refund card go?”</li><li>“How much is left on this?”</li><li>“Does it still work?”</li></ul>
+              
+              
+              
+              <div class="shots shots-3"><button type="button" class="shot" data-zoom data-caption="Four types of gift card" aria-label="Enlarge: Four types of gift card">
+      <img src="/images/projects/giftcard/03.png" alt="Four types of gift card" loading="lazy" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="Information architecture" aria-label="Enlarge: Information architecture">
+      <img src="/images/projects/giftcard/04.png" alt="Information architecture" loading="eager" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="Flow mapping" aria-label="Enlarge: Flow mapping">
+      <img src="/images/projects/giftcard/05.png" alt="Flow mapping" loading="eager" decoding="async"></button></div>
+            </section>
+            <section id="flow" class="cs-section">
+              <h2>User flow</h2>
+              <div class="prose"><p>Click a step to open that screen in the prototype below.</p></div>
+              
+              
+              <div class="flow-host" id="flow-gift-card-wallet"></div>
+              
+              
+              
+            </section>
+            <section id="prototype" class="cs-section">
+              <h2>Try the prototype</h2>
+              <div class="prose"><p>Tap through the wallet the way a customer would. Use the buttons to see the empty and error
+          states I designed for, because a wallet with nothing in it still has to make sense.</p></div>
+              
+              
+              
+              <div class="cs-proto" id="cs-proto"></div>
+              
+              
+            </section>
+            <section id="design" class="cs-section">
+              <h2>Design</h2>
+              <div class="prose"><p>The work followed Decathlon's design system closely, so I went straight to hi-fi: active cards
+          first, redeemed and expired cards below, and a detail screen built around the barcode for
+          scanning at the till.</p></div>
+              
+              
+              
+              
+              
+              <div class="shots shots-3"><button type="button" class="shot" data-zoom data-caption="Wallet screens and states" aria-label="Enlarge: Wallet screens and states">
+      <img src="/images/projects/giftcard/06.png" alt="Wallet screens and states" loading="lazy" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="Desktop wallet" aria-label="Enlarge: Desktop wallet">
+      <img src="/images/projects/giftcard/07.png" alt="Desktop wallet" loading="eager" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="Annotated flow" aria-label="Enlarge: Annotated flow">
+      <img src="/images/projects/giftcard/09.png" alt="Annotated flow" loading="eager" decoding="async"></button></div>
+            </section>
+            <section id="results" class="cs-section">
+              <h2>Results</h2>
+              <div class="prose"><p>After UAT, the wallet launched on Android on 22 October and on iOS on 23 October. In the first weeks,
+          weekly gift card spend rose 26.8%, the number of cards used rose 180%, and refunded cards used in
+          store rose 498%. Gift card inquiries to customer service went down.</p></div>
+              
+              
+              
+              
+              
+              
+            </section>
+        </div>
+      </div>
+      <nav class="cs-next wrap" aria-label="Next project">
+        <a href="/work/hopewell-calculators/"><span>Next project</span><strong>Hopewell Sheet Calculators</strong></a>
+        <h2>More UX case studies</h2>
+        <ul><li><a href="/work/decathlon-marketplace/">Decathlon Marketplace</a></li><li><a href="/work/shipping-abandonment/">Decathlon Shipping Abandonment</a></li><li><a href="/work/hopewell/">Hopewell website and CMS</a></li><li><a href="/work/hopewell-quotation-tool/">Hopewell Quotation Tool</a></li></ul>
+      </nav></main>
+  <footer id="site-footer" class="site-footer">
+      <div class="footer-inner">
+        <h2>Got a flow people keep abandoning? Let's look at it together.</h2>
+        <p class="footer-links">
+          <a class="button" href="mailto:jesslam.design@gmail.com">Email me</a>
+          <a href="https://www.linkedin.com/in/jessicalamdesign/" rel="noopener">LinkedIn</a>
+          <a href="/resume/">View résumé</a>
+          <a href="/resume.pdf" download="Jessica-Lam-Resume.pdf">Download résumé (PDF)</a>
+        </p>
+        <p class="fine">© 2026 Jessica Lam. Based in Hong Kong.</p>
+      </div></footer>
   <script src="/js/data.js"></script>
+  <script src="/js/pages.js"></script>
   <script src="/js/prototype.js"></script>
   <script src="/js/links.js"></script>
   <script src="/js/site.js"></script>

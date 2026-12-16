@@ -5,11 +5,12 @@
 (function () {
   const S = window.SITE;
   const P = window.PROJECTS.filter((p) => !p.hidden); // projects marked "hidden" in data.js stay off the home page
+  const { fill } = window.Pages;
   const $ = (s, el = document) => el.querySelector(s);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-  $("#hero-intro").innerHTML = S.heroIntro;
+  fill($("#hero-intro"), S.heroIntro);
   $("#year").textContent = new Date().getFullYear();
 
   /* ---------- Top bar: underline the section you're in ---------- */
@@ -195,19 +196,7 @@
   if (sp) {
     $("#special-h").textContent = sp.title;
     $("#special-intro").textContent = sp.intro;
-    const links = (slugs) => slugs.map((slug) => window.PROJECTS.find((p) => p.slug === slug)).filter(Boolean)
-      .map((p) => `<a href="/work/${p.slug}/">${esc(p.title)}</a>`).join("");
-    $("#special-rows").innerHTML = sp.rows.map((r) => `<li>
-      <div class="menu-item">
-        <h3>${esc(r.item)}</h3>
-        <p><strong>${esc(sp.usualLabel)}</strong> ${esc(r.usual)}</p>
-        <p class="menu-skills">${esc(r.skills)}</p>
-      </div>
-      <div class="menu-proof">
-        <p class="menu-figure">${esc(r.figure).replace("→", '<span aria-hidden="true">→</span><span class="sr-only">to</span>')}</p>
-        <p>${esc(r.label)}</p>
-        <p class="menu-links">${links(r.links)}</p>
-      </div></li>`).join("");
+    fill($("#special-rows"), Pages.specialRows());
     // "Order this set": a stamp lands on the board, then you're taken to the counter to get in touch.
     const stamp = $("#stamp");
     $("#order-set").addEventListener("click", () => {
@@ -270,8 +259,8 @@
   lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
 
   /* ---------- 5. Counter ---------- */
-  $("#about-body").innerHTML = S.about;
-  $("#tools").innerHTML = S.tools.map((t) => `<li>${esc(t)}</li>`).join("");
+  fill($("#about-body"), S.about);
+  fill($("#tools"), Pages.tools());
   // Long lists start short, with a "View more" button. Change TOOLS_SHOWN to show more or fewer at first.
   const TOOLS_SHOWN = 5, toolsMore = $("#tools-more"), extraTools = [...$("#tools").children].slice(TOOLS_SHOWN);
   const showTools = (open) => {

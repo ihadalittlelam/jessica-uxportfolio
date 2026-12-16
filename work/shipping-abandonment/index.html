@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>Decathlon Shipping Abandonment · Jessica Lam</title>
+  <title>Decathlon shipping and checkout UX case study · Jessica Lam</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Hong Kong shoppers were leaving at the shipping step, where delivery fees and options first appeared. I moved that information to the product page. Add-to-cart rose 6%, the drop-off didn&#x27;t move, and the test showed us why to launch anyway.">
@@ -9,7 +9,7 @@
   <!-- How the page looks when its link is shared (LinkedIn, WhatsApp, Slack) -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Jessica Lam">
-  <meta property="og:title" content="Decathlon Shipping Abandonment · Jessica Lam">
+  <meta property="og:title" content="Decathlon shipping and checkout UX case study · Jessica Lam">
   <meta property="og:description" content="Hong Kong shoppers were leaving at the shipping step, where delivery fees and options first appeared. I moved that information to the product page. Add-to-cart rose 6%, the drop-off didn&#x27;t move, and the test showed us why to launch anyway.">
   <meta property="og:url" content="https://www.jessica.design/work/shipping-abandonment/">
   <meta property="og:image" content="https://www.jessica.design/images/projects/shipping/01.jpg">
@@ -27,10 +27,206 @@
 </head>
 <body data-page="case">
   <!-- This page is filled in from js/data.js, using the folder name as the project's "slug". -->
-  <header id="site-header" class="site-header"></header>
-  <main id="main"></main>
-  <footer id="site-footer" class="site-footer"></footer>
+  <header id="site-header" class="site-header">
+      <a class="skip" href="#main">Skip to content</a>
+      <a class="brand logo" href="/" aria-label="Jessica Lam, home"><span class="logo-first" aria-hidden="true"><span>J</span><span>e</span><span>s</span><span>s</span><span>i</span><span>c</span><span>a</span></span><span class="logo-last" aria-hidden="true"><span class="logo-en">Lam</span><span class="logo-zh">林</span></span></a>
+      <nav aria-label="Main">
+        <a href="/work/" aria-current="true">Case studies</a>
+        <a href="/process/">How I work</a>
+        <a href="/contact/">Contact</a>
+        <a href="/resume/">Résumé</a>
+      </nav></header>
+  <main id="main">
+      <header class="cs-head wrap">
+        <p class="cs-client">Decathlon Hong Kong, 2023</p>
+        <h1>Decathlon Shipping Abandonment</h1>
+        <p class="cs-summary">Hong Kong shoppers were leaving at the shipping step, where delivery fees and options first appeared. I moved that information to the product page. Add-to-cart rose 6%, the drop-off didn't move, and the test showed us why to launch anyway.</p>
+        <dl class="cs-meta"><div><dt>Role</dt><dd>Sole UX researcher and designer</dd></div><div><dt>Platform</dt><dd>Website, desktop and mobile</dd></div><div><dt>Tools</dt><dd>Figma, Contentsquare, GA4, Baymard Insights</dd></div><div><dt>Duration</dt><dd>4+ months</dd></div></dl>
+      </header>
+      <div class="cs-cover wrap"><button type="button" class="shot" data-zoom data-caption="Mobile cart, store finder and product page with delivery options, dates and fees" aria-label="Enlarge: Mobile cart, store finder and product page with delivery options, dates and fees">
+      <img src="/images/projects/shipping/01.jpg" alt="Mobile cart, store finder and product page with delivery options, dates and fees" loading="lazy" decoding="async"></button></div>
+      <section class="cs-outcomes wrap" aria-label="Outcomes"><h2 class="sr-only">Outcomes</h2><div class="metrics"><div class="metric"><span class="metric-value" data-i="0">43%</span><span class="metric-label">of Hong Kong shoppers dropped out at the shipping step when I started</span></div><div class="metric"><span class="metric-value" data-i="1">+6.05%</span><span class="metric-label">cart-to-detail rate in the A/B test, statistically significant</span></div><div class="metric"><span class="metric-value" data-i="2">1.35%</span><span class="metric-label">overall conversion in both versions: more carts, but not more orders</span></div><div class="metric"><span class="metric-value" data-i="3">1,000+</span><span class="metric-label">customer reviews analysed</span></div></div></section>
+      <section class="cs-owned wrap" aria-labelledby="owned-h"><h2 id="owned-h">What I owned</h2>
+        <dl><div><dt>Took the initiative</dt><dd>I compared Hong Kong with other countries and traced the gap to one step: 43% of shoppers left at shipping, against about 17% elsewhere.</dd></div><div><dt>Studied the evidence</dt><dd>Qualitative: six months of customer reviews and session replays. Quantitative: GA4, an A/B test and heatmaps.</dd></div><div><dt>Made the decision</dt><dd>I moved delivery details three steps earlier. The A/B test covered the product page only, so we could see what that one change did.</dd></div></dl></section>
+      <div class="cs-body wrap">
+        <nav class="cs-toc" aria-label="On this page"><ol><li><a href="#problem">The problem</a></li><li><a href="#research">Research</a></li><li><a href="#hypothesis">The hypothesis</a></li><li><a href="#flow">User flow</a></li><li><a href="#prototype">Try the A/B test</a></li><li><a href="#design">Design decisions</a></li><li><a href="#results">Results</a></li><li><a href="#behaviour">What the heatmaps showed</a></li><li><a href="#next">The decision, and what's next</a></li></ol>
+          <div class="cs-progress" aria-hidden="true"><span></span></div></nav>
+        <div class="cs-sections">
+          
+            <section id="problem" class="cs-section">
+              <h2>The problem</h2>
+              <div class="prose"><p>Shipping was the second-biggest drop-off in checkout: 43% in Hong Kong, against about 17% in other
+          Decathlon countries.</p>
+          <p>The product page showed a free-delivery threshold and, at best, an earliest delivery date. The full
+          picture, <strong>which options you had and what each one cost</strong>, waited until the shipping step.
+          By then shoppers had already chosen a size, filled a cart and logged in.</p></div>
+              
+              
+              
+              
+              
+              <div class="shots shots-1"><button type="button" class="shot" data-zoom data-caption="The original product page: an earliest date and a free-delivery threshold, but no delivery options or fees" aria-label="Enlarge: The original product page: an earliest date and a free-delivery threshold, but no delivery options or fees">
+      <img src="/images/projects/shipping/23.png" alt="The original product page: an earliest date and a free-delivery threshold, but no delivery options or fees" loading="lazy" decoding="async"></button></div>
+            </section>
+            <section id="research" class="cs-section">
+              <h2>Research</h2>
+              <div class="prose"><p>I read six months of customer reviews, watched sessions in Contentsquare and compared Hong Kong with other
+          countries in GA4. Reviews kept returning to the same gaps: when it will arrive, what it will cost, and
+          whether the option they were promised is really available.</p>
+          <p>Outside research agreed. In Baymard's 2022 survey of US shoppers, 48% gave extra costs as a reason for
+          abandoning a checkout, and 22% said delivery was too slow.</p>
+          <p>Others were already answering these questions earlier. Decathlon Germany and Poland showed delivery times
+          and fees on the product page. Home Depot, Office Depot, HKTVmall and Zalando showed them in the cart.</p></div>
+              
+              <ul class="stickies" aria-label="What we heard"><li>“e-shopping would be better if a definite delivery time would be advised at time of order confirmation.”</li><li>“Stated delivery Friday the following day. Product did not arrive until Monday.”</li><li>“After I've chosen products over the required value, the website said they cannot provide that delivery method.”</li></ul>
+              
+              
+              
+              <div class="shots shots-3"><button type="button" class="shot" data-zoom data-caption="Decathlon Germany and Poland: delivery times and fees on the product page" aria-label="Enlarge: Decathlon Germany and Poland: delivery times and fees on the product page">
+      <img src="/images/projects/shipping/20.png" alt="Decathlon Germany and Poland: delivery times and fees on the product page" loading="lazy" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="Baymard survey: reasons for abandoning a checkout" aria-label="Enlarge: Baymard survey: reasons for abandoning a checkout">
+      <img src="/images/projects/shipping/06.png" alt="Baymard survey: reasons for abandoning a checkout" loading="eager" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="SaleCycle chart: what online shoppers want most from delivery" aria-label="Enlarge: SaleCycle chart: what online shoppers want most from delivery">
+      <img src="/images/projects/shipping/07.png" alt="SaleCycle chart: what online shoppers want most from delivery" loading="eager" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="Home Depot: delivery options for each item in the cart" aria-label="Enlarge: Home Depot: delivery options for each item in the cart">
+      <img src="/images/projects/shipping/08.png" alt="Home Depot: delivery options for each item in the cart" loading="eager" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="HKTVmall: cart split by delivery, with the amount left to reach free shipping" aria-label="Enlarge: HKTVmall: cart split by delivery, with the amount left to reach free shipping">
+      <img src="/images/projects/shipping/10.png" alt="HKTVmall: cart split by delivery, with the amount left to reach free shipping" loading="eager" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="Zalando: estimated delivery dates in the bag" aria-label="Enlarge: Zalando: estimated delivery dates in the bag">
+      <img src="/images/projects/shipping/11.png" alt="Zalando: estimated delivery dates in the bag" loading="eager" decoding="async"></button></div>
+            </section>
+            <section id="hypothesis" class="cs-section">
+              <h2>The hypothesis</h2>
+              <div class="prose"><p>If shoppers see delivery options, dates and fees <strong>before they add to cart</strong>, fewer will
+          leave at the shipping step, because nothing there will surprise them.</p>
+          <p>Shipping abandonment was the primary measure. Cart-to-detail
+          (product views that lead to an add to cart) and buy-to-detail (product views that lead to a purchase)
+          were the secondary ones.</p></div>
+              
+              
+              
+              
+              
+              
+            </section>
+            <section id="flow" class="cs-section">
+              <h2>User flow</h2>
+              <div class="prose"><p>I mapped what each step should tell people, then moved delivery information up to the product page,
+          three steps earlier. Highlighted steps are the ones I redesigned. The A/B test covered the product page only,
+          so we could see what that one change did. Click the product page step to open it in the prototype.</p></div>
+              
+              
+              <div class="flow-host" id="flow-shipping-abandonment"></div>
+              
+              
+              
+            </section>
+            <section id="prototype" class="cs-section">
+              <h2>Try the A/B test</h2>
+              <div class="prose"><p>These are the mobile screens from the test. <strong>Tap the size menu</strong> to change size and watch the
+          delivery block respond to stock. Use <strong>Show the original</strong> to see what the other half of shoppers saw.</p></div>
+              
+              
+              
+              <div class="cs-proto" id="cs-proto"></div>
+              
+              
+            </section>
+            <section id="design" class="cs-section">
+              <h2>Design decisions</h2>
+              <div class="prose"><ul>
+            <li><strong>Three options, one glance.</strong> Click &amp; Collect, pick-up points and home delivery each show a
+              fee, and the two delivery options show a date range.</li>
+            <li><strong>Delivery before description.</strong> On mobile the block would have fallen below the fold, so the
+              product description moved down to make room for it.</li>
+            <li><strong>Honest in every state.</strong> Dates change when an item ships from overseas, fees switch to FREE
+              once the price passes the threshold, and sold-out options say so before anyone reaches checkout.</li>
+          </ul></div>
+              
+              
+              
+              
+              
+              <div class="shots shots-3"><button type="button" class="shot" data-zoom data-caption="Content map: what each step of the journey should tell shoppers" aria-label="Enlarge: Content map: what each step of the journey should tell shoppers">
+      <img src="/images/projects/shipping/12.png" alt="Content map: what each step of the journey should tell shoppers" loading="lazy" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="Mid-fi product page on desktop and mobile" aria-label="Enlarge: Mid-fi product page on desktop and mobile">
+      <img src="/images/projects/shipping/13.png" alt="Mid-fi product page on desktop and mobile" loading="eager" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="Mid-fi product page for marketplace sellers" aria-label="Enlarge: Mid-fi product page for marketplace sellers">
+      <img src="/images/projects/shipping/14.png" alt="Mid-fi product page for marketplace sellers" loading="eager" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="Redesigned desktop product page with the delivery block under Add to cart" aria-label="Enlarge: Redesigned desktop product page with the delivery block under Add to cart">
+      <img src="/images/projects/shipping/24.png" alt="Redesigned desktop product page with the delivery block under Add to cart" loading="eager" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="Four delivery states: standard, overseas, unavailable and free" aria-label="Enlarge: Four delivery states: standard, overseas, unavailable and free">
+      <img src="/images/projects/shipping/19.png" alt="Four delivery states: standard, overseas, unavailable and free" loading="eager" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="Desktop product and cart pages" aria-label="Enlarge: Desktop product and cart pages">
+      <img src="/images/projects/shipping/16.jpg" alt="Desktop product and cart pages" loading="eager" decoding="async"></button></div>
+            </section>
+            <section id="results" class="cs-section">
+              <h2>Results</h2>
+              <div class="prose"><p>We split product page visitors 50/50 for three weeks, from 31 January to 21 February 2023.
+          <strong>The hypothesis didn't hold.</strong> Shipping abandonment improved for two weeks, then reversed from
+          13 February, and ended with no significant difference.</p>
+          <p>The gain came higher up: significantly more product views turned into an add to cart. But slightly more
+          people then dropped out at login, shipping and payment, so overall conversion stayed level.</p></div>
+              <table class="compare">
+          <caption>A/B test results, 31 January to 21 February 2023</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Original</th><th scope="col">Redesign</th><th scope="col">Verdict</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Shipping abandonment (primary)</th><td>32.30%</td><td>33.57%</td><td>No significant change</td></tr>
+            <tr><th scope="row">Cart-to-detail</th><td>6.18%</td><td>6.55%</td><td>Up 6.05%, significant</td></tr>
+            <tr><th scope="row">Buy-to-detail</th><td>0.88%</td><td>0.83%</td><td>Down 5.84%</td></tr>
+            <tr><th scope="row">Overall conversion</th><td>1.35%</td><td>1.35%</td><td>Level</td></tr>
+          </tbody></table>
+          <p class="diagram-note">These rates cover product page visitors during the test, so they aren't directly comparable with the 43% at the top of the page.</p>
+              
+              
+              
+              
+              
+            </section>
+            <section id="behaviour" class="cs-section">
+              <h2>What the heatmaps showed</h2>
+              <div class="prose"><p>The numbers said what happened. Contentsquare helped explain how people used the block.</p>
+          <ul>
+            <li><strong>Desktop saw it, mobile often didn't.</strong> 96% of desktop visitors had the delivery options on
+              screen, against about 60% on mobile, even after I moved the block up.</li>
+            <li><strong>It looked tappable.</strong> Few people tapped the rows, but those who did tapped two or three times.
+              They seemed to expect to choose an option or see more detail.</li>
+            <li><strong>It overshadowed another feature.</strong> On desktop, clicks on "Check stock in-store" fell from
+              12% to 1.68%, and express checkout orders fell 13%.</li>
+          </ul></div>
+              
+              
+              
+              
+              
+              <div class="shots shots-2"><button type="button" class="shot" data-zoom data-caption="Mobile exposure heatmap: about 60% of visitors saw the delivery options" aria-label="Enlarge: Mobile exposure heatmap: about 60% of visitors saw the delivery options">
+      <img src="/images/projects/shipping/21.png" alt="Mobile exposure heatmap: about 60% of visitors saw the delivery options" loading="lazy" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="Mobile tap heatmap: people who tapped a delivery row did so two or three times" aria-label="Enlarge: Mobile tap heatmap: people who tapped a delivery row did so two or three times">
+      <img src="/images/projects/shipping/22.png" alt="Mobile tap heatmap: people who tapped a delivery row did so two or three times" loading="eager" decoding="async"></button></div>
+            </section>
+            <section id="next" class="cs-section">
+              <h2>The decision, and what's next</h2>
+              <div class="prose"><p>The block did its job at the moment people decide to buy, and overall conversion didn't suffer. So we chose to
+          <strong>launch it to everyone</strong>, and to fix the "Check stock in-store" button in the next version.</p>
+          <p>If I ran it again, I'd make the delivery rows open into more detail, since people were already tapping them.
+          I'd also test the cart and shipping step on their own. The product page could set expectations, but it couldn't fix
+          the steps where people were actually leaving.</p></div>
+              
+              
+              
+              
+              
+              
+            </section>
+        </div>
+      </div>
+      <nav class="cs-next wrap" aria-label="Next project">
+        <a href="/work/hopewell/"><span>Next project</span><strong>Hopewell website and CMS</strong></a>
+        <h2>More UX case studies</h2>
+        <ul><li><a href="/work/decathlon-marketplace/">Decathlon Marketplace</a></li><li><a href="/work/gift-card-wallet/">Decathlon Gift Card Wallet</a></li><li><a href="/work/hopewell-calculators/">Hopewell Sheet Calculators</a></li><li><a href="/work/hopewell-quotation-tool/">Hopewell Quotation Tool</a></li></ul>
+      </nav></main>
+  <footer id="site-footer" class="site-footer">
+      <div class="footer-inner">
+        <h2>Got a flow people keep abandoning? Let's look at it together.</h2>
+        <p class="footer-links">
+          <a class="button" href="mailto:jesslam.design@gmail.com">Email me</a>
+          <a href="https://www.linkedin.com/in/jessicalamdesign/" rel="noopener">LinkedIn</a>
+          <a href="/resume/">View résumé</a>
+          <a href="/resume.pdf" download="Jessica-Lam-Resume.pdf">Download résumé (PDF)</a>
+        </p>
+        <p class="fine">© 2026 Jessica Lam. Based in Hong Kong.</p>
+      </div></footer>
   <script src="/js/data.js"></script>
+  <script src="/js/pages.js"></script>
   <script src="/js/prototype.js"></script>
   <script src="/js/links.js"></script>
   <script src="/js/site.js"></script>

@@ -174,6 +174,7 @@ window.PROJECTS = [
   {
     slug: "decathlon-marketplace",
     title: "Decathlon Marketplace",
+    seoTitle: "Decathlon Marketplace: e-commerce UX case study",
     client: "Decathlon Hong Kong",
     year: "2024",
     tags: ["Research", "E-commerce", "Web + App", "A/B tested", "Prototype"],
@@ -239,6 +240,7 @@ window.PROJECTS = [
   {
     slug: "shipping-abandonment",
     title: "Decathlon Shipping Abandonment",
+    seoTitle: "Decathlon shipping and checkout UX case study",
     client: "Decathlon Hong Kong",
     year: "2023",
     tags: ["Research", "Checkout", "Web + App", "A/B tested", "Prototype"],
@@ -348,6 +350,7 @@ window.PROJECTS = [
   {
     slug: "hopewell",
     title: "Hopewell website and CMS",
+    seoTitle: "Hopewell website and CMS: UX case study",
     client: "Hopewell Plastic LLC",
     year: "2026",
     tags: ["Research", "Web + CMS", "Construction", "Built in code", "Prototype"],
@@ -458,6 +461,7 @@ window.PROJECTS = [
   {
     slug: "gift-card-wallet",
     title: "Decathlon Gift Card Wallet",
+    seoTitle: "Decathlon gift card wallet: app UX case study",
     client: "Decathlon APAC",
     year: "2024",
     tags: ["App", "E-commerce", "Prototype", "Shipped"],
@@ -518,6 +522,7 @@ window.PROJECTS = [
   {
     slug: "hopewell-calculators",
     title: "Hopewell Sheet Calculators",
+    seoTitle: "Hopewell calculators: internal tool UX case study",
     client: "Hopewell Plastic LLC",
     year: "2026",
     tags: ["Design thinking", "Internal tool", "Construction", "Designed and built"],
@@ -598,6 +603,7 @@ window.PROJECTS = [
   {
     slug: "hopewell-quotation-tool",
     title: "Hopewell Quotation Tool",
+    seoTitle: "Hopewell quotation tool: UX case study",
     client: "Hopewell Plastic LLC",
     year: "2026",
     tags: ["Design thinking", "Internal tool", "Construction", "Designed and built"],
@@ -706,6 +712,7 @@ window.PROJECTS = [
     slug: "italian-tomato",
     hidden: true, // off the home page, but its link still works
     title: "Italian Tomato",
+    seoTitle: "Italian Tomato: cake ordering UX case study",
     client: "Italian Tomato",
     year: "2022",
     tags: ["End-to-end", "Food & beverage", "Web + App", "Prototype"],
@@ -762,6 +769,7 @@ window.PROJECTS = [
     slug: "kollabo",
     hidden: true, // off the home page, but its link still works
     title: "Kollabo",
+    seoTitle: "Kollabo: restaurant website UX case study",
     client: "Epicurean Group",
     year: "2022",
     tags: ["End-to-end", "Food & beverage", "Responsive web", "Prototype"],

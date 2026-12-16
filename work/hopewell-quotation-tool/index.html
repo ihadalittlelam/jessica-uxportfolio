@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>Hopewell Quotation Tool · Jessica Lam</title>
+  <title>Hopewell quotation tool: UX case study · Jessica Lam</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="My calculators gave Hopewell&#x27;s team a total in about an hour. But that total still had to become a quotation, typed up by hand in Excel, Illustrator or Adobe Sign. I designed and built one tool that turns it into a finished PDF.">
@@ -9,7 +9,7 @@
   <!-- How the page looks when its link is shared (LinkedIn, WhatsApp, Slack) -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Jessica Lam">
-  <meta property="og:title" content="Hopewell Quotation Tool · Jessica Lam">
+  <meta property="og:title" content="Hopewell quotation tool: UX case study · Jessica Lam">
   <meta property="og:description" content="My calculators gave Hopewell&#x27;s team a total in about an hour. But that total still had to become a quotation, typed up by hand in Excel, Illustrator or Adobe Sign. I designed and built one tool that turns it into a finished PDF.">
   <meta property="og:url" content="https://www.jessica.design/work/hopewell-quotation-tool/">
   <meta property="og:image" content="https://www.jessica.design/images/projects/hopewell-quotation-tool/01.png">
@@ -27,10 +27,158 @@
 </head>
 <body data-page="case">
   <!-- This page is filled in from js/data.js, using the folder name as the project's "slug". -->
-  <header id="site-header" class="site-header"></header>
-  <main id="main"></main>
-  <footer id="site-footer" class="site-footer"></footer>
+  <header id="site-header" class="site-header">
+      <a class="skip" href="#main">Skip to content</a>
+      <a class="brand logo" href="/" aria-label="Jessica Lam, home"><span class="logo-first" aria-hidden="true"><span>J</span><span>e</span><span>s</span><span>s</span><span>i</span><span>c</span><span>a</span></span><span class="logo-last" aria-hidden="true"><span class="logo-en">Lam</span><span class="logo-zh">林</span></span></a>
+      <nav aria-label="Main">
+        <a href="/work/" aria-current="true">Case studies</a>
+        <a href="/process/">How I work</a>
+        <a href="/contact/">Contact</a>
+        <a href="/resume/">Résumé</a>
+      </nav></header>
+  <main id="main">
+      <header class="cs-head wrap">
+        <p class="cs-client">Hopewell Plastic LLC, 2026</p>
+        <h1>Hopewell Quotation Tool</h1>
+        <p class="cs-summary">My calculators gave Hopewell's team a total in about an hour. But that total still had to become a quotation, typed up by hand in Excel, Illustrator or Adobe Sign. I designed and built one tool that turns it into a finished PDF.</p>
+        <dl class="cs-meta"><div><dt>Role</dt><dd>UX research, design and build</dd></div><div><dt>Platform</dt><dd>Internal web tool, desktop</dd></div><div><dt>Tools</dt><dd>Claude Code, HTML, JavaScript, PHP</dd></div><div><dt>Users</dt><dd>The people who price and send quotations</dd></div></dl>
+      </header>
+      <div class="cs-cover wrap"><button type="button" class="shot" data-zoom data-caption="A search for a saved client beside a finished quotation" aria-label="Enlarge: A search for a saved client beside a finished quotation">
+      <img src="/images/projects/hopewell-quotation-tool/01.png" alt="A search for a saved client beside a finished quotation" loading="lazy" decoding="async"></button></div>
+      <section class="cs-outcomes wrap" aria-label="Outcomes"><h2 class="sr-only">Outcomes</h2><div class="metrics"><div class="metric"><span class="metric-value" data-i="0">2</span><span class="metric-label">steps from tender to quotation: the calculators, then this tool</span></div><div class="metric"><span class="metric-value" data-i="1">1 hour</span><span class="metric-label">on average for a tender of 10 to 20 cubicles, using both. This is the team's estimate</span></div><div class="metric"><span class="metric-value" data-i="2">3</span><span class="metric-label">languages: English, Traditional Chinese and Simplified Chinese</span></div></div></section>
+      <section class="cs-owned wrap" aria-labelledby="owned-h"><h2 id="owned-h">What I owned</h2>
+        <dl><div><dt>Took the initiative</dt><dd>My calculators exposed the next slow step, so I designed and built a second tool to fix it.</dd></div><div><dt>Studied the evidence</dt><dd>I talked to the team and studied past quotations, to separate what changes on every job from what stays the same.</dd></div><div><dt>Made the decision</dt><dd>I let the tool suggest but never lock. Prices, terms and numbers fill themselves in, and people can change them.</dd></div></dl></section>
+      <div class="cs-body wrap">
+        <nav class="cs-toc" aria-label="On this page"><ol><li><a href="#problem">The problem</a></li><li><a href="#pain-points">Pain points</a></li><li><a href="#research">Research</a></li><li><a href="#design">Design thinking loop</a></li><li><a href="#results">Outcome</a></li></ol>
+          <div class="cs-progress" aria-hidden="true"><span></span></div></nav>
+        <div class="cs-sections">
+          
+            <section id="problem" class="cs-section">
+              <h2>The problem</h2>
+              <div class="prose"><p>I first built <a href="/work/hopewell-calculators/">two calculators</a> that work out how many laminate sheets a cubicle
+          or locker job needs. They sped up the maths, and exposed the next slow step.</p>
+          <p>The client never sees the maths. They see a quotation, and <strong>the team had three ways of making one: an Excel form, Adobe
+          Illustrator, or typing onto a PDF in Adobe Sign.</strong></p></div>
+              
+              
+              
+              
+              
+              
+            </section>
+            <section id="pain-points" class="cs-section">
+              <h2>Pain points</h2>
+              <div class="prose"><ul>
+            <li><strong>No standard format.</strong> Quotations looked different depending on who made them, and how.</li>
+            <li><strong>Fiddly to lay out.</strong> In Excel, everything had to be lined up by hand, with no spacing errors.</li>
+            <li><strong>Number mix-ups.</strong> Several salespeople share one number sequence. They went back and forth to find the last
+              one used, and mistakes slipped in.</li>
+            <li><strong>Wrong client details.</strong> Company names and addresses were typed each time, so they could be misspelt or
+              mismatched.</li>
+          </ul>
+          <p>A wrong sheet count costs material. <strong>A wrong quotation goes to the client with Hopewell's name on it.</strong></p></div>
+              
+              
+              
+              
+              
+              
+            </section>
+            <section id="research" class="cs-section">
+              <h2>Research</h2>
+              <div class="prose"><ul>
+            <li><strong>I started with the team.</strong> They had shown me how they price a job by hand. Their next step was to put the
+              total into a quotation, check it and send it to the client and architects.</li>
+            <li><strong>I looked at past quotations</strong> to separate what changes on every job from what stays the same.</li>
+            <li><strong>I found two kinds of quotation.</strong> Some clients need an itemised price. Others send their own tender document
+              and only need one total back. That total is what the calculators produce.</li>
+          </ul>
+          <p>Most of a quotation was already known before anyone started typing. So the tool should <strong>fill in what Hopewell knows, and
+          leave people to check what's new.</strong></p></div>
+              
+              
+              
+              
+              
+              
+            </section>
+            <section id="design" class="cs-section">
+              <h2>Design thinking loop</h2>
+              <div class="prose"><p>Three rules guided each round:</p>
+          <ul>
+            <li><strong>Type it once.</strong> If it's been on a quotation before, offer it again.</li>
+            <li><strong>Suggest, don't lock.</strong> Prices, terms and numbers fill themselves in, but people can change them. They know the
+              job better than the tool does.</li>
+            <li><strong>Keep the PDF as the file.</strong> The team already saves and sends PDFs. Drag one back in and it opens, ready
+              to revise.</li>
+          </ul></div>
+              <table class="compare">
+          <caption>What I learned, and what I changed</caption>
+          <thead><tr><th scope="col">What I learned</th><th scope="col">What I changed</th></tr></thead>
+          <tbody>
+            <tr><td>People had to look up the last quotation number</td><td>The next number fills itself in, shared by everyone</td></tr>
+            <tr><td>A revision is the same quotation, not a new one</td><td>It keeps its number and adds V2, with today's date</td></tr>
+            <tr><td>One company can have several contacts</td><td>Pick a client, and the address and latest contact fill in</td></tr>
+            <tr><td>Scope and remarks are similar on most projects</td><td>Save the wording as templates the whole team can use</td></tr>
+            <tr><td>Laminate prices sat in a separate PDF</td><td>Choose the sheet, and its list price fills in</td></tr>
+            <tr><td>Reopening a PDF brought back terms someone had deleted</td><td>Every term now returns exactly as it was sent</td></tr>
+          </tbody></table>
+          <p class="diagram-note">The screens below are from the real tool, with made-up clients and prices.</p>
+              
+              
+              
+              
+              <div class="shots shots-3"><button type="button" class="shot" data-zoom data-caption="The form on the left updates the quotation on the right" aria-label="Enlarge: The form on the left updates the quotation on the right">
+      <img src="/images/projects/hopewell-quotation-tool/02.png" alt="The form on the left updates the quotation on the right" loading="lazy" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="Typing part of a name suggests saved clients" aria-label="Enlarge: Typing part of a name suggests saved clients">
+      <img src="/images/projects/hopewell-quotation-tool/03.png" alt="Typing part of a name suggests saved clients" loading="eager" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="A revised quotation keeps its number and becomes V2" aria-label="Enlarge: A revised quotation keeps its number and becomes V2">
+      <img src="/images/projects/hopewell-quotation-tool/04.png" alt="A revised quotation keeps its number and becomes V2" loading="eager" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="The return slip, for clients who only need one total" aria-label="Enlarge: The return slip, for clients who only need one total">
+      <img src="/images/projects/hopewell-quotation-tool/05.png" alt="The return slip, for clients who only need one total" loading="eager" decoding="async"></button></div>
+            </section>
+            <section id="results" class="cs-section">
+              <h2>Outcome</h2>
+              <div class="prose"><p><strong>The whole team can now make quotations in one tool, in one standard format.</strong> With the calculators, they say a tender of
+          10 to 20 cubicles takes about an hour on average, down from a day or two. That's their own estimate.</p></div>
+              <table class="compare">
+          <caption>Making a quotation, before and after</caption>
+          <thead><tr><th scope="col">Part of the job</th><th scope="col">Before</th><th scope="col">With the tool</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Format</th><td>Excel, Illustrator or Adobe Sign</td><td>One standard format for everyone</td></tr>
+            <tr><th scope="row">Layout</th><td>Lined up by hand</td><td>Lines itself up as you type</td></tr>
+            <tr><th scope="row">Quotation number</th><td>Check with other salespeople for the last one</td><td>The next number fills itself in</td></tr>
+            <tr><th scope="row">Client details</th><td>Typed again each time</td><td>Pick a saved client, and the details fill in together</td></tr>
+          </tbody></table>
+          <div class="prose" style="margin-top: 2rem">
+          <p><strong>What's next:</strong> send the total straight from the calculators, because people still type it in. After that,
+              turn an accepted quotation into the factory order form, which staff fill in by hand today.</p>
+          <p><strong>What I learned:</strong> I started from scratch, and found out some of what a quotation needs only after the first version. Next
+          time I'd gather and study all the past cases first, so the structure is well organised before the first design.</p>
+          </div>
+              
+              
+              
+              
+              
+            </section>
+        </div>
+      </div>
+      <nav class="cs-next wrap" aria-label="Next project">
+        <a href="/work/decathlon-marketplace/"><span>Next project</span><strong>Decathlon Marketplace</strong></a>
+        <h2>More UX case studies</h2>
+        <ul><li><a href="/work/shipping-abandonment/">Decathlon Shipping Abandonment</a></li><li><a href="/work/hopewell/">Hopewell website and CMS</a></li><li><a href="/work/gift-card-wallet/">Decathlon Gift Card Wallet</a></li><li><a href="/work/hopewell-calculators/">Hopewell Sheet Calculators</a></li></ul>
+      </nav></main>
+  <footer id="site-footer" class="site-footer">
+      <div class="footer-inner">
+        <h2>Got a flow people keep abandoning? Let's look at it together.</h2>
+        <p class="footer-links">
+          <a class="button" href="mailto:jesslam.design@gmail.com">Email me</a>
+          <a href="https://www.linkedin.com/in/jessicalamdesign/" rel="noopener">LinkedIn</a>
+          <a href="/resume/">View résumé</a>
+          <a href="/resume.pdf" download="Jessica-Lam-Resume.pdf">Download résumé (PDF)</a>
+        </p>
+        <p class="fine">© 2026 Jessica Lam. Based in Hong Kong.</p>
+      </div></footer>
   <script src="/js/data.js"></script>
+  <script src="/js/pages.js"></script>
   <script src="/js/prototype.js"></script>
   <script src="/js/links.js"></script>
   <script src="/js/site.js"></script>

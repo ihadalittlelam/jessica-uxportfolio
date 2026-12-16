@@ -307,13 +307,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---------- Next project ---------- */
 .cs-next { padding-block: 3.5rem 1rem; }
-.cs-next a {
+.cs-next > a {
   display: block; padding: 1.8rem 2rem; background: var(--red); color: var(--paper); text-decoration: none;
   border: var(--line); border-radius: var(--radius); box-shadow: 8px 8px 0 var(--ink); transition: transform .12s, box-shadow .12s;
 }
-.cs-next a:hover { color: var(--paper); transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--ink); }
+.cs-next > a:hover { color: var(--paper); transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--ink); }
 .cs-next span { display: block; font-weight: 700; margin-bottom: .4rem; }
-.cs-next strong { font: 400 var(--t-xl)/1.1 var(--display); }
+.cs-next strong { font: 400 clamp(1.9rem, 9vw, var(--t-xl))/1.1 var(--display); }
+.cs-next h2 { margin: 2.5rem 0 .8rem; font-size: var(--t-lg); }
+.cs-next ul { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; margin: 0; padding: 0; list-style: none; }
 
 /* ---------- Footer ---------- */
 .site-footer { margin-top: 4rem; background: var(--ink); color: var(--paper); }

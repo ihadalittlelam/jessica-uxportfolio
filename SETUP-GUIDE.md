@@ -121,11 +121,14 @@ Your domain is registered with Cloudflare, so its DNS records live there too. DN
 Cloudflare is fast, usually a few minutes. Back in Vercel's **Domains** page, the domain turns green ("Valid Configuration") and Vercel sets up HTTPS automatically. Then visit **https://jessica.design**.
 
 ### 3.4 Your old domain (jessicalam-art.com)
-That one is still on Squarespace. You can:
-- **Point it at the new site too:** add `jessicalam-art.com` in Vercel's Domains, set it to **redirect** to your new domain, and add the records Vercel shows in Squarespace's DNS settings (Squarespace → Domains → jessicalam-art.com → DNS: delete the "Squarespace Defaults" preset, then add the records under Custom Records). Old links on LinkedIn and résumés keep working, and the redirects in `vercel.json` send visitors to the right case study.
-- **Or let it go:** cancel the Squarespace website plan, then turn off auto-renew on the domain.
+That one is still on Squarespace. Redirect it, so its years of history with Google pass to the new site:
 
-Either way, cancel the Squarespace *website plan* only once the new site has been live for a few days.
+1. In Vercel's Domains, add `jessicalam-art.com` and `www.jessicalam-art.com`. Set both to **redirect** to `www.jessica.design`, and choose a **permanent** redirect (308 or 301).
+2. In Squarespace → Domains → jessicalam-art.com → DNS, delete the "Squarespace Defaults" preset, then add the records Vercel shows under Custom Records.
+3. Open `jessicalam-art.com/kollabo` to check. It should land on the Kollabo case study here; the redirects in `vercel.json` match up the old addresses.
+4. In [Google Search Console](https://search.google.com/search-console), verify both domains with the same Google account. Submit `sitemap.xml` for `jessica.design`, then open the old domain's **Settings → Change of address**.
+
+You can cancel the Squarespace *website plan* once the redirect works. **Keep renewing the domain itself** (it expires on 5 April 2027). Without it the redirects stop, and someone else could buy the name.
 
 ---
 

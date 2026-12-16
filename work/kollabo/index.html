@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>Kollabo · Jessica Lam</title>
+  <title>Kollabo: restaurant website UX case study · Jessica Lam</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A Korean BBQ restaurant in Tai Koo had no way to book online and a menu that was hard to read. I designed a responsive site with reservations, in six weeks.">
@@ -9,7 +9,7 @@
   <!-- How the page looks when its link is shared (LinkedIn, WhatsApp, Slack) -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Jessica Lam">
-  <meta property="og:title" content="Kollabo · Jessica Lam">
+  <meta property="og:title" content="Kollabo: restaurant website UX case study · Jessica Lam">
   <meta property="og:description" content="A Korean BBQ restaurant in Tai Koo had no way to book online and a menu that was hard to read. I designed a responsive site with reservations, in six weeks.">
   <meta property="og:url" content="https://www.jessica.design/work/kollabo/">
   <meta property="og:image" content="https://www.jessica.design/images/projects/kollabo/01.png">
@@ -27,10 +27,114 @@
 </head>
 <body data-page="case">
   <!-- This page is filled in from js/data.js, using the folder name as the project's "slug". -->
-  <header id="site-header" class="site-header"></header>
-  <main id="main"></main>
-  <footer id="site-footer" class="site-footer"></footer>
+  <header id="site-header" class="site-header">
+      <a class="skip" href="#main">Skip to content</a>
+      <a class="brand logo" href="/" aria-label="Jessica Lam, home"><span class="logo-first" aria-hidden="true"><span>J</span><span>e</span><span>s</span><span>s</span><span>i</span><span>c</span><span>a</span></span><span class="logo-last" aria-hidden="true"><span class="logo-en">Lam</span><span class="logo-zh">林</span></span></a>
+      <nav aria-label="Main">
+        <a href="/work/" aria-current="true">Case studies</a>
+        <a href="/process/">How I work</a>
+        <a href="/contact/">Contact</a>
+        <a href="/resume/">Résumé</a>
+      </nav></header>
+  <main id="main">
+      <header class="cs-head wrap">
+        <p class="cs-client">Epicurean Group, 2022</p>
+        <h1>Kollabo</h1>
+        <p class="cs-summary">A Korean BBQ restaurant in Tai Koo had no way to book online and a menu that was hard to read. I designed a responsive site with reservations, in six weeks.</p>
+        <dl class="cs-meta"><div><dt>Role</dt><dd>UI/UX designer</dd></div><div><dt>Platform</dt><dd>Responsive website</dd></div><div><dt>Tools</dt><dd>Adobe XD, Figma, Illustrator, After Effects</dd></div><div><dt>Duration</dt><dd>6 weeks</dd></div><div><dt>Developers</dt><dd>David Cheng, Jari Yang</dd></div></dl>
+      </header>
+      <div class="cs-cover wrap"><button type="button" class="shot" data-zoom data-caption="Kollabo website on desktop" aria-label="Enlarge: Kollabo website on desktop">
+      <img src="/images/projects/kollabo/01.png" alt="Kollabo website on desktop" loading="lazy" decoding="async"></button></div>
+      <section class="cs-outcomes wrap" aria-label="Outcomes"><h2 class="sr-only">Outcomes</h2><div class="metrics"><div class="metric"><span class="metric-value" data-i="0">83%</span><span class="metric-label">of testers found the site intuitive</span></div><div class="metric"><span class="metric-value" data-i="1">7</span><span class="metric-label">restaurants in the competitor analysis</span></div></div></section>
+      
+      <div class="cs-body wrap">
+        <nav class="cs-toc" aria-label="On this page"><ol><li><a href="#problem">The problem</a></li><li><a href="#research">Research</a></li><li><a href="#flow">User flow</a></li><li><a href="#design">Design</a></li><li><a href="#results">Results</a></li></ol>
+          <div class="cs-progress" aria-hidden="true"><span></span></div></nav>
+        <div class="cs-sections">
+          
+            <section id="problem" class="cs-section">
+              <h2>The problem</h2>
+              <div class="prose"><p>Kollabo pairs Korean BBQ with regional Japanese dishes, and its Tai Koo branch was the first under new
+          management. The old site had a disorganised menu, no reservations and confusing navigation.</p></div>
+              
+              
+              
+              
+              
+              <div class="shots shots-1"><button type="button" class="shot" data-zoom data-caption="Kollabo website" aria-label="Enlarge: Kollabo website">
+      <img src="/images/projects/kollabo/02.png" alt="Kollabo website" loading="lazy" decoding="async"></button></div>
+            </section>
+            <section id="research" class="cs-section">
+              <h2>Research</h2>
+              <div class="prose"><p>I compared seven restaurant sites, ran an affinity map on what diners needed from each page, and built
+          a persona, Warren Lee, with his journey from craving to table.</p></div>
+              
+              
+              
+              
+              
+              <div class="shots shots-3"><button type="button" class="shot" data-zoom data-caption="Competitor analysis" aria-label="Enlarge: Competitor analysis">
+      <img src="/images/projects/kollabo/04.png" alt="Competitor analysis" loading="lazy" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="Affinity map" aria-label="Enlarge: Affinity map">
+      <img src="/images/projects/kollabo/06.png" alt="Affinity map" loading="eager" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="Affinity map for pages" aria-label="Enlarge: Affinity map for pages">
+      <img src="/images/projects/kollabo/07.png" alt="Affinity map for pages" loading="eager" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="Persona: Warren Lee" aria-label="Enlarge: Persona: Warren Lee">
+      <img src="/images/projects/kollabo/08.png" alt="Persona: Warren Lee" loading="eager" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="Customer journey" aria-label="Enlarge: Customer journey">
+      <img src="/images/projects/kollabo/09.png" alt="Customer journey" loading="eager" decoding="async"></button></div>
+            </section>
+            <section id="flow" class="cs-section">
+              <h2>User flow</h2>
+              <div class="prose"><p>The booking flow the old site was missing. Highlighted steps are new.</p></div>
+              
+              
+              <div class="flow-host" id="flow-kollabo"></div>
+              
+              
+              
+            </section>
+            <section id="design" class="cs-section">
+              <h2>Design</h2>
+              <div class="prose"><p>Wireframes, a design system and hi-fi screens, handed to developers David Cheng and Jari Yang.</p></div>
+              
+              
+              
+              
+              <p class="ext-protos"><a class="button ghost" href="https://xd.adobe.com/view/fe83e89a-9a00-4aee-a423-11d25d630414-abd0/" target="_blank" rel="noopener">Open the prototype (Adobe XD)</a></p>
+              <div class="shots shots-3"><button type="button" class="shot" data-zoom data-caption="Wireframes" aria-label="Enlarge: Wireframes">
+      <img src="/images/projects/kollabo/11.png" alt="Wireframes" loading="lazy" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="Design system" aria-label="Enlarge: Design system">
+      <img src="/images/projects/kollabo/12.png" alt="Design system" loading="eager" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="Hi-fi screens" aria-label="Enlarge: Hi-fi screens">
+      <img src="/images/projects/kollabo/13.png" alt="Hi-fi screens" loading="eager" decoding="async"></button></div>
+            </section>
+            <section id="results" class="cs-section">
+              <h2>Results</h2>
+              <div class="prose"><p>Five of six testers (83%) found the site intuitive, and staff said reservations were faster to handle.</p>
+          <p>Next time I'd give "About us" its own page and add a fixed booking button so reserving is always one tap away.</p></div>
+              
+              
+              
+              
+              
+              <div class="shots shots-1"><button type="button" class="shot" data-zoom data-caption="Usability testing" aria-label="Enlarge: Usability testing">
+      <img src="/images/projects/kollabo/15.png" alt="Usability testing" loading="lazy" decoding="async"></button></div>
+            </section>
+        </div>
+      </div>
+      <nav class="cs-next wrap" aria-label="Next project">
+        <a href="/work/decathlon-marketplace/"><span>Next project</span><strong>Decathlon Marketplace</strong></a>
+        <h2>More UX case studies</h2>
+        <ul><li><a href="/work/shipping-abandonment/">Decathlon Shipping Abandonment</a></li><li><a href="/work/hopewell/">Hopewell website and CMS</a></li><li><a href="/work/gift-card-wallet/">Decathlon Gift Card Wallet</a></li><li><a href="/work/hopewell-calculators/">Hopewell Sheet Calculators</a></li><li><a href="/work/hopewell-quotation-tool/">Hopewell Quotation Tool</a></li></ul>
+      </nav></main>
+  <footer id="site-footer" class="site-footer">
+      <div class="footer-inner">
+        <h2>Got a flow people keep abandoning? Let's look at it together.</h2>
+        <p class="footer-links">
+          <a class="button" href="mailto:jesslam.design@gmail.com">Email me</a>
+          <a href="https://www.linkedin.com/in/jessicalamdesign/" rel="noopener">LinkedIn</a>
+          <a href="/resume/">View résumé</a>
+          <a href="/resume.pdf" download="Jessica-Lam-Resume.pdf">Download résumé (PDF)</a>
+        </p>
+        <p class="fine">© 2026 Jessica Lam. Based in Hong Kong.</p>
+      </div></footer>
   <script src="/js/data.js"></script>
+  <script src="/js/pages.js"></script>
   <script src="/js/prototype.js"></script>
   <script src="/js/links.js"></script>
   <script src="/js/site.js"></script>

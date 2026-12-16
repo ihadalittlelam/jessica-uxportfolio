@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>Hopewell website and CMS · Jessica Lam</title>
+  <title>Hopewell website and CMS: UX case study · Jessica Lam</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Hopewell had no website, only a swatch book about eight years out of date. I designed and built its first website, in English and Chinese, and the CMS that lets the office keep it up to date. In three months, enquiries grew from 1 or 2 a week to between 8 and 10.">
@@ -9,7 +9,7 @@
   <!-- How the page looks when its link is shared (LinkedIn, WhatsApp, Slack) -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Jessica Lam">
-  <meta property="og:title" content="Hopewell website and CMS · Jessica Lam">
+  <meta property="og:title" content="Hopewell website and CMS: UX case study · Jessica Lam">
   <meta property="og:description" content="Hopewell had no website, only a swatch book about eight years out of date. I designed and built its first website, in English and Chinese, and the CMS that lets the office keep it up to date. In three months, enquiries grew from 1 or 2 a week to between 8 and 10.">
   <meta property="og:url" content="https://www.jessica.design/work/hopewell/">
   <meta property="og:image" content="https://www.jessica.design/images/projects/hopewell/01.jpg">
@@ -27,10 +27,186 @@
 </head>
 <body data-page="case">
   <!-- This page is filled in from js/data.js, using the folder name as the project's "slug". -->
-  <header id="site-header" class="site-header"></header>
-  <main id="main"></main>
-  <footer id="site-footer" class="site-footer"></footer>
+  <header id="site-header" class="site-header">
+      <a class="skip" href="#main">Skip to content</a>
+      <a class="brand logo" href="/" aria-label="Jessica Lam, home"><span class="logo-first" aria-hidden="true"><span>J</span><span>e</span><span>s</span><span>s</span><span>i</span><span>c</span><span>a</span></span><span class="logo-last" aria-hidden="true"><span class="logo-en">Lam</span><span class="logo-zh">林</span></span></a>
+      <nav aria-label="Main">
+        <a href="/work/" aria-current="true">Case studies</a>
+        <a href="/process/">How I work</a>
+        <a href="/contact/">Contact</a>
+        <a href="/resume/">Résumé</a>
+      </nav></header>
+  <main id="main">
+      <header class="cs-head wrap">
+        <p class="cs-client">Hopewell Plastic LLC, 2026</p>
+        <h1>Hopewell website and CMS</h1>
+        <p class="cs-summary">Hopewell had no website, only a swatch book about eight years out of date. I designed and built its first website, in English and Chinese, and the CMS that lets the office keep it up to date. In three months, enquiries grew from 1 or 2 a week to between 8 and 10.</p>
+        <dl class="cs-meta"><div><dt>Role</dt><dd>UX designer and vibe coder: designed and built the website and CMS</dd></div><div><dt>Platform</dt><dd>Bilingual website and custom CMS</dd></div><div><dt>Tools</dt><dd>Claude Code, HTML, CSS, JavaScript, PHP</dd></div><div><dt>Duration</dt><dd>Since August 2026, ongoing</dd></div></dl>
+      </header>
+      <div class="cs-cover wrap"><button type="button" class="shot" data-zoom data-caption="The Hopewell CMS: a headline being edited directly on the home page" aria-label="Enlarge: The Hopewell CMS: a headline being edited directly on the home page">
+      <img src="/images/projects/hopewell/01.jpg" alt="The Hopewell CMS: a headline being edited directly on the home page" loading="lazy" decoding="async"></button></div>
+      <section class="cs-outcomes wrap" aria-label="Outcomes"><h2 class="sr-only">Outcomes</h2><div class="metrics"><div class="metric"><span class="metric-value" data-i="0">8–10</span><span class="metric-label">enquiries a week after three months, up from 1 or 2</span></div><div class="metric"><span class="metric-value" data-i="1">469</span><span class="metric-label">up-to-date laminate colours to search online, from the new swatch book</span></div><div class="metric"><span class="metric-value" data-i="2">50</span><span class="metric-label">pages designed and built in English and Chinese</span></div><div class="metric"><span class="metric-value" data-i="3">8</span><span class="metric-label">of 8 product categories can be added to a quote, up from 2 in my first version</span></div></div></section>
+      <section class="cs-owned wrap" aria-labelledby="owned-h"><h2 id="owned-h">What I owned</h2>
+        <dl><div><dt>Took the initiative</dt><dd>Hopewell had no website. I designed and built its first one, then audited my own CMS twice to see if the office could work without me.</dd></div><div><dt>Studied the evidence</dt><dd>Qualitative: two usability audits and feedback from architects. Quantitative: enquiries a week, up from 1 or 2 to between 8 and 10.</dd></div><div><dt>Made the decision</dt><dd>I replaced my own form-based CMS. It worked, but it still felt old school, so people now edit the page itself.</dd></div></dl></section>
+      <div class="cs-body wrap">
+        <nav class="cs-toc" aria-label="On this page"><ol><li><a href="#problem">The problem</a></li><li><a href="#pain-points">Pain points</a></li><li><a href="#research">Research</a></li><li><a href="#design">Design thinking loop: the website</a></li><li><a href="#cms">Design thinking loop: the CMS</a></li><li><a href="#results">Outcome</a></li></ol>
+          <div class="cs-progress" aria-hidden="true"><span></span></div></nav>
+        <div class="cs-sections">
+          
+            <section id="problem" class="cs-section">
+              <h2>The problem</h2>
+              <div class="prose"><p>Hopewell makes decorative laminate, toilet cubicles and lockers. <strong>It had no website.</strong> To show its colours,
+          the sales team had to visit architecture firms in person and hand over a swatch book.</p>
+          <p>That book was about eight years out of date, and most of its swatches had been discontinued.</p></div>
+              
+              
+              
+              
+              
+              
+            </section>
+            <section id="pain-points" class="cs-section">
+              <h2>Pain points</h2>
+              <div class="prose"><ul>
+            <li><strong>Designers couldn't picture the result.</strong> A small swatch doesn't show how a colour looks on a finished
+              toilet cubicle. They had to keep colour matching, with nothing to inspire them.</li>
+            <li><strong>Designers couldn't rely on the book.</strong> They could choose a colour that was no longer made.</li>
+            <li><strong>Sales had a hard sell.</strong> Every firm needed a visit, and people weren't excited to receive the book.</li>
+          </ul></div>
+              
+              
+              
+              
+              
+              
+            </section>
+            <section id="research" class="cs-section">
+              <h2>Research</h2>
+              <div class="prose"><p>The swatch book showed me what the website had to do: <strong>inspire designers, and stay up to date.</strong> Once I'd
+          built a first version, I tested it against both.</p>
+          <ul>
+            <li><strong>I walked the site as a designer</strong>, from choosing a colour to asking for a quote. The quote list held only
+              colours, and the enquiry form opened blank.</li>
+            <li><strong>I audited the CMS twice</strong> against Nielsen's usability heuristics and UX laws, using Claude to help
+              check every screen. Could the office work without me? Not yet.</li>
+          </ul></div>
+              
+              
+              
+              
+              
+              
+            </section>
+            <section id="design" class="cs-section">
+              <h2>Design thinking loop: the website</h2>
+              <div class="prose"><p>I designed and built the whole website from scratch, then kept refining it. <strong>Each part does something the old swatch
+          book couldn't.</strong></p>
+          <p>The colours come from Hopewell's newly updated swatch book. I used Claude to extract every swatch from its PDF, and turned them
+          into a catalogue of 469 colours people can search.</p></div>
+              <table class="compare">
+          <caption>From pain point to website</caption>
+          <thead><tr><th scope="col">Pain point</th><th scope="col">What I built</th></tr></thead>
+          <tbody>
+            <tr><td>A swatch doesn't show the finished product</td><td>See a colour in 3D on a cubicle, locker or wall panel</td></tr>
+            <tr><td>The book gave designers no inspiration</td><td>A home page of moving swatches, and past projects to browse</td></tr>
+            <tr><td>Most swatches were discontinued</td><td>The updated range, to search by name or code and filter by colour or finish</td></tr>
+            <tr><td>Seeing the range took a sales visit</td><td>A website open to anyone, in English and Chinese</td></tr>
+            <tr><td>Choices got lost on the way to a quote</td><td>One list for colours and products, which fills in the form</td></tr>
+          </tbody></table>
+              
+              
+              
+              
+              <div class="shots shots-3"><button type="button" class="shot" data-zoom data-caption="Trying a colour on a toilet cubicle in 3D" aria-label="Enlarge: Trying a colour on a toilet cubicle in 3D">
+      <img src="/images/projects/hopewell/04.jpg" alt="Trying a colour on a toilet cubicle in 3D" loading="lazy" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="Colour catalogue, searched for oak" aria-label="Enlarge: Colour catalogue, searched for oak">
+      <img src="/images/projects/hopewell/03.jpg" alt="Colour catalogue, searched for oak" loading="eager" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="The Hopewell home page, with a moving river of colour swatches" aria-label="Enlarge: The Hopewell home page, with a moving river of colour swatches">
+      <img src="/images/projects/hopewell/02.jpg" alt="The Hopewell home page, with a moving river of colour swatches" loading="eager" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="Past projects, with filters and a map" aria-label="Enlarge: Past projects, with filters and a map">
+      <img src="/images/projects/hopewell/05.jpg" alt="Past projects, with filters and a map" loading="eager" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="The quote list, with a Request a quotation button" aria-label="Enlarge: The quote list, with a Request a quotation button">
+      <img src="/images/projects/hopewell/07.jpg" alt="The quote list, with a Request a quotation button" loading="eager" decoding="async"></button><button type="button" class="shot" data-zoom data-caption="The Chinese home page on a phone" aria-label="Enlarge: The Chinese home page on a phone">
+      <img src="/images/projects/hopewell/09.jpg" alt="The Chinese home page on a phone" loading="eager" decoding="async"></button></div>
+            </section>
+            <section id="cms" class="cs-section">
+              <h2>Design thinking loop: the CMS</h2>
+              <div class="prose"><p>A website can go out of date just like a swatch book. So I also built a CMS where <strong>the office can add colours and
+          change pages without a developer.</strong></p>
+          <p>My first version used forms. I fixed it round by round, but it still felt old school, so I replaced the forms with the
+          page itself.</p></div>
+              <table class="compare">
+          <caption>What I learned, and what I changed</caption>
+          <thead><tr><th scope="col">What I learned</th><th scope="col">What I changed</th></tr></thead>
+          <tbody>
+            <tr><td>Forms kept the editor away from the page</td><td>Click the page and type</td></tr>
+            <tr><td>Three ideas of "save" were confusing</td><td>Drafts save themselves. Publish is the only button</td></tr>
+            <tr><td>Two computers could overwrite each other</td><td>The CMS stops and asks which version to keep</td></tr>
+          </tbody></table>
+          <div class="prose" style="margin-top: 2rem">
+          <p><strong>Try it:</strong> click the headline to change it, then publish. "Show the original" opens the old form-based
+          version. On a phone, swipe the screen sideways.</p>
+          <p class="diagram-note">Real screens from a demo copy, with made-up enquiries and dates.</p>
+          </div>
+              
+              
+              <div class="cs-proto" id="cs-proto"></div>
+              
+              
+            </section>
+            <section id="results" class="cs-section">
+              <h2>Outcome</h2>
+              <div class="prose"><p><strong>In its first three months, the website went from 1 or 2 enquiries a week to between 8 and 10.</strong> Each one is a lead who
+          came to Hopewell, which gives the sales team more chances to close a deal.</p>
+          <p>Designers can find a colour, see it on a cubicle and ask for a quote, without waiting for a visit or a swatch book.</p>
+          <p><strong>Architects have told us the website significantly helps them picture their designs in real form</strong>, so they can pitch them to
+          land developers.</p>
+          <blockquote>
+            <p>“I've never seen other websites that has a 3D view like what you have, so it's now easier to picture. I'll share this
+            information to the land developers to get their approval.”</p>
+            <footer>An architect who used the website</footer>
+          </blockquote>
+          <p><strong>Hopewell is showing up more often on Google.</strong> In Google Search Console, from 5 November to 13 December 2026:</p>
+          <ul>
+            <li><strong>Appearances in search more than doubled</strong>, from 242 in the first week to 521 in the fifth.</li>
+            <li><strong>The site was shown 2,287 times and clicked 111 times.</strong> 81% of those clicks came from Hong Kong.</li>
+            <li><strong>Chinese pages brought in about 4 in 10 clicks</strong>, so building the site in two languages was worth it.</li>
+          </ul>
+          <p>Clicks haven't grown yet. They stayed between 17 and 29 a week.</p>
+          <ul>
+            <li><strong>What I don't know yet:</strong> how many enquiries turn into orders, or how much of the growth comes from search. I also haven't watched the office use the
+              new editor, finished in December 2026.</li>
+            <li><strong>What I'm working on now:</strong> search engine optimisation (SEO), to turn those appearances into visits. The data shows one gap
+              to close: the English toilet cubicles page ranks around 22nd on average, and the Chinese one around 6th.</li>
+            <li><strong>What's next:</strong> track enquiries through to orders, and watch the office make three everyday changes
+              without my help.</li>
+          </ul>
+          <p><strong>What I learned:</strong> I wasn't competing with other websites. I was competing with a swatch book in someone's hand. So the site
+          had to do what paper can't: show the colour on a finished cubicle.</p>
+          <p><a href="https://www.hopewellplastics.com/" target="_blank" rel="noopener">Visit the Hopewell website</a></p></div>
+              
+              
+              
+              
+              
+              
+            </section>
+        </div>
+      </div>
+      <nav class="cs-next wrap" aria-label="Next project">
+        <a href="/work/gift-card-wallet/"><span>Next project</span><strong>Decathlon Gift Card Wallet</strong></a>
+        <h2>More UX case studies</h2>
+        <ul><li><a href="/work/decathlon-marketplace/">Decathlon Marketplace</a></li><li><a href="/work/shipping-abandonment/">Decathlon Shipping Abandonment</a></li><li><a href="/work/hopewell-calculators/">Hopewell Sheet Calculators</a></li><li><a href="/work/hopewell-quotation-tool/">Hopewell Quotation Tool</a></li></ul>
+      </nav></main>
+  <footer id="site-footer" class="site-footer">
+      <div class="footer-inner">
+        <h2>Got a flow people keep abandoning? Let's look at it together.</h2>
+        <p class="footer-links">
+          <a class="button" href="mailto:jesslam.design@gmail.com">Email me</a>
+          <a href="https://www.linkedin.com/in/jessicalamdesign/" rel="noopener">LinkedIn</a>
+          <a href="/resume/">View résumé</a>
+          <a href="/resume.pdf" download="Jessica-Lam-Resume.pdf">Download résumé (PDF)</a>
+        </p>
+        <p class="fine">© 2026 Jessica Lam. Based in Hong Kong.</p>
+      </div></footer>
   <script src="/js/data.js"></script>
+  <script src="/js/pages.js"></script>
   <script src="/js/prototype.js"></script>
   <script src="/js/links.js"></script>
   <script src="/js/site.js"></script>
