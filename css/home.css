@@ -90,8 +90,45 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---------- Zones (shared) ---------- */
 main > section { width: min(100% - 2 * var(--gap), var(--wrap)); margin: 0 auto; padding-block: clamp(3rem, 8vw, 6rem); }
-.zone-head { max-width: 46rem; margin-bottom: 2rem; }
+.zone-head { width: fit-content; max-width: 46rem; margin-bottom: 2rem; }
 .zone-head p { font-size: 1.15rem; }
+
+/* ---------- Scattered bits: coins, snacks, tickets ---------- */
+/* Drawn and placed by js/scatter.js. They lie behind the content and only move on hover. */
+main > section:has(> .scatter) { position: relative; isolation: isolate; }
+.scatter {
+  position: absolute; z-index: -1; top: 0; left: 0; right: 0; pointer-events: none;
+  /* from the section's top to where its machine, ticket or pinboard starts: padding + heading + margin */
+  height: calc(clamp(3rem, 8vw, 6rem) + 1.05 * clamp(2rem, 4.5vw, 3.2rem) + 2rem);
+}
+.bit { position: absolute; left: var(--x); top: var(--y); width: var(--s); translate: -50% -50%; rotate: var(--r); pointer-events: auto; filter: drop-shadow(3px 3px 0 var(--ink)); }
+.bit-move, .bit-flip { display: block; }
+.bit svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--display); }
+.bit-zh { font-family: "PingFang HK", "Microsoft JhengHei", "Noto Sans TC", sans-serif; font-weight: 700; } /* clearer than the heading font this small */
+.bit-move { perspective: 400px; }
+.bit-flip { position: relative; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.3, .6, .4, 1); }
+.bit-flip svg { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.bit-flip svg + svg { position: absolute; inset: 0; transform: rotateY(180deg); }
+.bit.go[data-move="toss"] .bit-move { animation: bit-toss .8s; }
+.bit.go[data-move="hop"] .bit-move { animation: bit-hop .6s; }
+.bit.go[data-move="wiggle"] .bit-move { animation: bit-wiggle .7s; }
+.bit.go[data-move="flutter"] .bit-move { animation: bit-flutter .9s ease-in-out; }
+.bit.go[data-move="spin"] .bit-move { animation: bit-spin .9s cubic-bezier(.3, .7, .3, 1); }
+.bit.go[data-move="snap"] .bit-move { animation: bit-snap .6s; }
+@keyframes bit-toss { 0% { animation-timing-function: ease-out; } 45% { transform: translateY(-34px); animation-timing-function: ease-in; } 85% { transform: none; } 92% { transform: translateY(-4px); } }
+@keyframes bit-hop { 30% { transform: translateY(-16px) rotate(-8deg); } 60% { transform: translateY(0) scale(1.08, .92); } 80% { transform: translateY(-4px); } }
+@keyframes bit-wiggle { 20% { transform: rotate(14deg); } 40% { transform: rotate(-12deg); } 60% { transform: rotate(8deg); } 80% { transform: rotate(-4deg); } }
+@keyframes bit-flutter { 25% { transform: translate(8px, -16px) rotate(12deg); } 50% { transform: translate(-6px, -10px) rotate(-10deg); } 75% { transform: translate(4px, -4px) rotate(5deg); } }
+@keyframes bit-spin { to { transform: rotate(360deg); } }
+@keyframes bit-snap { 25%, 65% { transform: rotate(-10deg) translateX(-6px); } 45%, 85% { transform: rotate(4deg); } }
+.contact { pointer-events: none; } .contact > * { pointer-events: auto; } /* so the empty space beside the order slip lets hovers through */
+@media (max-width: 1399px) { .bit-wide { display: none; } }
+@media (max-width: 1100px) { .bit { width: calc(var(--s) * .8); } }
+@media (max-width: 860px) {
+  .bit { display: none; left: var(--px); top: var(--py); width: calc(var(--s) * .72); }
+  .bit-phone { display: block; }
+}
+@media (max-width: 359px) { #work .bit { display: none; } } /* no room beside the headline */
 
 /* ---------- 1. Shopfront ---------- */
 .shopfront { padding-top: 3.5rem !important; }

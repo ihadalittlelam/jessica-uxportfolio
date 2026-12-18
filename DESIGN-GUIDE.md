@@ -64,6 +64,7 @@ The home page's style is in **`css/home.css`** and its interactions in **`js/hom
 | Stickers | Draggable labels in the hero | Edit the `<div class="sticker" …>` lines in `index.html`. `--x`/`--y` set the position, `--r` the tilt |
 | Staff ID card | Sways a little when you hover over it, and stays still while the face is pinched | `<div class="badge" …>` in `index.html`. The portrait is `images/profile/jessica-portrait.svg`; swap it by changing the `<img src>` (the original photo is `images/profile/jessica.jpg`). Dragging the face stretches it and shows `jessica-pinch-left.svg` or `jessica-pinch-right.svg`, the winks for each side |
 | Vending machine | Your case studies, with codes A1, A2… | Automatic from `js/data.js`. The order in that file sets the codes. Filter buttons: `const filters` in `js/home.js` |
+| Scattered items | Coins, snacks, tickets, pins and letters lying on the tiles between sections. Each one moves only when you hover over it (or tap it on a phone); coins flip to their other side | The lists at the top of `js/scatter.js` set which item goes where, its tilt and its size. Style and movement: "Scattered bits" in `css/home.css` |
 | Queue tickets | "How I work" | `process` in `js/data.js` |
 | Pinboard | Branding prints, draggable | `branding` in `js/data.js` |
 | Receipt | About me and tools | `about` and `tools` in `js/data.js` |
